@@ -1,0 +1,3162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATB HAS 2026 — Prescription Bucco-Dentaire Adulte & Enfant</title>
+  <meta name="description" content="Aide rapide à la prescription des antibiotiques en odontologie selon les recommandations HAS 2026 (prophylaxie, curatif, calcul pondéral et âge pédiatrique).">
+  <meta name="theme-color" content="#155e9b">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23155e9b'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23ef4444'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='46' r='7' fill='%2322c55e'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --accent-border: #99f6e4;
+
+  --rouge: #dc2626;
+  --rouge-bg: #fef2f2;
+  --rouge-border: #fecaca;
+  --rouge-text: #991b1b;
+
+  --orange: #d97706;
+  --orange-bg: #fffbeb;
+  --orange-border: #fde68a;
+  --orange-text: #92400e;
+
+  --vert: #16a34a;
+  --vert-bg: #f0fdf4;
+  --vert-border: #bbf7d0;
+  --vert-text: #166534;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+html[data-theme='dark'] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-border: rgba(45, 212, 191, 0.35);
+
+  --rouge: #f87171;
+  --rouge-bg: rgba(220, 38, 38, 0.14);
+  --rouge-border: rgba(248, 113, 113, 0.35);
+  --rouge-text: #fecaca;
+
+  --orange: #fbbf24;
+  --orange-bg: rgba(217, 119, 6, 0.14);
+  --orange-border: rgba(251, 191, 36, 0.35);
+  --orange-text: #fde68a;
+
+  --vert: #4ade80;
+  --vert-bg: rgba(22, 163, 74, 0.14);
+  --vert-border: rgba(74, 222, 128, 0.35);
+  --vert-text: #bbf7d0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.hidden { display: none !important; }
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 12px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-block { display: flex; align-items: center; gap: 12px; }
+.brand-badge {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 6px 5px; background: #0f172a; border-radius: 9px;
+}
+.brand-badge .dot { width: 9px; height: 9px; border-radius: 50%; }
+.brand-badge .dot.red { background: #ef4444; }
+.brand-badge .dot.orange { background: #f59e0b; }
+.brand-badge .dot.green { background: #22c55e; }
+
+.brand-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.brand-block h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 620px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.quick-search-wrap { position: relative; flex: 1; min-width: 210px; }
+.quick-search-wrap input {
+  width: 100%;
+  padding: 8px 34px 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.88rem;
+  outline: none;
+}
+.quick-search-wrap input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search-hint {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  font-size: 0.74rem; font-weight: 700; color: var(--text-muted);
+  border: 1px solid var(--border-strong); padding: 1px 6px; border-radius: 5px;
+  pointer-events: none;
+}
+
+.icon-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid; place-items: center;
+}
+
+.main-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+.main-nav::-webkit-scrollbar { display: none; }
+.nav-tab {
+  border: 1px solid transparent; background: transparent; color: var(--text-muted);
+  font-size: 0.9rem; font-weight: 600; padding: 8px 14px; border-radius: 999px;
+  cursor: pointer; white-space: nowrap;
+}
+.nav-tab:hover { background: var(--surface-alt); color: var(--text); }
+.nav-tab.is-active { background: var(--accent); color: #fff; }
+html[data-theme='dark'] .nav-tab.is-active { color: #042f2e; }
+
+.app-main { padding-top: 18px; padding-bottom: 42px; }
+
+.legend-bar {
+  display: flex; flex-wrap: wrap; gap: 10px 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 14px;
+  margin-bottom: 18px; font-size: 0.84rem; color: var(--text-muted);
+}
+.legend-item { display: flex; align-items: center; gap: 8px; }
+
+.status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+  border: 1px solid transparent; white-space: nowrap; flex-shrink: 0;
+}
+.status-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; }
+.status-pill.rouge { background: var(--rouge-bg); color: var(--rouge-text); border-color: var(--rouge-border); }
+.status-pill.rouge::before { background: var(--rouge); }
+.status-pill.orange { background: var(--orange-bg); color: var(--orange-text); border-color: var(--orange-border); }
+.status-pill.orange::before { background: var(--orange); }
+.status-pill.vert { background: var(--vert-bg); color: var(--vert-text); border-color: var(--vert-border); }
+.status-pill.vert::before { background: var(--vert); }
+
+.tab-panel { display: none; min-width: 0; }
+.tab-panel.is-active { display: block; }
+
+/* Calculator layout */
+.calc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+.calc-inputs, .calc-output { min-width: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.card h2 { margin: 0 0 12px; font-size: 1rem; font-weight: 800; color: var(--accent); }
+.card-head h2 { margin-bottom: 0; }
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.87rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.seg-btn.is-active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.pediatric-box {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.ped-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.range-row { display: flex; align-items: center; gap: 8px; }
+.range-row input[type="range"] { flex: 1; accent-color: var(--accent); }
+.range-row input[type="number"] {
+  width: 72px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.ped-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ped-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+.ped-tag.warn { background: var(--orange-bg); color: var(--orange-text); border-color: var(--orange-border); }
+
+.field-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+.field-group label { font-size: 0.83rem; font-weight: 700; color: var(--text-muted); }
+.field-group select, .field-group input[type="search"] {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.field-hint { margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted); }
+
+.toggle-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.check-option {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 7px 9px; border-radius: 8px; cursor: pointer; font-size: 0.87rem;
+}
+.check-option:hover { background: var(--surface-alt); }
+.check-option input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+
+.situation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.situation-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: inherit;
+  cursor: pointer;
+}
+.situation-btn:hover { border-color: var(--accent); }
+.situation-btn.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.sit-cat {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.sit-title { display: block; font-size: 0.89rem; font-weight: 600; }
+
+/* Sticky Result */
+.sticky-result {
+  position: sticky;
+  top: 124px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.verdict-banner {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px; border-radius: var(--radius-sm);
+  border: 1px solid transparent; margin-bottom: 14px;
+}
+.verdict-banner.rouge { background: var(--rouge-bg); border-color: var(--rouge-border); color: var(--rouge-text); }
+.verdict-banner.orange { background: var(--orange-bg); border-color: var(--orange-border); color: var(--orange-text); }
+.verdict-banner.vert { background: var(--vert-bg); border-color: var(--vert-border); color: var(--vert-text); }
+
+.traffic-svg { width: 30px; height: 70px; flex-shrink: 0; }
+.verdict-badge-label { margin: 0 0 2px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+.verdict-title { margin: 0; font-size: 1.16rem; font-weight: 800; line-height: 1.25; }
+
+.rx-card {
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.rx-drug-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rx-drug-head strong { font-size: 1.02rem; }
+.amm-tag {
+  font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--orange-bg); color: var(--orange-text); border: 1px solid var(--orange-border);
+}
+.rx-dose { font-size: 1.02rem; font-weight: 800; margin: 6px 0 3px; color: var(--text); }
+.rx-formula { font-size: 0.81rem; color: var(--text-muted); margin: 0; }
+
+.clinical-block {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+.clinical-block h4 {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.clinical-block.alert-rouge { background: var(--rouge-bg); border-color: var(--rouge-border); }
+.clinical-block.alert-rouge h4 { color: var(--rouge-text); }
+.clinical-list { margin: 0; padding-left: 18px; font-size: 0.88rem; }
+.clinical-list li + li { margin-top: 4px; }
+
+.result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+.btn-primary, .btn-secondary {
+  border-radius: 999px; padding: 8px 15px; font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; border: 1px solid transparent; text-decoration: none; display: inline-flex; align-items: center;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+html[data-theme='dark'] .btn-primary { color: #042f2e; }
+.btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border-strong); }
+.btn-secondary:hover, .btn-primary:hover { filter: brightness(1.06); }
+
+/* Directory & Tables */
+.directory-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.meta-caption { font-size: 0.84rem; color: var(--text-muted); }
+.directory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.dir-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.dir-card h3 { margin: 6px 0 0; font-size: 0.99rem; }
+.dir-card p { margin: 6px 0 0; font-size: 0.86rem; color: var(--text-muted); }
+
+.references-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.ref-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; min-width: 0; max-width: 100%;
+}
+.ref-card h2 { margin: 0 0 10px; font-size: 1.06rem; color: var(--accent); }
+.table-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.clinical-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+table.clinical-table th, table.clinical-table td {
+  padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+}
+table.clinical-table th { background: var(--surface-alt); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; }
+
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 16px; padding-bottom: 34px;
+  font-size: 0.82rem; color: var(--text-muted);
+}
+.app-footer .disclaimer { margin-top: 5px; font-size: 0.77rem; }
+
+.toast {
+  position: fixed; bottom: 20px; right: 20px;
+  background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; opacity: 0; pointer-events: none; z-index: 60;
+  transition: opacity 0.2s;
+}
+.toast.is-visible { opacity: 1; }
+
+@media (max-width: 920px) {
+  .calc-layout { grid-template-columns: minmax(0, 1fr); }
+  .sticky-result { position: static; }
+  .ped-grid { grid-template-columns: 1fr; }
+  .header-actions { max-width: none; width: 100%; }
+}
+
+@media print {
+  .app-header, .legend-bar, .calc-inputs, .result-actions, .app-footer { display: none !important; }
+  .tab-panel { display: none !important; }
+  .tab-panel.is-active { display: block !important; }
+  .calc-layout { grid-template-columns: 1fr !important; }
+  .sticky-result { border: none; box-shadow: none; padding: 0; }
+}
+
+/* Visual refresh */
+:root {
+  --bg: #f4f1e8;
+  --surface: #fffdf7;
+  --surface-alt: #eeeee4;
+  --border: rgba(23, 54, 44, 0.14);
+  --border-strong: rgba(23, 54, 44, 0.28);
+  --text: #17362c;
+  --text-muted: #60736a;
+  --accent: #12372a;
+  --accent-soft: #edf1df;
+  --accent-border: #d3ddb0;
+  --shadow-sm: 0 5px 18px rgba(18, 55, 42, 0.045);
+  --shadow-md: 0 22px 60px rgba(18, 55, 42, 0.12);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --brand-lime: #cfe36f;
+  --brand-orange: #ef8e62;
+}
+
+html[data-theme='dark'] {
+  --bg: #101914;
+  --surface: #17231c;
+  --surface-alt: #202e25;
+  --border: rgba(221, 235, 219, 0.12);
+  --border-strong: rgba(221, 235, 219, 0.24);
+  --text: #edf3e9;
+  --text-muted: #a7b6aa;
+  --accent: #a9c967;
+  --accent-soft: rgba(169, 201, 103, 0.12);
+  --accent-border: rgba(169, 201, 103, 0.3);
+  --brand-lime: #d9ed86;
+  --brand-orange: #ffad83;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(207, 227, 111, 0.13), transparent 25rem),
+    var(--bg);
+  font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.container { max-width: 1340px; }
+
+.app-header {
+  background: rgba(18, 55, 42, 0.97);
+  border-bottom-color: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 8px 28px rgba(18, 55, 42, 0.12);
+}
+
+.header-inner { padding-top: 16px; padding-bottom: 12px; }
+.brand-block { gap: 14px; }
+.brand-badge {
+  gap: 4px;
+  padding: 9px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+}
+.brand-badge .dot { width: 10px; height: 10px; }
+.brand-eyebrow { color: var(--brand-lime); letter-spacing: 0.12em; }
+.brand-block h1 {
+  color: #fffdf7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  letter-spacing: -0.035em;
+}
+
+.quick-search-wrap input {
+  min-height: 42px;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 253, 247, 0.1);
+  color: #fffdf7;
+}
+.quick-search-wrap input::placeholder { color: rgba(255, 253, 247, 0.65); }
+.quick-search-wrap input:focus {
+  border-color: var(--brand-lime);
+  background: rgba(255, 253, 247, 0.16);
+  box-shadow: 0 0 0 3px rgba(207, 227, 111, 0.16);
+}
+.search-hint {
+  color: rgba(255, 253, 247, 0.76);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.companion-link {
+  color: var(--brand-lime);
+  border-color: rgba(207, 227, 111, 0.35);
+  background: rgba(207, 227, 111, 0.1);
+}
+.companion-link:hover { background: rgba(207, 227, 111, 0.18); }
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  color: #fffdf7;
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+.main-nav { gap: 8px; padding-bottom: 12px; }
+.nav-tab {
+  padding: 10px 17px;
+  color: rgba(255, 253, 247, 0.72);
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.nav-tab:hover { color: #fffdf7; background: rgba(255, 255, 255, 0.1); }
+.nav-tab.is-active {
+  color: var(--accent);
+  background: var(--brand-lime);
+  box-shadow: 0 4px 14px rgba(207, 227, 111, 0.2);
+}
+html[data-theme='dark'] .nav-tab.is-active { color: #17362c; }
+
+.app-main { padding-top: 28px; padding-bottom: 64px; }
+.legend-bar {
+  gap: 12px 26px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.status-pill { padding: 5px 11px; }
+
+.calc-layout {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 22px;
+}
+.card, .sticky-result, .ref-card, .dir-card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card {
+  padding: 22px;
+  margin-bottom: 16px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 12px 34px rgba(18, 55, 42, 0.075);
+}
+.card h2, .ref-card h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.card-head { margin-bottom: 16px; }
+
+.segmented {
+  gap: 7px;
+  padding: 5px;
+  border-radius: 14px;
+}
+.seg-btn { min-height: 42px; transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease; }
+.seg-btn.is-active { color: var(--accent); background: var(--surface); box-shadow: 0 3px 10px rgba(18, 55, 42, 0.1); }
+.pediatric-box { padding: 17px; }
+.range-row input[type="number"] { min-height: 40px; }
+.field-group select, .field-group input[type="search"] { min-height: 42px; }
+.check-option { padding: 9px 10px; }
+
+.situation-list { max-height: 500px; gap: 9px; }
+.situation-btn {
+  padding: 13px 15px;
+  border-radius: 13px;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+.situation-btn:hover { transform: translateX(2px); }
+.situation-btn.is-selected { box-shadow: inset 4px 0 0 var(--accent); }
+.sit-cat { letter-spacing: 0.07em; }
+
+.sticky-result {
+  top: 158px;
+  padding: 24px;
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+.verdict-banner { padding: 16px 18px; border-radius: 15px; }
+.verdict-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; }
+.rx-card { padding: 17px; border-radius: 15px; }
+.rx-dose { font-size: 1.08rem; line-height: 1.5; }
+.clinical-block { padding: 14px 16px; border-radius: 14px; }
+.result-actions { gap: 10px; }
+.btn-primary, .btn-secondary {
+  min-height: 42px;
+  justify-content: center;
+  padding: 9px 16px;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+.btn-primary { box-shadow: 0 5px 14px rgba(18, 55, 42, 0.16); }
+.btn-primary:hover, .btn-secondary:hover { transform: translateY(-1px); }
+
+.directory-grid { gap: 16px; }
+.dir-card, .ref-card { padding: 21px; }
+.dir-card { transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.dir-card:hover { transform: translateY(-3px); border-color: var(--accent-border); box-shadow: var(--shadow-md); }
+.table-scroll { border-radius: 12px; }
+table.clinical-table { font-size: 0.88rem; }
+table.clinical-table th, table.clinical-table td { padding: 10px 12px; }
+table.clinical-table th { color: var(--accent); }
+
+.app-footer {
+  padding-top: 24px;
+  padding-bottom: 42px;
+  line-height: 1.65;
+}
+.app-footer strong { color: var(--text); }
+.app-footer .disclaimer { max-width: 960px; font-size: 0.8rem; }
+.toast { box-shadow: var(--shadow-md); }
+
+:where(button, a, input, select):focus-visible {
+  outline: 3px solid var(--brand-lime);
+  outline-offset: 3px;
+}
+
+@media (max-width: 920px) {
+  .app-main { padding-top: 20px; }
+  .sticky-result { padding: 20px; }
+}
+
+@media (max-width: 600px) {
+  .header-inner { gap: 12px; }
+  .brand-block { width: 100%; }
+  .header-actions { gap: 8px; }
+  .quick-search-wrap { flex-basis: 100%; }
+  .quick-search-wrap input { font-size: 0.8rem; }
+  .companion-link { flex: 1; justify-content: center; }
+  .main-nav { gap: 4px; }
+  .nav-tab { padding: 9px 12px; font-size: 0.82rem; }
+  .app-main { padding-top: 14px; }
+  .legend-bar { gap: 10px; padding: 12px; }
+  .legend-item { align-items: flex-start; }
+  .card, .sticky-result, .ref-card, .dir-card { padding: 16px; }
+  .segmented { grid-template-columns: 1fr; border-radius: 14px; }
+  .seg-btn { border-radius: 10px; }
+  .result-actions > * { flex: 1 1 100%; }
+}
+
+.pages-nav {
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.pages-menu {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.pages-menu > summary {
+  min-height: 36px;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9px;
+  color: rgba(255, 253, 247, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pages-menu > summary::-webkit-details-marker { display: none; }
+.pages-menu > summary:hover, .pages-menu[open] > summary { background: rgba(255, 255, 255, 0.15); }
+.pages-chevron { transition: transform 160ms ease; }
+.pages-menu[open] .pages-chevron { transform: rotate(180deg); }
+.pages-menu summary:focus-visible {
+  outline: 3px solid var(--brand-lime);
+  outline-offset: 3px;
+}
+
+.pages-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: min(20rem, calc(100vw - 2.5rem));
+  max-height: min(70vh, 24rem);
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.pages-summary { margin: 0; padding: 9px 10px; color: var(--text-muted); font-size: 0.82rem; }
+.pages-options { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.pages-option {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 0.86rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.pages-option:hover { color: var(--accent); background: var(--accent-soft); }
+.pages-option small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.pages-message { margin: 0; padding: 9px 10px; color: var(--text-muted); font-size: 0.84rem; }
+.pages-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 8px 8px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--accent);
+  background: var(--surface-alt);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pages-retry:hover { border-color: var(--accent-border); }
+
+/* Clinical decision-support design system */
+:root {
+  color-scheme: light;
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-alt: #f6f8fb;
+  --border: #dce4ee;
+  --border-strong: #aab8ca;
+  --text: #14263d;
+  --text-muted: #4c5d73;
+  --accent: #155e9b;
+  --accent-soft: #eaf3fb;
+  --accent-border: #b4d2ec;
+  --rouge: #b42318;
+  --rouge-bg: #fef3f2;
+  --rouge-border: #fecdca;
+  --rouge-text: #912018;
+  --orange: #8a4b08;
+  --orange-bg: #fff7e6;
+  --orange-border: #f3d08b;
+  --orange-text: #754400;
+  --vert: #167446;
+  --vert-bg: #ecfdf3;
+  --vert-border: #abefc6;
+  --vert-text: #05603a;
+  --brand-lime: #bfdbfe;
+  --brand-orange: #f59e0b;
+  --focus-ring: #2563eb;
+  --shadow-sm: 0 1px 3px rgba(20, 38, 61, 0.07), 0 1px 2px rgba(20, 38, 61, 0.04);
+  --shadow-md: 0 16px 36px rgba(20, 38, 61, 0.12);
+  --radius: 16px;
+  --radius-sm: 12px;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1726;
+  --surface: #162235;
+  --surface-alt: #1b2b41;
+  --border: #30445e;
+  --border-strong: #536a86;
+  --text: #edf4fb;
+  --text-muted: #b4c3d6;
+  --accent: #8ac5f0;
+  --accent-soft: #1c344b;
+  --accent-border: #365d7e;
+  --rouge: #f97066;
+  --rouge-bg: #401d20;
+  --rouge-border: #7a3034;
+  --rouge-text: #fda29b;
+  --orange: #f6c453;
+  --orange-bg: #382b12;
+  --orange-border: #69501e;
+  --orange-text: #fcd77a;
+  --vert: #75e0a7;
+  --vert-bg: #123525;
+  --vert-border: #246044;
+  --vert-text: #86efac;
+  --brand-lime: #9fc5ff;
+  --brand-orange: #ffbd66;
+  --focus-ring: #93c5fd;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 18px 42px rgba(0, 0, 0, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 190px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55;
+}
+
+button, input, select { font: inherit; }
+button, input, select, .rx-dose, .clinical-table { font-variant-numeric: tabular-nums; }
+.container { max-width: 1440px; padding-right: 24px; padding-left: 24px; }
+
+.app-header {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-bottom-color: var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(14px);
+}
+.header-inner { min-height: 72px; padding-top: 12px; padding-bottom: 12px; }
+.brand-block { gap: 12px; }
+.brand-badge {
+  gap: 4px;
+  padding: 8px 6px;
+  border: 1px solid #263b55;
+  border-radius: 10px;
+  background: #14263d;
+}
+.brand-badge .dot { width: 9px; height: 9px; }
+.brand-badge .dot.red { background: #f97066; }
+.brand-badge .dot.orange { background: #f6c453; }
+.brand-badge .dot.green { background: #75e0a7; }
+.brand-eyebrow { color: var(--accent); letter-spacing: 0.09em; }
+.brand-block h1 {
+  color: var(--text);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+.header-actions { gap: 8px; }
+.quick-search-wrap { max-width: 460px; }
+.quick-search-wrap input {
+  min-height: 44px;
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.quick-search-wrap input::placeholder { color: var(--text-muted); opacity: 0.86; }
+.quick-search-wrap input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.search-hint { color: var(--text-muted); border-color: var(--border-strong); }
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  transition: background 160ms ease, border-color 160ms ease;
+}
+.icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+.main-nav { gap: 6px; padding-bottom: 8px; }
+.nav-tab {
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  transition: background 140ms ease, color 140ms ease;
+}
+.nav-tab:hover { color: var(--text); background: var(--surface-alt); }
+.nav-tab.is-active {
+  color: #ffffff;
+  background: var(--accent);
+  box-shadow: none;
+}
+html[data-theme='dark'] .nav-tab.is-active { color: #0b1c2b; }
+.pages-nav { padding-bottom: 10px; }
+.pages-menu > summary {
+  min-height: 36px;
+  border-color: var(--border);
+  border-radius: 9px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+.pages-menu > summary:hover, .pages-menu[open] > summary {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.pages-menu summary:focus-visible { outline-color: var(--focus-ring); }
+.pages-dropdown { border-color: var(--border); }
+
+.app-main { padding-top: 20px; padding-bottom: 48px; }
+.legend-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 10px;
+  border-color: var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+.legend-item {
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+}
+.status-pill {
+  padding: 4px 8px;
+  font-size: 0.69rem;
+  letter-spacing: 0.015em;
+}
+.status-pill::before { width: 7px; height: 7px; }
+
+.calc-layout {
+  grid-template-columns: minmax(350px, 0.94fr) minmax(0, 1.06fr);
+  gap: 20px;
+  align-items: start;
+}
+.card, .sticky-result, .ref-card, .dir-card {
+  border-color: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card {
+  margin-bottom: 14px;
+  padding: 20px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+.card h2, .ref-card h2 {
+  color: var(--text);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+.card-head { margin-bottom: 14px; }
+.card-head h2 { margin: 0; }
+.btn-primary, .btn-secondary {
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+.btn-primary { background: var(--accent); color: #ffffff; box-shadow: none; }
+html[data-theme='dark'] .btn-primary { color: #0b1c2b; }
+.btn-secondary { border-color: var(--border-strong); background: var(--surface); color: var(--text); }
+a.btn-secondary { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.btn-primary:hover, .btn-secondary:hover { filter: none; transform: translateY(-1px); }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000000); }
+.btn-secondary:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.segmented {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-color: var(--border);
+  border-radius: 11px;
+  background: var(--surface-alt);
+}
+.segmented--age { margin-bottom: 14px; }
+.seg-btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.3;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+.seg-btn:hover { color: var(--text); background: var(--surface); }
+.seg-btn.is-active {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+html[data-theme='dark'] .seg-btn.is-active { color: var(--accent); }
+.pediatric-box {
+  margin-bottom: 14px;
+  padding: 14px;
+  border-color: var(--accent-border);
+  border-radius: 11px;
+  background: var(--accent-soft);
+}
+.ped-grid { gap: 14px; }
+.field-group { gap: 6px; margin-bottom: 12px; }
+.field-group label { color: var(--text); font-size: 0.82rem; font-weight: 650; }
+.field-group select, .field-group input[type="search"] {
+  min-height: 44px;
+  padding: 9px 12px;
+  border-color: var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.field-group select:focus, .field-group input[type="search"]:focus {
+  border-color: var(--accent);
+  outline: 3px solid color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.field-hint { color: var(--text-muted); font-size: 0.78rem; }
+.field-group--terrain { margin-top: 14px; }
+.range-row { gap: 12px; }
+.range-row input[type="range"] { accent-color: var(--accent); }
+.range-row input[type="number"] {
+  width: 82px;
+  min-height: 44px;
+  padding: 7px 9px;
+  border-color: var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 750;
+  text-align: center;
+}
+.ped-tag { padding: 5px 9px; border-color: var(--border-strong); background: var(--surface); }
+.ped-tag.warn { border-color: var(--orange-border); background: var(--orange-bg); color: var(--orange-text); }
+.toggle-grid { gap: 7px; margin-top: 10px; }
+.check-option {
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.check-option:hover { background: var(--surface-alt); }
+.check-option input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.check-option:has(#allergyCheck:checked) {
+  border-color: var(--rouge-border);
+  background: var(--rouge-bg);
+  color: var(--rouge-text);
+  font-weight: 700;
+}
+.check-option:has(#renalCheck:checked), .check-option:has(#pregnancyCheck:checked) {
+  border-color: var(--orange-border);
+  background: var(--orange-bg);
+  color: var(--orange-text);
+  font-weight: 700;
+}
+
+.situation-list {
+  max-height: min(52vh, 500px);
+  gap: 7px;
+  padding: 2px 4px 2px 1px;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.situation-btn {
+  position: relative;
+  min-height: 58px;
+  padding: 10px 12px 10px 15px;
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+.situation-btn:hover { border-color: var(--accent); background: var(--accent-soft); transform: none; }
+.situation-btn.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.sit-cat { margin-bottom: 3px; color: var(--accent); font-size: 0.68rem; letter-spacing: 0.055em; }
+.sit-title { color: var(--text); font-size: 0.86rem; line-height: 1.4; }
+
+.calc-output { min-width: 0; }
+.sticky-result {
+  position: sticky;
+  top: 184px;
+  padding: 20px;
+  border-color: var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.sticky-result:has(.verdict-banner.rouge) { border-color: var(--rouge-border); }
+.sticky-result:has(.verdict-banner.orange) { border-color: var(--orange-border); }
+.sticky-result:has(.verdict-banner.vert) { border-color: var(--vert-border); }
+.verdict-banner {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 13px 15px;
+  border: 1px solid;
+  border-radius: 11px;
+}
+.verdict-banner.rouge { border-left: 5px solid var(--rouge); }
+.verdict-banner.orange { border-left: 5px solid var(--orange); }
+.verdict-banner.vert { border-left: 5px solid var(--vert); }
+.traffic-svg { width: 28px; height: 64px; }
+.verdict-badge-label { margin-bottom: 3px; font-size: 0.7rem; letter-spacing: 0.055em; }
+.verdict-title {
+  color: inherit;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: 1.16rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.patient-context {
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+.context-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 14px; }
+.context-item { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.context-item > span { color: var(--text-muted); font-size: 0.69rem; font-weight: 750; letter-spacing: 0.055em; text-transform: uppercase; }
+.context-item > strong { color: var(--text); font-size: 0.82rem; line-height: 1.35; overflow-wrap: anywhere; }
+.context-item--situation { grid-column: 1 / -1; }
+.safety-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.safety-flag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 4px 8px;
+  border: 1px solid;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.safety-flag--critical { border-color: var(--rouge-border); background: var(--rouge-bg); color: var(--rouge-text); }
+.safety-flag--caution { border-color: var(--orange-border); background: var(--orange-bg); color: var(--orange-text); }
+.safety-flag--clear { border-color: var(--vert-border); background: var(--vert-bg); color: var(--vert-text); }
+.decision-summary { margin: 0 0 16px; color: var(--text); font-size: 0.91rem; line-height: 1.55; }
+.prescription-section { margin: 0 0 16px; }
+.prescription-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 9px;
+  margin: 0 0 9px;
+  color: var(--text);
+  font-size: 0.87rem;
+  font-weight: 750;
+}
+.prescription-section-title span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.rx-card {
+  margin-bottom: 9px;
+  padding: 14px;
+  border-color: var(--accent-border);
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.rx-card.is-alternative {
+  border-color: var(--border);
+  background: var(--surface-alt);
+}
+.rx-drug-head { align-items: flex-start; }
+.rx-drug-head strong { color: var(--text); font-size: 0.95rem; line-height: 1.35; }
+.amm-tag { padding: 3px 7px; }
+.rx-dose {
+  margin: 8px 0 6px;
+  color: var(--text);
+  font-size: clamp(1rem, 1.25vw, 1.16rem);
+  font-weight: 780;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.rx-formula { color: var(--text-muted); font-size: 0.79rem; line-height: 1.45; }
+.rx-calculation {
+  margin: 8px 0 6px;
+  padding: 7px 9px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.rx-route { margin: 0; }
+.clinical-block {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+.clinical-block h3 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 0.79rem;
+  font-weight: 750;
+}
+.clinical-block.alert-rouge { border-color: var(--rouge-border); background: var(--rouge-bg); }
+.clinical-block.alert-rouge h3 { color: var(--rouge-text); }
+.clinical-detail { margin: 0; color: var(--text); font-size: 0.83rem; line-height: 1.5; }
+.clinical-list { color: var(--text); font-size: 0.82rem; line-height: 1.5; }
+.clinical-list li + li { margin-top: 5px; }
+.result-actions { gap: 8px; margin-top: 14px; padding-top: 12px; }
+
+.directory-toolbar { margin-bottom: 14px; }
+.meta-caption { color: var(--text-muted); }
+.directory-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+.dir-card, .ref-card { padding: 18px; }
+.dir-card { gap: 8px; }
+.dir-card h3 { color: var(--text); font-size: 0.95rem; line-height: 1.4; }
+.dir-card p { color: var(--text-muted); line-height: 1.5; }
+.dir-card:hover { border-color: var(--accent-border); box-shadow: var(--shadow-sm); transform: none; }
+.dir-apply-btn { width: 100%; }
+.references-grid { gap: 14px; }
+.ref-card h2 { margin-bottom: 12px; }
+.clinical-table { color: var(--text); }
+.clinical-table th { background: var(--surface-alt); color: var(--text); }
+.clinical-table th, .clinical-table td { border-color: var(--border); }
+.app-footer {
+  padding-top: 20px;
+  padding-bottom: 32px;
+  border-color: var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.app-footer strong { color: var(--text); }
+.app-footer .disclaimer {
+  max-width: none;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--orange-border);
+  border-radius: 10px;
+  background: var(--orange-bg);
+  color: var(--orange-text);
+  font-size: 0.78rem;
+}
+.toast { right: 24px; bottom: 24px; border: 1px solid var(--border-strong); background: var(--text); color: var(--surface); }
+
+:where(button, a, input, select, summary):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 920px) {
+  .calc-layout { grid-template-columns: minmax(0, 1fr); }
+  .sticky-result { position: static; }
+  .header-actions { max-width: none; }
+  .app-main { padding-top: 16px; }
+}
+
+@media (max-width: 600px) {
+  .container { padding-right: 16px; padding-left: 16px; }
+  .header-inner { gap: 10px; }
+  .brand-block { width: auto; }
+  .brand-block h1 { font-size: 1.05rem; }
+  .header-actions { width: 100%; gap: 8px; }
+  .quick-search-wrap { flex: 1; min-width: 0; }
+  .quick-search-wrap input { font-size: 0.86rem; }
+  .main-nav { gap: 3px; padding-bottom: 7px; }
+  .nav-tab { min-height: 40px; padding: 8px 9px; font-size: 0.75rem; }
+  .pages-nav { padding-bottom: 9px; }
+  .app-main { padding-top: 12px; padding-bottom: 32px; }
+  .legend-bar { grid-template-columns: 1fr; gap: 4px; padding: 8px; }
+  .legend-item { justify-content: flex-start; padding: 4px; }
+  .card, .sticky-result, .ref-card, .dir-card { padding: 15px; }
+  .card-head { align-items: flex-start; }
+  .segmented:not(.segmented--age) { grid-template-columns: 1fr; }
+  .segmented--age { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .segmented--age .seg-btn { padding-right: 5px; padding-left: 5px; font-size: 0.78rem; }
+  .ped-grid { grid-template-columns: 1fr; }
+  .range-row input[type="range"] { min-width: 0; }
+  .check-option { min-height: 48px; }
+  .situation-list { max-height: 46vh; }
+  .sticky-result { position: static; }
+  .context-grid { gap: 9px; }
+  .context-item--situation { grid-column: 1 / -1; }
+  .verdict-title { font-size: 1.05rem; }
+  .rx-dose { font-size: 1rem; }
+  .result-actions > * { flex: 1 1 100%; }
+  .app-footer { padding-bottom: 24px; }
+  .toast { right: 16px; bottom: 16px; max-width: calc(100vw - 32px); }
+}
+
+@media (max-width: 380px) {
+  .brand-badge { display: none; }
+  .nav-tab { padding-right: 7px; padding-left: 7px; font-size: 0.71rem; }
+  .context-grid { grid-template-columns: 1fr; }
+  .context-item--situation { grid-column: auto; }
+}
+
+@media (max-height: 760px) and (min-width: 921px) {
+  .sticky-result { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root { color-scheme: light; --bg: #ffffff; --surface: #ffffff; --surface-alt: #ffffff; --text: #000000; --text-muted: #333333; }
+  body { background: #ffffff; color: #000000; }
+  .app-header, .legend-bar, .calc-inputs, .result-actions, .app-footer { display: none !important; }
+  .tab-panel { display: none !important; }
+  .tab-panel.is-active { display: block !important; }
+  .calc-layout { grid-template-columns: 1fr !important; }
+  .sticky-result { position: static; border: none; box-shadow: none; padding: 0; }
+  .patient-context, .clinical-block, .rx-card { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot orange"></span>
+          <span class="dot green"></span>
+        </div>
+        <div>
+          <p class="brand-eyebrow">HAS 2026 · Odontologie &amp; Stomatologie</p>
+          <h1>Antibiothérapie &amp; Prophylaxie</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="quick-search-wrap">
+          <input
+            id="globalSearchInput"
+            type="search"
+            placeholder="Chercher molécule, spécialité ou règle (Augmentin, Zithromax, 3 jours…)"
+            aria-label="Rechercher une molécule ou recommandation"
+            autocomplete="off"
+          >
+          <span id="searchHint" class="search-hint" aria-hidden="true">/</span>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" title="Basculer thème clair / sombre" aria-label="Basculer thème clair ou sombre">
+          <span>◐</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav container" aria-label="Navigation principale">
+      <button class="nav-tab is-active" data-tab="calculator" type="button">
+        <span>Calculateur HAS 2026</span>
+      </button>
+      <button class="nav-tab" data-tab="directory" type="button">
+        <span>Annuaire molécules</span>
+      </button>
+      <button class="nav-tab" data-tab="tables" type="button">
+        <span>Tableaux &amp; Pédiatrie</span>
+      </button>
+    </nav>
+    <nav class="pages-nav container" aria-label="Mes pages">
+      <details class="pages-menu">
+        <summary aria-controls="pagesDropdown">
+          Mes pages
+          <span class="pages-chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div id="pagesDropdown" class="pages-dropdown" aria-live="polite" aria-busy="true">
+          <p class="pages-message" role="status">Chargement des pages…</p>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main class="container app-main">
+    <section class="legend-bar" aria-label="Légende décisionnelle">
+      <div class="legend-item">
+        <span class="status-pill vert">Pas d’ATB</span>
+        <span>Geste étiologique local seul (HAS 2026)</span>
+      </div>
+      <div class="legend-item">
+        <span class="status-pill orange">ATB Indiquée</span>
+        <span>Prescription ciblée + réévaluation 48–72 h</span>
+      </div>
+      <div class="legend-item">
+        <span class="status-pill rouge">Urgence / CI</span>
+        <span>Milieu hospitalier ou geste contre-indiqué</span>
+      </div>
+    </section>
+
+    <!-- ONGLET 1 : CALCULATEUR & ARBRE -->
+    <section id="tab-calculator" class="tab-panel is-active">
+      <div class="calc-layout">
+        <div class="calc-inputs">
+          <div class="card">
+            <div class="card-head">
+              <h2>1. Objectif de prescription</h2>
+              <button id="resetCalcBtn" class="btn-secondary" type="button">Réinitialiser</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Type de prescription">
+              <button id="modeProphBtn" class="seg-btn is-active" data-mode="prophylaxie" type="button" aria-pressed="true">Antibioprophylaxie (Pré-op)</button>
+              <button id="modeCurBtn" class="seg-btn" data-mode="curatif" type="button" aria-pressed="false">Antibiothérapie curative</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>2. Profil patient (Adulte / Enfant, Poids &amp; Âge)</h2>
+            <div class="segmented segmented--age" role="group" aria-label="Catégorie d'âge">
+              <button id="ageAdultBtn" class="seg-btn is-active" data-age-type="adulte" type="button" aria-pressed="true">Adulte</button>
+              <button id="ageChildBtn" class="seg-btn" data-age-type="enfant" type="button" aria-pressed="false">Enfant (&lt; 18 ans)</button>
+            </div>
+
+            <div id="pediatricControls" class="pediatric-box hidden">
+              <div class="ped-grid">
+                <div class="field-group">
+                  <label for="weightInput">Poids (kg)</label>
+                  <div class="range-row">
+                    <input id="weightRange" type="range" min="5" max="70" step="1" value="22">
+                    <input id="weightInput" type="number" min="4" max="110" step="0.5" value="22">
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="ageInput">Âge (ans)</label>
+                  <div class="range-row">
+                    <input id="ageRange" type="range" min="1" max="17" step="0.5" value="7">
+                    <input id="ageInput" type="number" min="0.5" max="17.5" step="0.5" value="7">
+                  </div>
+                </div>
+              </div>
+              <div id="pediatricBadges" class="ped-badges"></div>
+            </div>
+
+            <div class="field-group field-group--terrain">
+              <label for="terrainSelect">Terrain médical du patient</label>
+              <select id="terrainSelect"></select>
+              <p id="terrainHint" class="field-hint"></p>
+            </div>
+
+            <div class="toggle-grid">
+              <label class="check-option">
+                <input id="allergyCheck" type="checkbox">
+                <span>Allergie avérée aux pénicillines (β-lactamines)</span>
+              </label>
+              <label class="check-option">
+                <input id="renalCheck" type="checkbox">
+                <span>Insuffisance rénale sévère (DFG &lt; 30 ml/min)</span>
+              </label>
+              <label class="check-option">
+                <input id="pregnancyCheck" type="checkbox">
+                <span>Grossesse ou allaitement (vérification CRAT)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 id="situationHeading">3. Acte invasif prévu</h2>
+            <div class="field-group">
+              <label for="situationFilterInput">Filtrer la situation clinique</label>
+              <input id="situationFilterInput" type="search" placeholder="Ex. implant, avulsion, abcès, cellulite, sinusite…">
+            </div>
+            <div id="situationList" class="situation-list"></div>
+          </div>
+        </div>
+
+        <aside class="calc-output" aria-live="polite">
+          <div id="prescriptionCard" class="sticky-result"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : ANNUAIRE MOLÉCULES -->
+    <section id="tab-directory" class="tab-panel">
+      <div class="directory-toolbar">
+        <span id="directoryMeta" class="meta-caption"></span>
+      </div>
+      <div id="directoryGrid" class="directory-grid"></div>
+    </section>
+
+    <!-- ONGLET 3 : TABLEAUX & PÉDIATRIE -->
+    <section id="tab-tables" class="tab-panel">
+      <div id="tablesContent" class="references-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer container">
+    <p>
+      <strong>Aide à la prescription ATB HAS 2026</strong> — Recommandations <em>« Prescription des antibiotiques en pratique bucco-dentaire »</em> (HAS, sept. 2026) &amp; <em>Endocardite infectieuse</em> (HAS 2024).
+    </p>
+    <p class="disclaimer">
+      Avertissement clinique : vérifiez systématiquement les antécédents, allergies, interactions et la fonction rénale/hépatique avant signature de l’ordonnance. Les prescriptions hors AMM s’effectuent sous la responsabilité du prescripteur avec information du patient/représentant légal.
+    </p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(() => {
+  'use strict';
+
+/**
+ * Données cliniques structurées — Prescription des antibiotiques en pratique bucco-dentaire (HAS 2026 + EI HAS 2024).
+ */
+
+const ATB_META = {
+  title: 'Aide à la Prescription ATB — HAS 2026',
+  subtitle: 'Adulte & Pédiatrie (poids / âge) · Prophylaxie & Curatif',
+  guidelines: 'Recommandations HAS sept. 2026 (remplace Afssaps 2011) & HAS/ESC 2024 (Endocardite Infectieuse)',
+  companionUrlDrive: './risques-implantologie.html',
+  companionUrlPages: './risques-implantologie.html',
+  generalPrinciples: [
+    'Le geste étiologique local prime toujours : un antibiotique ne remplace ni ne diffère le drainage, la pulpectomie, le débridement ou l’avulsion.',
+    'Pas d’antibiotique pour une douleur dentaire isolée ou purement inflammatoire (pulpite, alvéolite sèche, gingivite).',
+    'Durée curative courte de référence : 3 jours (prolongeable de 2 jours si persistance après réévaluation, hors azithromycine), sauf ostéite/ostéomyélite (≥ 14 jours).',
+    'Réévaluation clinique obligatoire à 48–72 heures (consultation, téléconsultation ou téléphone).',
+    'Fin des associations systématiques « de couverture » sous AINS ou corticoïdes et abandon de l’antibiothérapie locale.',
+    'Pédiatrie : calculer en mg/kg sans jamais dépasser la dose adulte ; formes sèches (comprimés/gélules) contre-indiquées avant 6 ans.'
+  ]
+};
+
+const TERRAINS = [
+  { id: 'general', label: 'Population générale', detail: 'Patient sans facteur de risque infectieux particulier.' },
+  { id: 'immunodeprime', label: 'Patient immunodéprimé', detail: 'Risque infectieux augmenté — concertation requise avec le médecin référent.' },
+  { id: 'ei_haut', label: 'Haut risque d’Endocardite Infectieuse (HAS 2024)', detail: 'ATCD d’EI, valve prothétique, cardiopathie cyanogène non traitée, assistance ventriculaire.' },
+  { id: 'onm', label: 'Risque d’Ostéonécrose des Mâchoires (ONM)', detail: 'Bisphosphonates, dénosumab (IRO), anti-angiogéniques ou irradiation cervico-faciale.' }
+];
+
+const DRUG_SPECS = {
+  amox_proph: {
+    id: 'amox_proph',
+    name: 'Amoxicilline',
+    route: 'PO — prise unique 30 à 60 min avant l’acte',
+    adultLabel: '2 g en prise unique',
+    mgPerKg: 50,
+    maxTotalMg: 2000,
+    dosesPerDay: 1,
+    minAgeYears: 0,
+    horsAmm: false,
+    pediatricFormNote: 'Enfant < 6 ans : suspension buvable adaptée au poids.'
+  },
+  clarithro_proph: {
+    id: 'clarithro_proph',
+    name: 'Clarithromycine',
+    route: 'PO — prise unique 30 à 60 min avant l’acte',
+    adultLabel: '500 mg en prise unique',
+    mgPerKg: 15,
+    maxTotalMg: 500,
+    dosesPerDay: 1,
+    minAgeYears: 0,
+    horsAmm: true,
+    pediatricFormNote: 'Enfant < 6 ans : suspension buvable pédiatrique (hors AMM en prophylaxie).'
+  },
+  azithro_proph: {
+    id: 'azithro_proph',
+    name: 'Azithromycine',
+    route: 'PO — prise unique 30 à 60 min avant l’acte',
+    adultLabel: '500 mg en prise unique',
+    mgPerKg: 20,
+    maxTotalMg: 500,
+    dosesPerDay: 1,
+    minAgeYears: 0,
+    horsAmm: true,
+    pediatricFormNote: 'Enfant < 6 ans : suspension buvable adaptée au poids (alternative préférentielle EI HAS 2024 ; hors AMM).'
+  },
+  pristina_proph: {
+    id: 'pristina_proph',
+    name: 'Pristinamycine',
+    route: 'PO — prise unique 30 à 60 min avant l’acte',
+    adultLabel: '1 g en prise unique',
+    mgPerKg: 25,
+    maxTotalMg: 1000,
+    dosesPerDay: 1,
+    minAgeYears: 6,
+    horsAmm: true,
+    pediatricFormNote: 'Contre-indiquée < 6 ans (comprimés uniquement). Hors AMM en prophylaxie.'
+  },
+  amox_cur: {
+    id: 'amox_cur',
+    name: 'Amoxicilline',
+    route: 'PO — à répartir sur la journée',
+    adultLabel: '1 g × 3/j (soit 3 g/j)',
+    mgPerKg: 50,
+    maxTotalMg: 3000,
+    dosesPerDay: 3,
+    minAgeYears: 0,
+    horsAmm: false,
+    pediatricFormNote: 'Suspension buvable < 6 ans. En pédiatrie, privilégier 2 prises/j si la répartition en 3 prises est difficile.'
+  },
+  amox_clav_cur: {
+    id: 'amox_clav_cur',
+    name: 'Amoxicilline + Acide clavulanique',
+    route: 'PO — dose exprimée en équivalent amoxicilline',
+    adultLabel: '1 g / 125 mg × 3/j (soit 3 g/j)',
+    mgPerKg: 80,
+    maxTotalMg: 3000,
+    dosesPerDay: 3,
+    minAgeYears: 0,
+    horsAmm: false,
+    pediatricFormNote: 'Suspension buvable pédiatrique dose-poids (80 mg/kg/j en 3 prises, max 3 g/j).'
+  },
+  clarithro_cur: {
+    id: 'clarithro_cur',
+    name: 'Clarithromycine',
+    route: 'PO — en 2 prises par jour',
+    adultLabel: '500 mg × 2/j (soit 1 g/j)',
+    mgPerKg: 15,
+    maxTotalMg: 1000,
+    dosesPerDay: 2,
+    minAgeYears: 0,
+    horsAmm: true,
+    pediatricFormNote: 'Suspension buvable < 6 ans. Prescription hors AMM en odontologie (informer le patient / parents).'
+  },
+  metronidazole_cur: {
+    id: 'metronidazole_cur',
+    name: 'Métronidazole',
+    route: 'PO — en 2 à 3 prises par jour',
+    adultLabel: '500 mg × 3/j (soit 1,5 g/j)',
+    mgPerKg: 30,
+    maxTotalMg: 1500,
+    dosesPerDay: 3,
+    minAgeYears: 0,
+    horsAmm: false,
+    pediatricFormNote: 'Suspension buvable adaptée < 6 ans (ou 2 prises/j selon galénique pédiatrique).'
+  },
+  azithro_cur: {
+    id: 'azithro_cur',
+    name: 'Azithromycine',
+    route: 'PO — 1 seule prise par jour',
+    adultLabel: '500 mg × 1/j',
+    mgPerKg: 20,
+    maxTotalMg: 500,
+    dosesPerDay: 1,
+    minAgeYears: 0,
+    horsAmm: true,
+    pediatricFormNote: 'Suspension buvable < 6 ans. Durée fixe 3 jours non prolongeable (hors AMM).'
+  },
+  pristina_cur: {
+    id: 'pristina_cur',
+    name: 'Pristinamycine',
+    route: 'PO — au cours des repas, en 2 prises',
+    adultLabel: '1 g × 2/j (soit 2 g/j)',
+    mgPerKg: 50,
+    maxTotalMg: 2000,
+    dosesPerDay: 2,
+    minAgeYears: 6,
+    horsAmm: true,
+    pediatricFormNote: 'Strictement ≥ 6 ans (comprimés uniquement). Réservée en alternative ciblée (ex. sinusite).'
+  },
+  amox_paro: {
+    id: 'amox_paro',
+    name: 'Amoxicilline (bithérapie parodontale)',
+    route: 'PO — associée au métronidazole',
+    adultLabel: '500 mg × 3/j (soit 1,5 g/j)',
+    mgPerKg: 50,
+    maxTotalMg: 1500,
+    dosesPerDay: 3,
+    minAgeYears: 0,
+    horsAmm: false,
+    pediatricFormNote: 'Indication exceptionnelle chez l’enfant : avis parodontal/pédiatrique spécialisé requis.'
+  }
+};
+
+const PROPHYLAXIE_SITUATIONS = [
+  {
+    id: 'soins_non_sanglants',
+    title: 'Soins conservateurs, prothèse, radiographie ou anesthésie sur muqueuse saine',
+    category: 'Acte non invasif',
+    byTerrain: {
+      general: { status: 'none', summary: 'Aucune antibioprophylaxie recommandée pour les actes non invasifs sans effraction gingivale.' },
+      immunodeprime: { status: 'none', summary: 'Pas d’antibioprophylaxie pour les soins conservateurs/prothétiques non sanglants.' },
+      ei_haut: { status: 'none', summary: 'Pas d’antibioprophylaxie en l’absence de manipulation gingivale, péri-apicale ou d’effraction muqueuse (HAS 2024).' },
+      onm: { status: 'none', summary: 'Pas d’antibioprophylaxie pour les soins préventifs ou restaurateurs non sanglants (HAS 2026 Grade AE).' }
+    }
+  },
+  {
+    id: 'detartrage_gingival',
+    title: 'Détartrage, surfaçage radiculaire, sondage parodontal ou pose de digue gingivale',
+    category: 'Parodontologie non chirurgicale',
+    byTerrain: {
+      general: { status: 'none', summary: 'Aucune antibioprophylaxie recommandée en population générale (HAS 2026).' },
+      immunodeprime: { status: 'indicated_conditional', summary: 'Pas systématique ; à discuter avec le médecin référent si immunodépression sévère (neutropénie profonde) ou saignement important.' },
+      ei_haut: { status: 'indicated', summary: 'Antibioprophylaxie OBLIGATOIRE (HAS 2024) : manipulation gingivale avec bactériémie chez un patient à haut risque d’EI.' },
+      onm: { status: 'none', summary: 'Actes non chirurgicaux de prévention : antibioprophylaxie non recommandée (HAS 2026 Grade AE), privilégiant la douceur mécanique et la chlorhexidine.' }
+    }
+  },
+  {
+    id: 'endo_non_chir',
+    title: 'Traitement endodontique non chirurgical (pulpectomie, préparation canalaire)',
+    category: 'Endodontie',
+    byTerrain: {
+      general: { status: 'none', summary: 'Pas d’antibioprophylaxie en population générale pour une endodontie non chirurgicale.' },
+      immunodeprime: { status: 'indicated_conditional', summary: 'Non systématique ; envisagée au cas par cas selon le degré d’immunodépression et l’avis du médecin référent.' },
+      ei_haut: { status: 'indicated', summary: 'Antibioprophylaxie OBLIGATOIRE (HAS 2024) dès manipulation de la région péri-apicale ou pose de digue au contact gingival.' },
+      onm: { status: 'none', summary: 'Endodontie non chirurgicale : privilégier le traitement canalaire conservateur atraumatique pour éviter l’avulsion.' }
+    }
+  },
+  {
+    id: 'avulsion_simple',
+    title: 'Avulsion dentaire simple (dent sur arcade sans ostéotomie)',
+    category: 'Chirurgie orale',
+    byTerrain: {
+      general: { status: 'none', summary: 'L’antibioprophylaxie n’est PAS systématique pour une avulsion simple en population générale (HAS 2026).' },
+      immunodeprime: { status: 'indicated', summary: 'Antibioprophylaxie recommandée chez le patient immunodéprimé en coordination avec le médecin référent.' },
+      ei_haut: { status: 'indicated', summary: 'Antibioprophylaxie OBLIGATOIRE (HAS 2024) + antisepsie préalable.' },
+      onm: { status: 'indicated', summary: 'Acte osseux chez patient à risque d’ONM : antibioprophylaxie impérative (protocole strict en concertation médicale, fermeture sans tension).' }
+    }
+  },
+  {
+    id: 'avulsion_complexe',
+    title: 'Avulsion chirurgicale complexe / dent incluse (dent de sagesse, ostéotomie)',
+    category: 'Chirurgie orale',
+    byTerrain: {
+      general: { status: 'indicated', summary: 'Antibioprophylaxie recommandée pour les avulsions chirurgicales laborieuses / dents incluses avec ostéotomie (HAS 2026).' },
+      immunodeprime: { status: 'indicated', summary: 'Antibioprophylaxie obligatoire + accord du médecin référent.' },
+      ei_haut: { status: 'indicated', summary: 'Antibioprophylaxie OBLIGATOIRE (HAS 2024) + asepsie stricte.' },
+      onm: { status: 'indicated', summary: 'Risque majeur d’ONM : évaluer la balance B/R (CI si contexte malin sauf urgence absolue hospitalière ; si bénin < 5a : ATB dès la veille jusqu’à cicatrisation).' }
+    }
+  },
+  {
+    id: 'implant_simple',
+    title: 'Pose d’implant(s) simple(s) (≤ 3 implants, < 1 h 30, os natif sans ROG)',
+    category: 'Implantologie',
+    byTerrain: {
+      general: { status: 'none_note', summary: 'En population générale sur os sain, la pose simple d’implant ne nécessite PAS d’antibioprophylaxie systématique (HAS 2026), sauf facteurs de risque locaux (os peu vascularisé, antécédent d’échec).' },
+      immunodeprime: { status: 'indicated', summary: 'Antibioprophylaxie recommandée (et validation médicale préalable des critères biologiques/comorbidités).' },
+      ei_haut: { status: 'indicated', summary: 'Pose possible depuis HAS 2024 UNIQUEMENT avec antibioprophylaxie systématique, CHX 0,12–0,20 % ≥ 1 min, asepsie stricte, et en l’absence de diabète déséquilibré ou tabac actif.' },
+      onm: { status: 'indicated_onm', summary: 'Si contexte malin : CONTRE-INDICATION ABSOLUE aux implants. Si bénin < 5 ans sans comorbidité (SFMSCMCO 2013) : ATB dès la veille jusqu’à cicatrisation complète.' }
+    },
+    pediatricWarning: 'Remarque pédiatrique : la pose d’implants ostéo-intégrés est exceptionnellement envisagée avant la fin de la croissance cranio-faciale.'
+  },
+  {
+    id: 'implant_complexe',
+    title: 'Chirurgie implantaire complexe (> 3 implants, > 1 h 30, avulsion-implantation immédiate, greffe / ROG)',
+    category: 'Implantologie avancée',
+    byTerrain: {
+      general: { status: 'indicated', summary: 'Antibioprophylaxie recommandée pour la chirurgie implantaire complexe/multiple ou avec greffe osseuse (HAS 2026 Grade AE).' },
+      immunodeprime: { status: 'indicated', summary: 'Antibioprophylaxie obligatoire + avis du médecin référent ; limiter l’invasivité chirurgicale.' },
+      ei_haut: { status: 'contraindicated_rog', summary: 'CONTRE-INDICATION ABSOLUE à toute technique utilisant une membrane de régénération osseuse (ROG) chez le patient à haut risque d’EI (HAS 2024).' },
+      onm: { status: 'contraindicated_onm', summary: 'Chirurgies pré-implantaires lourdes / greffes déconseillées ou contre-indiquées sous IRO / radiothérapie > 35–40 Gy.' }
+    },
+    pediatricWarning: 'Remarque pédiatrique : la pose d’implants ou greffes pré-implantaires n’est pas indiquée avant la fin de la croissance.'
+  },
+  {
+    id: 'degagement_implant',
+    title: 'Dégagement d’implant simple ou biopsie des tissus mous',
+    category: 'Chirurgie muqueuse',
+    byTerrain: {
+      general: { status: 'none', summary: 'Aucune antibioprophylaxie nécessaire pour un dégagement d’implant simple ou une biopsie muqueuse (HAS 2026).' },
+      immunodeprime: { status: 'indicated_conditional', summary: 'À évaluer selon le degré d’immunodépression et la suture muqueuse.' },
+      ei_haut: { status: 'indicated', summary: 'Effraction muqueuse/péri-implantaire chez patient à haut risque d’EI : antibioprophylaxie requise (HAS 2024).' },
+      onm: { status: 'none', summary: 'Pas d’antibioprophylaxie si geste strictement muqueux sans exposition osseuse.' }
+    }
+  },
+  {
+    id: 'chirurgie_paro_apicale',
+    title: 'Chirurgie parodontale ou endodontique apicale (lambeau d’accès, résection apicale)',
+    category: 'Chirurgie orale / Paro',
+    byTerrain: {
+      general: { status: 'indicated_conditional', summary: 'Non systématique ; envisagée selon l’exposition osseuse, la durée (> 1 h 30) ou l’adjonction d’une greffe.' },
+      immunodeprime: { status: 'indicated', summary: 'Antibioprophylaxie recommandée en accord avec le médecin référent.' },
+      ei_haut: { status: 'indicated', summary: 'Antibioprophylaxie OBLIGATOIRE (HAS 2024), sans membrane de ROG.' },
+      onm: { status: 'indicated', summary: 'Acte exposant l’os alvéolaire : antibioprophylaxie stricte et gestion atraumatique du périoste.' }
+    }
+  },
+  {
+    id: 'reimplantation_trauma',
+    title: 'Réimplantation d’une dent permanente expulsée (traumatologie)',
+    category: 'Traumatologie',
+    byTerrain: {
+      general: { status: 'none', summary: 'En population générale, l’antibioprophylaxie lors d’une réimplantation n’est pas recommandée systématiquement (HAS 2026 Grade C).' },
+      immunodeprime: { status: 'indicated', summary: 'Antibioprophylaxie recommandée compte tenu de la souillure fréquente et du terrain immunodéprimé.' },
+      ei_haut: { status: 'indicated', summary: 'Antibioprophylaxie OBLIGATOIRE (HAS 2024) avant réimplantation d’une dent avulsée.' },
+      onm: { status: 'indicated', summary: 'Antibioprophylaxie recommandée compte tenu de l’effraction osseuse alvéolaire.' }
+    }
+  }
+];
+
+const CURATIF_SITUATIONS = [
+  {
+    id: 'pulpite_douleur',
+    title: 'Douleur dentaire isolée · Pulpite aiguë · Parodontite apicale chronique',
+    category: 'Sans indication d’ATB',
+    alwaysLocalOnly: true,
+    note: 'Origine inflammatoire : le traitement étiologique local (pulpectomie / drainage canalaire) et les antalgiques suffisent. Aucune antibiothérapie quel que soit le terrain.'
+  },
+  {
+    id: 'alveolite_seche',
+    title: 'Alvéolite sèche',
+    category: 'Sans indication d’ATB',
+    alwaysLocalOnly: true,
+    note: 'Complication non infectieuse : irrigation douce, pansement alvéolaire sédatif et antalgiques. Pas d’antibiotique.'
+  },
+  {
+    id: 'gingivite_paro_chronique',
+    title: 'Gingivite ou Parodontite chronique courante',
+    category: 'Sans indication d’ATB',
+    alwaysLocalOnly: true,
+    note: 'Traitement strictement mécanique (contrôle de plaque, détartrage, surfaçage radiculaire). Aucun antibiotique local ou systémique.'
+  },
+  {
+    id: 'pericoronarite_simple',
+    title: 'Péricoronarite simple (inflammation locale sans trismus, fièvre ni suppuration)',
+    category: 'Péricoronarite',
+    conditionalImmunosuppressed: true,
+    note: 'En population générale : pas d’antibiotique (rinçage antiseptique, élimination du traumatisme antagoniste). Discuter ATB si terrain immunodéprimé/à risque.'
+  },
+  {
+    id: 'abces_localise_draine',
+    title: 'Abcès apical ou parodontal strictement localisé et drainé (sans signe d’extension)',
+    category: 'Abcès',
+    conditionalImmunosuppressed: true,
+    note: 'En population générale : le drainage efficace (endodontique ou incision) suffit sans antibiotique. Chez l’immunodéprimé ou haut risque d’EI : associer l’antibiothérapie curative au drainage.'
+  },
+  {
+    id: 'abces_extension',
+    title: 'Abcès (apical, parodontal ou endo-parodontal) AVEC signes d’extension (œdème, trismus, fièvre, adénopathie)',
+    category: 'Abcès compliqué',
+    regimenKey: 'standard_curatif',
+    durationDays: 3,
+    extendableDays: 2,
+    localGesture: 'Drainage endodontique / incision d’abcès ou avulsion de la dent causale impératif en parallèle.'
+  },
+  {
+    id: 'pericoronarite_compliquee',
+    title: 'Péricoronarite compliquée (suppuration, trismus, tuméfaction, adénopathie, fièvre)',
+    category: 'Péricoronarite',
+    regimenKey: 'standard_curatif',
+    durationDays: 3,
+    extendableDays: 2,
+    localGesture: 'Irrigation antiseptique sous-opercule, meulage cuspide antagoniste si traumatique et programmation de l’avulsion après refroidissement.'
+  },
+  {
+    id: 'alveolite_suppuree',
+    title: 'Alvéolite suppurée (avec signes infectieux locaux marqués / extension)',
+    category: 'Post-avulsion',
+    regimenKey: 'standard_curatif',
+    durationDays: 3,
+    extendableDays: 2,
+    localGesture: 'Curetage doux sous anesthésie, débridement de l’alvéole et irrigation abondante (sérum physiologique / chlorhexidine).'
+  },
+  {
+    id: 'parodontite_necrosante',
+    title: 'Maladie parodontale nécrosante avec atteinte systémique (fièvre, adénopathies)',
+    category: 'Parodontologie',
+    regimenKey: 'metronidazole_seul',
+    durationDays: 3,
+    extendableDays: 2,
+    localGesture: 'Débridement doux des zones nécrotiques, bains de bouche antiseptiques (chlorhexidine) et prise en charge des facteurs favorisants.'
+  },
+  {
+    id: 'parodontite_stade34',
+    title: 'Parodontite sévère stade III / IV (grade C, après dernière séance d’instrumentation)',
+    category: 'Parodontologie',
+    regimenKey: 'amox_metro_paro',
+    durationDays: 3,
+    extendableDays: 0,
+    localGesture: 'Prescrite UNIQUEMENT en complément à l’issue de la dernière séance complète d’instrumentation sous-gingivale (rare chez l’enfant : avis spécialisé).'
+  },
+  {
+    id: 'cellulite_moderee',
+    title: 'Cellulite aiguë d’origine dentaire circonscrite (sans signe de gravité générale)',
+    category: 'Infection diffuse',
+    regimenKey: 'second_line_or_severe',
+    durationDays: 3,
+    extendableDays: 2,
+    localGesture: 'Traitement étiologique urgent indispensable (ouverture canalaire, drainage ou avulsion) et contrôle rapproché à 48 h.'
+  },
+  {
+    id: 'cellulite_grave',
+    title: 'Cellulite cervico-faciale grave / extensive (dyspnée, dysphagie, trismus serré, sepsis)',
+    category: 'Urgence vitale',
+    emergencyHospital: true,
+    note: 'URGENCE HOSPITALIÈRE IMMÉDIATE (SAMU 15 / urgences maxillo-faciales) : risque d’obstruction des voies aériennes, fasciite nécrosante ou médiastinite.'
+  },
+  {
+    id: 'sinusite_dentaire',
+    title: 'Sinusite maxillaire aiguë d’origine dentaire',
+    category: 'Sinusite',
+    regimenKey: 'sinusite_dentaire',
+    durationDays: 3,
+    extendableDays: 2,
+    localGesture: 'Traitement impératif du foyer dentaire causal (traitement endodontique ou avulsion) en parallèle.'
+  },
+  {
+    id: 'peri_implantite',
+    title: 'Péri-implantite (infection autour d’un implant ostéo-intégré)',
+    category: 'Implantologie',
+    regimenKey: 'standard_curatif',
+    durationDays: 3,
+    extendableDays: 2,
+    eiContraindicated: true,
+    localGesture: 'En population générale sans signe d’extension : traitement mécanique et antiseptique local seul. ATB uniquement si signes infectieux associés. Chez le patient à haut risque d’EI : DÉPOSE OBLIGATOIRE sous ATB-prophylaxie (HAS 2024).'
+  },
+  {
+    id: 'osteite_onm',
+    title: 'Ostéite · Ostéomyélite · Ostéonécrose des mâchoires (ONM) surinfectée',
+    category: 'Infection osseuse',
+    regimenKey: 'osteite',
+    durationDays: 14,
+    extendableDays: 0,
+    localGesture: 'Prélèvement microbiologique osseux conseillé au préalable, suivi spécialisé/hospitalier, curetage séquestre si indiqué et traitement prolongé (≥ 14 jours).'
+  },
+  {
+    id: 'echec_48_72h',
+    title: 'Échec clinique ou persistance à 48–72 h après amoxicilline',
+    category: 'Réévaluation',
+    regimenKey: 'second_line_or_severe',
+    durationDays: 3,
+    extendableDays: 2,
+    localGesture: 'Vérifier avant tout que le geste étiologique local (drainage, débridement complet) a bien été réalisé avant d’élargir le spectre.'
+  }
+];
+
+const ATB_SEARCH_INDEX = [
+  { id: 'amox', title: 'Amoxicilline (1re intention HAS 2026)', category: 'β-lactamine · Access', keywords: 'amoxil clamoxyl adulte 1g 2g 3g enfant 50 mg/kg prophylaxie curatif 3 jours', summary: 'Prophylaxie : 2 g adulte · 50 mg/kg enfant (max 2 g). Curatif : 1 g × 3/j adulte · 50 mg/kg/j enfant (max 3 g/j), pendant 3 jours.', targetMode: 'curatif', targetSituation: 'abces_extension' },
+  { id: 'amox_clav', title: 'Amoxicilline + Acide clavulanique (2e intention / Sinusite / Cellulite)', category: 'β-lactamine + inhibiteur', keywords: 'augmentin 80 mg/kg 1g 125mg echec cellulite sinusite osteite enfant adulte', summary: 'Adulte : 1 g/125 mg × 3/j. Enfant : 80 mg/kg/j (équiv. amox, max 3 g/j) en 3 prises (ou 2 si difficile).', targetMode: 'curatif', targetSituation: 'sinusite_dentaire' },
+  { id: 'clarithro', title: 'Clarithromycine (Allergie pénicilline)', category: 'Macrolide · Watch', keywords: 'zeclar naxy 15 mg/kg 500 mg allergie hors amm prophylaxie curatif', summary: 'Prophylaxie (hors AMM) : 500 mg adulte · 15 mg/kg enfant. Curatif (souvent + Métronidazole, hors AMM) : 500 mg × 2/j adulte · 15 mg/kg/j en 2 prises enfant (max 1 g/j).', targetMode: 'curatif', targetSituation: 'abces_extension', allergy: true },
+  { id: 'azithro', title: 'Azithromycine (Allergie · Prophylaxie EI HAS 2024)', category: 'Macrolide · Watch', keywords: 'zithromax 20 mg/kg 500 mg allergie endocardite ei duree 3 jours', summary: 'Prophylaxie : 500 mg adulte · 20 mg/kg enfant (max 500 mg) en prise unique. Curatif : 500 mg/j adulte · 20 mg/kg/j enfant, 3 jours (non prolongeable).', targetMode: 'prophylaxie', targetSituation: 'avulsion_simple', allergy: true },
+  { id: 'metro', title: 'Métronidazole (Anaérobies · Parodontite nécrosante)', category: 'Imidazolé · Access', keywords: 'flagyl 30 mg/kg 500 mg 1.5g anaerobie parodontite necrosante clarithromycine', summary: 'Adulte : 500 mg × 3/j (1,5 g/j). Enfant : 30 mg/kg/j en 2–3 prises (max 1,5 g/j). Seul dans maladie parodontale nécrosante ou associé (Clarithro / Amox).', targetMode: 'curatif', targetSituation: 'parodontite_necrosante' },
+  { id: 'pristina', title: 'Pristinamycine (≥ 6 ans uniquement · Hors AMM)', category: 'Synergistine · Watch', keywords: 'pyostacine 25 mg/kg 50 mg/kg 6 ans comprime sinusite allergie', summary: 'Contre-indiquée < 6 ans (comprimés). Prophylaxie : 1 g adulte · 25 mg/kg enfant. Curatif (sinusite/2e intention) : 1 g × 2/j adulte · 50 mg/kg/j en 2 prises enfant (max 2 g/j).', targetMode: 'curatif', targetSituation: 'sinusite_dentaire', allergy: true },
+  { id: 'clinda_doxy', title: 'Clindamycine & Doxycycline (Règles restrictives HAS 2026)', category: 'Alertes HAS 2026', keywords: 'dalacine doxycycline vibra non recommandee rarement clindamycine', summary: 'HAS 2026 : Clindamycine classée « rarement recommandée en 1re intention » ; Doxycycline « non recommandée » en pratique bucco-dentaire courante.', targetMode: 'curatif', targetSituation: 'abces_extension', allergy: true },
+  { id: 'duree_3j', title: 'Durée courte 3 jours & Réévaluation à 48–72 h', category: 'Règle clé HAS 2026', keywords: 'duree 3 jours 5 jours reevaluation 48h 72h ains corticoides local', summary: 'Cure standard = 3 jours (+ 2 j si persistance à la réévaluation 48–72 h, hors azithromycine). Jamais d’ATB local ni de couverture sous AINS.', targetMode: 'curatif', targetSituation: 'echec_48_72h' }
+];
+
+
+/**
+ * Moteur clinique HAS 2026 — Calcul pondéral pédiatrique, gestion d'âge (< 6 ans),
+ * allergies, terrains à risque et recherche rapide.
+ * Module pur sans dépendance DOM.
+ */
+
+function normalizeText(str = '') {
+  return String(str)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+function searchAtbIndex(query = '') {
+  const q = normalizeText(query);
+  if (!q) return ATB_SEARCH_INDEX;
+  return ATB_SEARCH_INDEX.filter((item) => {
+    const hay = normalizeText(`${item.title} ${item.category} ${item.keywords} ${item.summary}`);
+    return q.split(/\s+/).every((t) => hay.includes(t));
+  });
+}
+
+function roundPracticalMg(mg) {
+  if (mg >= 500) return Math.round(mg / 25) * 25;
+  if (mg >= 100) return Math.round(mg / 10) * 10;
+  return Math.round(mg / 5) * 5;
+}
+
+/**
+ * Calcule la posologie exacte adulte ou pédiatrique (mg/kg avec plafond adulte
+ * et contrôle d'âge minimal pour les formes sèches).
+ */
+function computeDrugRegimen(specId, { isChild = false, weightKg = 20, ageYears = 7, durationLabel = '' } = {}) {
+  const spec = DRUG_SPECS[specId];
+  if (!spec) throw new Error(`Unknown drug spec: ${specId}`);
+
+  if (!isChild) {
+    return {
+      ...spec,
+      ageBlocked: false,
+      computedText: `${spec.adultLabel}${durationLabel ? ` · ${durationLabel}` : ''}`,
+      perDayMg: spec.maxTotalMg,
+      perIntakeMg: spec.dosesPerDay > 1 ? Math.round(spec.maxTotalMg / spec.dosesPerDay) : spec.maxTotalMg,
+      cappedAtAdult: false
+    };
+  }
+
+  const safeWeight = Math.max(3, Math.min(120, Number(weightKg) || 20));
+  const safeAge = Math.max(0.5, Math.min(17.9, Number(ageYears) || 7));
+  const ageBlocked = safeAge < spec.minAgeYears;
+
+  const rawTotalMg = Math.round(spec.mgPerKg * safeWeight);
+  const cappedTotalMg = Math.min(rawTotalMg, spec.maxTotalMg);
+  const cappedAtAdult = rawTotalMg >= spec.maxTotalMg;
+
+  const rawPerIntake = cappedTotalMg / spec.dosesPerDay;
+  const practicalPerIntake = roundPracticalMg(rawPerIntake);
+
+  const unitLabel = spec.dosesPerDay === 1
+    ? `${cappedTotalMg} mg en prise unique`
+    : `${cappedTotalMg} mg/j soit ~${practicalPerIntake} mg × ${spec.dosesPerDay}/j`;
+
+  const formulaDetail = `${spec.mgPerKg} mg/kg × ${safeWeight} kg = ${rawTotalMg} mg${cappedAtAdult ? ` → plafonné à ${spec.maxTotalMg} mg (dose adulte)` : ''}`;
+
+  return {
+    ...spec,
+    ageBlocked,
+    rawTotalMg,
+    perDayMg: cappedTotalMg,
+    perIntakeMg: practicalPerIntake,
+    cappedAtAdult,
+    formulaDetail,
+    computedText: `${unitLabel}${durationLabel ? ` · ${durationLabel}` : ''}`
+  };
+}
+
+/**
+ * Évalue le cas clinique complet et renvoie le protocole HAS 2026 personnalisé.
+ */
+function evaluateAtbPrescription({
+  mode = 'prophylaxie',
+  situationId = 'avulsion_simple',
+  terrain = 'general',
+  allergy = false,
+  isChild = false,
+  weightKg = 22,
+  ageYears = 7,
+  renalImpairment = false,
+  pregnancy = false
+} = {}) {
+  const safeAge = Number(ageYears) || 7;
+  const patientCtx = { isChild, weightKg, ageYears: safeAge };
+  const warnings = [];
+  const primaryDrugs = [];
+  const alternativeDrugs = [];
+  const localGestures = [];
+
+  if (isChild && safeAge < 6) {
+    warnings.push('Enfant < 6 ans : comprimés et gélules contre-indiqués (risque de fausse route). Prescrire exclusivement une suspension buvable adaptée au poids.');
+  }
+  if (isChild && Number(weightKg) >= 40) {
+    warnings.push('Poids ≥ 40 kg : vérifier systématiquement le plafonnement à la posologie maximale adulte.');
+  }
+  if (renalImpairment) {
+    warnings.push('Insuffisance rénale (DFG < 30 ml/min) : adapter la posologie et l’intervalle des prises (notamment β-lactamines) avec le néphrologue.');
+  }
+  if (pregnancy) {
+    warnings.push('Grossesse / Allaitement : vérifier les fiches CRAT à jour (amoxicilline compatible ; prudence selon terme avec certains macrolides et métronidazole).');
+  }
+  if (terrain === 'immunodeprime') {
+    warnings.push('Terrain immunodéprimé : concertation recommandée avec le médecin référent (oncologue, hématologue, néphrologue, rhumatologue…).');
+  }
+
+  // -------------------------------------------------------------------------
+  // MODE ANTIBIOPROPHYLAXIE
+  // -------------------------------------------------------------------------
+  if (mode === 'prophylaxie') {
+    const sit = PROPHYLAXIE_SITUATIONS.find((s) => s.id === situationId) || PROPHYLAXIE_SITUATIONS[0];
+    const rule = sit.byTerrain[terrain] || sit.byTerrain.general;
+    if (isChild && sit.pediatricWarning) warnings.push(sit.pediatricWarning);
+
+    if (rule.status === 'contraindicated_rog' || rule.status === 'contraindicated_onm') {
+      return {
+        mode,
+        situationTitle: sit.title,
+        terrain,
+        level: 'rouge',
+        badge: 'FEU ROUGE — Geste contre-indiqué',
+        decisionTitle: 'Contre-indication chirurgicale sur ce terrain',
+        summary: rule.summary,
+        primaryDrugs: [],
+        alternativeDrugs: [],
+        antisepsis: null,
+        localGestures: ['Proscrire le geste ciblé (membrane de ROG chez haut risque d’EI ou chirurgie lourde sous IRO oncologique / radiothérapie > 35–40 Gy).'],
+        warnings,
+        companionAction: { label: 'Vérifier la fiche complète dans Risques Implantologie', terrain }
+      };
+    }
+
+    if (rule.status === 'none' || rule.status === 'none_note') {
+      return {
+        mode,
+        situationTitle: sit.title,
+        terrain,
+        level: 'vert',
+        badge: 'FEU VERT — Pas d’antibioprophylaxie',
+        decisionTitle: 'Antibioprophylaxie NON recommandée (HAS 2026)',
+        summary: rule.summary,
+        primaryDrugs: [],
+        alternativeDrugs: [],
+        antisepsis: 'Bain de bouche antiseptique préalable recommandé (Chlorhexidine 0,1 à 0,2 % ou Povidone iodée 10 % pendant 1 min) avant tout geste sanglant.',
+        localGestures: ['Asepsie rigoureuse et contrôle de l’hygiène orale.'],
+        warnings,
+        companionAction: terrain !== 'general' ? { label: 'Consulter les précautions complètes du terrain', terrain } : null
+      };
+    }
+
+    // Prophylaxie indiquée (ou conditionnelle / ONM bénin)
+    const durationNote = rule.status === 'indicated_onm'
+      ? 'À débuter la veille et poursuivre jusqu’à cicatrisation complète si IRO bénin < 5 ans sans comorbidités (SFMSCMCO 2013 ; CI absolue si contexte malin)'
+      : 'Prise unique 30 à 60 min avant l’acte';
+
+    if (!allergy) {
+      primaryDrugs.push(computeDrugRegimen('amox_proph', { ...patientCtx, durationLabel: durationNote }));
+    } else {
+      const clarithro = computeDrugRegimen('clarithro_proph', { ...patientCtx, durationLabel: durationNote });
+      const azithro = computeDrugRegimen('azithro_proph', { ...patientCtx, durationLabel: durationNote });
+      const pristina = computeDrugRegimen('pristina_proph', { ...patientCtx, durationLabel: durationNote });
+
+      if (terrain === 'ei_haut') {
+        primaryDrugs.push(azithro);
+        if (!pristina.ageBlocked) alternativeDrugs.push(pristina);
+        alternativeDrugs.push(clarithro);
+        if (pristina.ageBlocked) {
+          warnings.push('Pristinamycine exclue chez l’enfant < 6 ans (comprimés contre-indiqués) : privilégier l’Azithromycine ou la Clarithromycine en suspension buvable.');
+        }
+      } else {
+        primaryDrugs.push(clarithro);
+        alternativeDrugs.push(azithro);
+        if (!pristina.ageBlocked) alternativeDrugs.push(pristina);
+        else warnings.push('Pristinamycine exclue chez l’enfant < 6 ans (comprimés contre-indiqués) : suspension buvable de Clarithromycine ou d’Azithromycine.');
+      }
+      warnings.push('HAS 2026 : la clindamycine est classée « rarement recommandée en 1re intention » ; les schémas ci-dessus (hors AMM) sont privilégiés en cas d’allergie avérée aux pénicillines.');
+    }
+
+    return {
+      mode,
+      situationTitle: sit.title,
+      terrain,
+      level: 'orange',
+      badge: rule.status === 'indicated_conditional'
+        ? 'FEU ORANGE — Prophylaxie au cas par cas'
+        : 'FEU ORANGE — Antibioprophylaxie recommandée',
+      decisionTitle: 'Antibioprophylaxie pré-opératoire indiquée',
+      summary: rule.summary,
+      primaryDrugs,
+      alternativeDrugs,
+      antisepsis: 'Bain de bouche antiseptique préalable ≥ 1 minute avant l’acte : Chlorhexidine 0,12 % ou 0,20 % (ou Povidone iodée 10 %).',
+      localGestures: [
+        'Respect strict de l’asepsie chirurgicale.',
+        ...(rule.status === 'indicated_onm' ? ['Sous-forage, décollement périosté minimal, régularisation des bords osseux et fermeture primaire hermétique (SFMSCMCO 2013).'] : [])
+      ],
+      warnings,
+      companionAction: terrain !== 'general' ? { label: 'Vérifier les conditions implantaires du terrain', terrain } : null
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // MODE ANTIBIOTHÉRAPIE CURATIVE
+  // -------------------------------------------------------------------------
+  const sit = CURATIF_SITUATIONS.find((s) => s.id === situationId) || CURATIF_SITUATIONS[0];
+
+  if (sit.emergencyHospital) {
+    return {
+      mode,
+      situationTitle: sit.title,
+      terrain,
+      level: 'rouge',
+      badge: 'FEU ROUGE — Urgence hospitalière immédiate',
+      decisionTitle: 'Prise en charge hospitalière sans délai',
+      summary: sit.note,
+      primaryDrugs: [],
+      alternativeDrugs: [],
+      antisepsis: null,
+      localGestures: [
+        'Adresser en urgence aux urgences maxillo-faciales / réanimation (SAMU 15 si dyspnée ou dysphagie).',
+        'Ne jamais prescrire d’AINS ou de corticoïdes face à une cellulite diffuse.'
+      ],
+      warnings: [...warnings, 'Risque vital d’extension cervico-médiastinale ou d’obstruction des voies aériennes.'],
+      companionAction: null
+    };
+  }
+
+  if (sit.eiContraindicated && terrain === 'ei_haut') {
+    primaryDrugs.push(computeDrugRegimen(allergy ? 'azithro_proph' : 'amox_proph', {
+      ...patientCtx,
+      durationLabel: '30 à 60 min avant la dépose obligatoire de l’implant'
+    }));
+    return {
+      mode,
+      situationTitle: sit.title,
+      terrain,
+      level: 'rouge',
+      badge: 'FEU ROUGE — Traitement conservateur contre-indiqué (HAS 2024)',
+      decisionTitle: 'Péri-implantite sur Haut risque d’EI : Retrait obligatoire',
+      summary: 'Chez le patient à haut risque d’endocardite infectieuse, tout traitement conservateur de la péri-implantite est contre-indiqué. Procéder au retrait de l’implant sous antibioprophylaxie.',
+      primaryDrugs,
+      alternativeDrugs: [],
+      antisepsis: 'Bain de bouche Chlorhexidine 0,12 % ou 0,20 % ≥ 1 min avant la dépose.',
+      localGestures: ['Dépose complète de l’implant sous couverture antibiotique prophylactique.'],
+      warnings,
+      companionAction: { label: 'Voir la fiche Péri-implantite / EI', terrain: 'ei_haut' }
+    };
+  }
+
+  const localOnlyBecauseGeneral =
+    sit.alwaysLocalOnly ||
+    (sit.conditionalImmunosuppressed && (terrain === 'general' || terrain === 'onm'));
+
+  if (localOnlyBecauseGeneral) {
+    return {
+      mode,
+      situationTitle: sit.title,
+      terrain,
+      level: 'vert',
+      badge: 'FEU VERT — Pas d’antibiothérapie',
+      decisionTitle: 'Traitement étiologique local seul (HAS 2026)',
+      summary: sit.note,
+      primaryDrugs: [],
+      alternativeDrugs: [],
+      antisepsis: 'Bain de bouche antiseptique adapté si indiqué localement.',
+      localGestures: [sit.note],
+      warnings: [...warnings, 'Ne pas prescrire d’antibiotiques locaux ni d’antibiothérapie « de couverture » sous AINS.'],
+      companionAction: null
+    };
+  }
+
+  const durationText = sit.durationDays >= 14
+    ? `Pendant au moins ${sit.durationDays} jours (jusqu’à amendement des signes locaux)`
+    : `Pendant ${sit.durationDays || 3} jours${sit.extendableDays ? ` (+ ${sit.extendableDays} j si persistance à 48–72 h)` : ''}`;
+
+  const key = sit.regimenKey || 'standard_curatif';
+
+  if (key === 'standard_curatif') {
+    if (!allergy) {
+      primaryDrugs.push(computeDrugRegimen('amox_cur', { ...patientCtx, durationLabel: durationText }));
+    } else {
+      primaryDrugs.push(computeDrugRegimen('clarithro_cur', { ...patientCtx, durationLabel: durationText }));
+      primaryDrugs.push(computeDrugRegimen('metronidazole_cur', { ...patientCtx, durationLabel: durationText }));
+      alternativeDrugs.push(computeDrugRegimen('azithro_cur', { ...patientCtx, durationLabel: 'Pendant 3 jours fixes (non prolongeable)' }));
+      warnings.push('En cas d’allergie avérée aux β-lactamines, l’association Clarithromycine + Métronidazole (hors AMM) ou une monothérapie macrolide (Azithromycine 3 j) s’applique selon l’extension anaérobie.');
+    }
+  } else if (key === 'second_line_or_severe') {
+    if (!allergy) {
+      primaryDrugs.push(computeDrugRegimen('amox_clav_cur', { ...patientCtx, durationLabel: durationText }));
+    } else {
+      primaryDrugs.push(computeDrugRegimen('clarithro_cur', { ...patientCtx, durationLabel: durationText }));
+      primaryDrugs.push(computeDrugRegimen('metronidazole_cur', { ...patientCtx, durationLabel: durationText }));
+      if (!isChild || safeAge >= 6) {
+        alternativeDrugs.push(computeDrugRegimen('pristina_cur', { ...patientCtx, durationLabel: durationText }));
+      }
+    }
+  } else if (key === 'sinusite_dentaire') {
+    if (!allergy) {
+      primaryDrugs.push(computeDrugRegimen('amox_clav_cur', { ...patientCtx, durationLabel: durationText }));
+    } else if (isChild && safeAge < 6) {
+      warnings.push('Sinusite maxillaire + allergie β-lactamines chez l’enfant < 6 ans : la Pristinamycine comprimés est contre-indiquée (< 6 ans). Recourir au Sulfaméthoxazole + Triméthoprime (cotrimoxazole buvable) ou avis ORL/pédiatrique.');
+      primaryDrugs.push(computeDrugRegimen('clarithro_cur', { ...patientCtx, durationLabel: durationText }));
+      primaryDrugs.push(computeDrugRegimen('metronidazole_cur', { ...patientCtx, durationLabel: durationText }));
+    } else {
+      primaryDrugs.push(computeDrugRegimen('pristina_cur', { ...patientCtx, durationLabel: durationText }));
+      alternativeDrugs.push(computeDrugRegimen('clarithro_cur', { ...patientCtx, durationLabel: durationText }));
+    }
+  } else if (key === 'metronidazole_seul') {
+    primaryDrugs.push(computeDrugRegimen('metronidazole_cur', { ...patientCtx, durationLabel: durationText }));
+  } else if (key === 'amox_metro_paro') {
+    if (isChild) {
+      warnings.push('Parodontite sévère stade III/IV chez l’enfant/adolescent : indication rare relevant d’une consultation spécialisée en parodontologie.');
+    }
+    if (!allergy) {
+      primaryDrugs.push(computeDrugRegimen('amox_paro', { ...patientCtx, durationLabel: 'Pendant 3 jours (après dernière séance sous-gingivale)' }));
+      primaryDrugs.push(computeDrugRegimen('metronidazole_cur', { ...patientCtx, durationLabel: 'Pendant 3 jours (en association)' }));
+    } else {
+      primaryDrugs.push(computeDrugRegimen('metronidazole_cur', { ...patientCtx, durationLabel: 'Pendant 3 jours' }));
+      warnings.push('Allergie aux pénicillines : discuter Métronidazole seul ou association avec macrolide selon avis spécialisé.');
+    }
+  } else if (key === 'osteite') {
+    if (!allergy) {
+      primaryDrugs.push(computeDrugRegimen('amox_clav_cur', { ...patientCtx, durationLabel: durationText }));
+    } else {
+      primaryDrugs.push(computeDrugRegimen('clarithro_cur', { ...patientCtx, durationLabel: durationText }));
+      primaryDrugs.push(computeDrugRegimen('metronidazole_cur', { ...patientCtx, durationLabel: durationText }));
+    }
+    warnings.push('Ostéite / ONM surinfectée : prélèvement microbiologique osseux conseillé et suivi spécialisé / hospitalier.');
+  }
+
+  localGestures.push(sit.localGesture || 'Geste étiologique local indispensable en parallèle.');
+  warnings.push('Réévaluation clinique obligatoire à 48–72 heures (consultation, téléconsultation ou téléphone).');
+  warnings.push('Ne pas associer d’antibiothérapie systématique à un AINS ou corticoïde, ni d’antibiotique local.');
+
+  return {
+    mode,
+    situationTitle: sit.title,
+    terrain,
+    level: 'orange',
+    badge: 'FEU ORANGE — Antibiothérapie curative + geste local',
+    decisionTitle: 'Antibiothérapie curative recommandée (HAS 2026)',
+    summary: sit.localGesture,
+    primaryDrugs,
+    alternativeDrugs,
+    antisepsis: 'Bain de bouche antiseptique adjuvant (Chlorhexidine 0,12 % ou 0,20 %) selon le contexte local.',
+    localGestures,
+    warnings,
+    companionAction: terrain !== 'general' ? { label: 'Consulter le module Risques Médicaux', terrain } : null
+  };
+}
+
+
+
+
+const state = {
+  activeTab: 'calculator',
+  mode: 'prophylaxie',
+  situationId: 'avulsion_simple',
+  terrain: 'general',
+  allergy: false,
+  isChild: false,
+  weightKg: 22,
+  ageYears: 7,
+  renalImpairment: false,
+  pregnancy: false,
+  situationFilter: '',
+  searchQuery: ''
+};
+
+function escapeHtml(val = '') {
+  return String(val)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('is-visible');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('is-visible'), 2500);
+}
+
+function safeGetStorage(key) {
+  try { return window.localStorage?.getItem(key) ?? null; } catch { return null; }
+}
+function safeSetStorage(key, val) {
+  try { window.localStorage?.setItem(key, val); } catch { /* ignore */ }
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg), () => fallbackCopy(text, okMsg));
+    return;
+  }
+  fallbackCopy(text, okMsg);
+}
+
+function fallbackCopy(text, okMsg) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(ok ? okMsg : 'Copie impossible sur ce navigateur');
+  } catch {
+    showToast('Copie impossible sur ce navigateur');
+  }
+}
+
+function resolveCompanionUrl(params = {}) {
+  const base = location.protocol === 'file:' ? ATB_META.companionUrlDrive : ATB_META.companionUrlPages;
+  const qs = new URLSearchParams();
+  Object.entries(params).forEach(([k, v]) => {
+    if (v !== undefined && v !== null && v !== '') qs.set(k, String(v));
+  });
+  const qStr = qs.toString();
+  return qStr ? `${base}?${qStr}` : base;
+}
+
+function terrainToImplantNode(terrain) {
+  if (terrain === 'ei_haut') return 'ei_risk_level';
+  if (terrain === 'immunodeprime') return 'idp_select';
+  if (terrain === 'onm') return 'nec_iro_indication';
+  return '';
+}
+
+function renderTrafficSvg(level) {
+  const r = level === 'rouge' ? '#ef4444' : '#334155';
+  const o = level === 'orange' ? '#f59e0b' : '#334155';
+  const g = level === 'vert' ? '#22c55e' : '#334155';
+  return `
+    <svg class="traffic-svg" viewBox="0 0 40 94" aria-hidden="true">
+      <rect x="2" y="2" width="36" height="90" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+      <circle cx="20" cy="20" r="10" fill="${r}"/>
+      <circle cx="20" cy="47" r="10" fill="${o}"/>
+      <circle cx="20" cy="74" r="10" fill="${g}"/>
+    </svg>
+  `;
+}
+
+function setActiveTab(tabId) {
+  state.activeTab = tabId;
+  document.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('is-active', p.id === `tab-${tabId}`));
+  if (tabId === 'directory') renderDirectory();
+  if (tabId === 'tables') renderTables();
+}
+
+function hydrateFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get('mode');
+  if (mode === 'prophylaxie' || mode === 'curatif') {
+    state.mode = mode;
+    state.situationId = mode === 'prophylaxie' ? 'implant_simple' : 'abces_extension';
+  }
+  const terrain = params.get('terrain');
+  if (TERRAINS.some((t) => t.id === terrain)) state.terrain = terrain;
+
+  const acte = params.get('acte') || params.get('situation');
+  if (acte) {
+    const inProph = PROPHYLAXIE_SITUATIONS.some((s) => s.id === acte);
+    const inCur = CURATIF_SITUATIONS.some((s) => s.id === acte);
+    if (inProph) { state.mode = 'prophylaxie'; state.situationId = acte; }
+    else if (inCur) { state.mode = 'curatif'; state.situationId = acte; }
+  }
+
+  if (params.get('allergie') === '1') state.allergy = true;
+  if (params.get('isChild') === '1' || params.get('enfant') === '1') state.isChild = true;
+  if (params.get('poids')) state.weightKg = Math.max(4, Math.min(110, Number(params.get('poids')) || 22));
+  if (params.get('age')) state.ageYears = Math.max(0.5, Math.min(17.5, Number(params.get('age')) || 7));
+
+  const q = params.get('q');
+  if (q) {
+    state.searchQuery = q;
+    const input = document.getElementById('globalSearchInput');
+    if (input) input.value = q;
+    setActiveTab('directory');
+  }
+}
+
+function syncInputControls() {
+  document.getElementById('modeProphBtn').classList.toggle('is-active', state.mode === 'prophylaxie');
+  document.getElementById('modeCurBtn').classList.toggle('is-active', state.mode === 'curatif');
+  document.getElementById('modeProphBtn').setAttribute('aria-pressed', String(state.mode === 'prophylaxie'));
+  document.getElementById('modeCurBtn').setAttribute('aria-pressed', String(state.mode === 'curatif'));
+
+  document.getElementById('ageAdultBtn').classList.toggle('is-active', !state.isChild);
+  document.getElementById('ageChildBtn').classList.toggle('is-active', state.isChild);
+  document.getElementById('ageAdultBtn').setAttribute('aria-pressed', String(!state.isChild));
+  document.getElementById('ageChildBtn').setAttribute('aria-pressed', String(state.isChild));
+  document.getElementById('pediatricControls').classList.toggle('hidden', !state.isChild);
+
+  document.getElementById('weightRange').value = String(Math.min(70, Math.round(state.weightKg)));
+  document.getElementById('weightInput').value = String(state.weightKg);
+  document.getElementById('ageRange').value = String(state.ageYears);
+  document.getElementById('ageInput').value = String(state.ageYears);
+
+  document.getElementById('terrainSelect').value = state.terrain;
+  const tObj = TERRAINS.find((t) => t.id === state.terrain);
+  document.getElementById('terrainHint').textContent = tObj ? tObj.detail : '';
+
+  document.getElementById('allergyCheck').checked = state.allergy;
+  document.getElementById('renalCheck').checked = state.renalImpairment;
+  document.getElementById('pregnancyCheck').checked = state.pregnancy;
+
+  document.getElementById('situationHeading').textContent = state.mode === 'prophylaxie'
+    ? '3. Acte bucco-dentaire prévu'
+    : '3. Situation infectieuse / clinique';
+
+  const badges = document.getElementById('pediatricBadges');
+  if (state.isChild) {
+    const galenicWarn = state.ageYears < 6
+      ? '<span class="ped-tag warn">&lt; 6 ans : forme buvable uniquement (comprimés/gélules CI)</span>'
+      : '<span class="ped-tag">≥ 6 ans : formes buvables ou comprimés selon poids</span>';
+    const ceilingNote = state.weightKg >= 40
+      ? '<span class="ped-tag warn">Poids ≥ 40 kg : plafond adulte appliqué si dépassé</span>'
+      : '';
+    badges.innerHTML = `<span class="ped-tag">${escapeHtml(state.weightKg)} kg · ${escapeHtml(state.ageYears)} ans</span>${galenicWarn}${ceilingNote}`;
+  }
+}
+
+function renderSituationsList() {
+  const list = state.mode === 'prophylaxie' ? PROPHYLAXIE_SITUATIONS : CURATIF_SITUATIONS;
+  const q = state.situationFilter.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  const filtered = list.filter((s) => {
+    if (!q) return true;
+    const text = `${s.title} ${s.category}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return q.split(/\s+/).every((tok) => text.includes(tok));
+  });
+
+  if (!list.some((s) => s.id === state.situationId)) {
+    state.situationId = list[0].id;
+  }
+
+  const container = document.getElementById('situationList');
+  if (filtered.length === 0) {
+    container.innerHTML = '<p class="meta-caption">Aucune situation ne correspond à ce filtre.</p>';
+    return;
+  }
+
+  container.innerHTML = filtered.map((s) => `
+    <button class="situation-btn ${s.id === state.situationId ? 'is-selected' : ''}" type="button" data-sit="${escapeHtml(s.id)}" aria-pressed="${s.id === state.situationId}">
+      <span class="sit-cat">${escapeHtml(s.category)}</span>
+      <span class="sit-title">${escapeHtml(s.title)}</span>
+    </button>
+  `).join('');
+
+  container.querySelectorAll('.situation-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.situationId = btn.dataset.sit;
+      renderSituationsList();
+      renderPrescription();
+    });
+  });
+}
+
+function renderDrugBox(drug, isAlt = false) {
+  return `
+    <div class="rx-card${isAlt ? ' is-alternative' : ''}">
+      <div class="rx-drug-head">
+        <strong>${escapeHtml(drug.name)}</strong>
+        ${drug.horsAmm ? '<span class="amm-tag">Hors AMM</span>' : ''}
+      </div>
+      <p class="rx-dose">${escapeHtml(drug.computedText)}</p>
+      ${drug.formulaDetail ? `<p class="rx-formula rx-calculation">Calcul pondéral : ${escapeHtml(drug.formulaDetail)}</p>` : ''}
+      <p class="rx-formula rx-route">${escapeHtml(drug.route)}${state.isChild ? ` · ${escapeHtml(drug.pediatricFormNote)}` : ''}</p>
+    </div>
+  `;
+}
+
+function renderPrescription() {
+  const res = evaluateAtbPrescription({
+    mode: state.mode,
+    situationId: state.situationId,
+    terrain: state.terrain,
+    allergy: state.allergy,
+    isChild: state.isChild,
+    weightKg: state.weightKg,
+    ageYears: state.ageYears,
+    renalImpairment: state.renalImpairment,
+    pregnancy: state.pregnancy
+  });
+
+  const patientSummary = state.isChild
+    ? `Enfant (${state.ageYears} ans · ${state.weightKg} kg)`
+    : 'Adulte';
+  const terrainLabel = TERRAINS.find((terrain) => terrain.id === state.terrain)?.label ?? state.terrain;
+  const activeFlags = [
+    state.allergy ? '<span class="safety-flag safety-flag--critical">Allergie β-lactamines</span>' : '',
+    state.renalImpairment ? '<span class="safety-flag safety-flag--caution">DFG &lt; 30 ml/min</span>' : '',
+    state.pregnancy ? '<span class="safety-flag safety-flag--caution">Grossesse / allaitement · CRAT</span>' : ''
+  ].filter(Boolean);
+
+  const card = document.getElementById('prescriptionCard');
+  card.innerHTML = `
+    <div class="verdict-banner ${escapeHtml(res.level)}">
+      ${renderTrafficSvg(res.level)}
+      <div>
+        <p class="verdict-badge-label">${escapeHtml(res.badge)}</p>
+        <h2 class="verdict-title">${escapeHtml(res.decisionTitle)}</h2>
+      </div>
+    </div>
+
+    <div class="patient-context">
+      <div class="context-grid">
+        <div class="context-item">
+          <span>Patient</span>
+          <strong>${escapeHtml(patientSummary)}</strong>
+        </div>
+        <div class="context-item">
+          <span>Terrain</span>
+          <strong>${escapeHtml(terrainLabel)}</strong>
+        </div>
+        <div class="context-item context-item--situation">
+          <span>Situation</span>
+          <strong>${escapeHtml(res.situationTitle)}</strong>
+        </div>
+      </div>
+      <div class="safety-flags" role="group" aria-label="Drapeaux de sécurité actifs">
+        ${activeFlags.length ? activeFlags.join('') : '<span class="safety-flag safety-flag--clear">Aucun drapeau de sécurité actif</span>'}
+      </div>
+    </div>
+
+    <p class="decision-summary">${escapeHtml(res.summary)}</p>
+
+    ${res.primaryDrugs.length > 0 ? `
+      <div class="prescription-section">
+        <h3 class="prescription-section-title">Prescription recommandée <span>1re intention adaptée</span></h3>
+        ${res.primaryDrugs.map((d) => renderDrugBox(d, false)).join('')}
+      </div>
+    ` : ''}
+
+    ${res.alternativeDrugs.length > 0 ? `
+      <div class="prescription-section prescription-section--alternative">
+        <h3 class="prescription-section-title">Alternative(s)</h3>
+        ${res.alternativeDrugs.map((d) => renderDrugBox(d, true)).join('')}
+      </div>
+    ` : ''}
+
+    ${res.antisepsis ? `
+      <div class="clinical-block">
+        <h3>Antisepsie locale</h3>
+        <p class="clinical-detail">${escapeHtml(res.antisepsis)}</p>
+      </div>
+    ` : ''}
+
+    ${res.localGestures.length > 0 ? `
+      <div class="clinical-block">
+        <h3>Geste étiologique &amp; Conduite locale</h3>
+        <ul class="clinical-list">
+          ${res.localGestures.map((g) => `<li>${escapeHtml(g)}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    ${res.warnings.length > 0 ? `
+      <div class="clinical-block ${res.level === 'rouge' ? 'alert-rouge' : ''}">
+        <h3>Vigilances HAS 2026</h3>
+        <ul class="clinical-list">
+          ${res.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    <div class="result-actions">
+      <button id="copyRxBtn" class="btn-primary" type="button">Copier ordonnance / fiche</button>
+      <button id="printRxBtn" class="btn-secondary" type="button">Imprimer / PDF</button>
+      ${res.companionAction ? (() => {
+        const companionNode = terrainToImplantNode(res.companionAction.terrain);
+        const companionHref = resolveCompanionUrl(companionNode ? { node: companionNode } : {});
+        return `<a id="companionResultLink" class="btn-secondary" href="${escapeHtml(companionHref)}" data-companion-node="${escapeHtml(companionNode)}">${escapeHtml(res.companionAction.label)} ↗</a>`;
+      })() : ''}
+    </div>
+  `;
+
+  document.getElementById('copyRxBtn')?.addEventListener('click', () => {
+    const lines = [
+      `PRESCRIPTION BUCCO-DENTAIRE HAS 2026 — ${res.badge}`,
+      `Patient : ${patientSummary}${state.allergy ? ' (Allergie pénicillines)' : ''}`,
+      `Situation : ${res.situationTitle}`,
+      '',
+      ...(res.primaryDrugs.length
+        ? ['PRESCRIPTION :', ...res.primaryDrugs.map((d) => `- ${d.name} : ${d.computedText}${d.formulaDetail ? ` [${d.formulaDetail}]` : ''}`)]
+        : ['AUCUN ANTIBIOTIQUE INDIQUÉ — Geste étiologique local seul.']),
+      ...(res.antisepsis ? ['', `ANTISEPSIE : ${res.antisepsis}`] : []),
+      ...(res.localGestures.length ? ['', 'GESTE LOCAL :', ...res.localGestures.map((g) => `- ${g}`)] : []),
+      ...(res.warnings.length ? ['', 'VIGILANCES :', ...res.warnings.map((w) => `- ${w}`)] : [])
+    ];
+    copyText(lines.join('\n'), 'Ordonnance et conduite copiées dans le presse-papiers');
+  });
+
+  document.getElementById('printRxBtn')?.addEventListener('click', () => window.print());
+  document.getElementById('companionResultLink')?.addEventListener('click', (e) => {
+    if (window.self === window.top) return;
+    e.preventDefault();
+    const node = e.currentTarget.dataset.companionNode;
+    window.parent.postMessage({
+      type: 'suite-switch',
+      target: 'risques',
+      search: node ? `?node=${encodeURIComponent(node)}` : ''
+    }, '*');
+  });
+}
+
+function renderDirectory() {
+  const results = searchAtbIndex(state.searchQuery);
+  document.getElementById('directoryMeta').textContent = `${results.length} fiche(s) trouvée(s)`;
+  const grid = document.getElementById('directoryGrid');
+
+  if (results.length === 0) {
+    grid.innerHTML = `<div class="ref-card"><p>Aucun résultat pour « ${escapeHtml(state.searchQuery)} ».</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = results.map((item) => `
+    <article class="dir-card">
+      <div>
+        <span class="sit-cat">${escapeHtml(item.category)}</span>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.summary)}</p>
+      </div>
+      <div>
+        <button class="btn-secondary dir-apply-btn" type="button" data-mode="${escapeHtml(item.targetMode)}" data-sit="${escapeHtml(item.targetSituation)}" data-allergy="${item.allergy ? '1' : '0'}">
+          Appliquer au calculateur →
+        </button>
+      </div>
+    </article>
+  `).join('');
+
+  grid.querySelectorAll('.dir-apply-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.dataset.mode;
+      state.situationId = btn.dataset.sit;
+      state.allergy = btn.dataset.allergy === '1';
+      syncInputControls();
+      renderSituationsList();
+      renderPrescription();
+      setActiveTab('calculator');
+    });
+  });
+}
+
+function renderTables() {
+  const el = document.getElementById('tablesContent');
+  if (el.dataset.rendered === '1') return;
+  el.dataset.rendered = '1';
+
+  const weights = [10, 15, 20, 25, 30, 35, 45];
+
+  el.innerHTML = `
+    <article class="ref-card">
+      <h2>Les 6 principes clés HAS 2026</h2>
+      <ol class="clinical-list">
+        ${ATB_META.generalPrinciples.map((p) => `<li><strong>${escapeHtml(p)}</strong></li>`).join('')}
+      </ol>
+    </article>
+
+    <article class="ref-card">
+      <h2>Repères rapides Pédiatriques par poids (mg/kg avec plafond adulte)</h2>
+      <p class="meta-caption" style="margin-bottom:10px;">
+        <strong>Règle d’âge :</strong> comprimés/gélules contre-indiqués avant <strong>6 ans</strong> (Pristinamycine sèche CI &lt; 6 ans). Utiliser uniquement des suspensions buvables adaptées au poids.
+      </p>
+      <div class="table-scroll">
+        <table class="clinical-table">
+          <thead>
+            <tr>
+              <th>Molécule &amp; Schéma</th>
+              ${weights.map((w) => `<th>${w} kg</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Amoxicilline Prophylaxie</strong> (50 mg/kg, max 2 g)</td>
+              ${weights.map((w) => `<td>${Math.min(w * 50, 2000)} mg (unique)</td>`).join('')}
+            </tr>
+            <tr>
+              <td><strong>Amoxicilline Curatif</strong> (50 mg/kg/j, max 3 g/j · 3 j)</td>
+              ${weights.map((w) => `<td>${Math.min(w * 50, 3000)} mg/j</td>`).join('')}
+            </tr>
+            <tr>
+              <td><strong>Amox + Ac. clavulanique</strong> (80 mg/kg/j, max 3 g/j)</td>
+              ${weights.map((w) => `<td>${Math.min(w * 80, 3000)} mg/j</td>`).join('')}
+            </tr>
+            <tr>
+              <td><strong>Clarithromycine</strong> (15 mg/kg/j, max 1 g/j · Proph. max 500 mg)</td>
+              ${weights.map((w) => `<td>${Math.min(w * 15, 1000)} mg/j</td>`).join('')}
+            </tr>
+            <tr>
+              <td><strong>Azithromycine</strong> (20 mg/kg/j, max 500 mg · 3 j fixes)</td>
+              ${weights.map((w) => `<td>${Math.min(w * 20, 500)} mg/j</td>`).join('')}
+            </tr>
+            <tr>
+              <td><strong>Métronidazole</strong> (30 mg/kg/j, max 1,5 g/j)</td>
+              ${weights.map((w) => `<td>${Math.min(w * 30, 1500)} mg/j</td>`).join('')}
+            </tr>
+            <tr>
+              <td><strong>Pristinamycine ≥ 6 ans</strong> (Proph. 25 mg/kg max 1 g · Curatif 50 mg/kg/j max 2 g)</td>
+              ${weights.map((w) => `<td>${Math.min(w * 25, 1000)} / ${Math.min(w * 50, 2000)} mg</td>`).join('')}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="ref-card">
+      <h2>Posologies Adultes de référence (HAS 2026 &amp; EI 2024)</h2>
+      <div class="table-scroll">
+        <table class="clinical-table">
+          <thead><tr><th>Contexte</th><th>1re intention</th><th>Allergie β-lactamines</th><th>Durée / Remarque</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Antibioprophylaxie (prise unique 30–60 min avant)</strong></td>
+              <td>Amoxicilline <strong>2 g PO</strong></td>
+              <td>Clarithromycine <strong>500 mg</strong> · Azithromycine <strong>500 mg</strong> (EI 2024) · Pristinamycine <strong>1 g</strong></td>
+              <td>Prise unique pré-opératoire (hors AMM hors amoxicilline)</td>
+            </tr>
+            <tr>
+              <td><strong>Curatif 1re intention</strong> (abcès avec extension, péricoronarite compliquée, alvéolite suppurée)</td>
+              <td>Amoxicilline <strong>1 g × 3/j</strong></td>
+              <td>Clarithromycine <strong>500 mg × 2/j</strong> + Métronidazole <strong>500 mg × 3/j</strong> (ou Azithromycine <strong>500 mg/j</strong>)</td>
+              <td><strong>3 jours</strong> (+2 j si persistance à 48–72 h, hors azithromycine)</td>
+            </tr>
+            <tr>
+              <td><strong>Curatif 2e intention / Sinusite dentaire / Cellulite circonscrite</strong></td>
+              <td>Amoxicilline + Ac. clavulanique <strong>1 g/125 mg × 3/j</strong></td>
+              <td>Clarithromycine + Métronidazole (ou Pristinamycine <strong>1 g × 2/j</strong>)</td>
+              <td><strong>3 jours</strong> (+2 j si besoin) · Vérifier geste local</td>
+            </tr>
+            <tr>
+              <td><strong>Maladie parodontale nécrosante (signes généraux)</strong></td>
+              <td>Métronidazole <strong>500 mg × 3/j</strong></td>
+              <td>Métronidazole <strong>500 mg × 3/j</strong></td>
+              <td><strong>3 jours</strong> (+ débridement doux)</td>
+            </tr>
+            <tr>
+              <td><strong>Parodontite stade III/IV (ciblée)</strong></td>
+              <td>Amoxicilline 500 mg + Métronidazole 500 mg × 3/j</td>
+              <td>Métronidazole ou avis spécialisé</td>
+              <td><strong>3 jours</strong> après dernière séance sous-gingivale</td>
+            </tr>
+            <tr>
+              <td><strong>Ostéite / Ostéomyélite / ONM surinfectée</strong></td>
+              <td>Amoxicilline + Ac. clavulanique <strong>3 g/j</strong></td>
+              <td>Clarithromycine 1 g/j + Métronidazole 1,5 g/j</td>
+              <td><strong>≥ 14 jours</strong> (jusqu’à amendement local)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  `;
+}
+
+function initEvents() {
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+  });
+
+  const terrainSelect = document.getElementById('terrainSelect');
+  terrainSelect.innerHTML = TERRAINS.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)}</option>`).join('');
+  terrainSelect.addEventListener('change', (e) => {
+    state.terrain = e.target.value;
+    syncInputControls();
+    renderPrescription();
+  });
+
+  document.getElementById('modeProphBtn').addEventListener('click', () => {
+    state.mode = 'prophylaxie';
+    syncInputControls();
+    renderSituationsList();
+    renderPrescription();
+  });
+  document.getElementById('modeCurBtn').addEventListener('click', () => {
+    state.mode = 'curatif';
+    syncInputControls();
+    renderSituationsList();
+    renderPrescription();
+  });
+
+  document.getElementById('ageAdultBtn').addEventListener('click', () => {
+    state.isChild = false;
+    syncInputControls();
+    renderPrescription();
+  });
+  document.getElementById('ageChildBtn').addEventListener('click', () => {
+    state.isChild = true;
+    syncInputControls();
+    renderPrescription();
+  });
+
+  document.getElementById('weightRange').addEventListener('input', (e) => {
+    state.weightKg = Number(e.target.value);
+    syncInputControls();
+    renderPrescription();
+  });
+  document.getElementById('weightInput').addEventListener('input', (e) => {
+    const val = Number(e.target.value);
+    if (val >= 4 && val <= 110) {
+      state.weightKg = val;
+      syncInputControls();
+      renderPrescription();
+    }
+  });
+  document.getElementById('ageRange').addEventListener('input', (e) => {
+    state.ageYears = Number(e.target.value);
+    syncInputControls();
+    renderPrescription();
+  });
+  document.getElementById('ageInput').addEventListener('input', (e) => {
+    const val = Number(e.target.value);
+    if (val >= 0.5 && val <= 17.9) {
+      state.ageYears = val;
+      syncInputControls();
+      renderPrescription();
+    }
+  });
+
+  document.getElementById('allergyCheck').addEventListener('change', (e) => {
+    state.allergy = e.target.checked;
+    renderPrescription();
+  });
+  document.getElementById('renalCheck').addEventListener('change', (e) => {
+    state.renalImpairment = e.target.checked;
+    renderPrescription();
+  });
+  document.getElementById('pregnancyCheck').addEventListener('change', (e) => {
+    state.pregnancy = e.target.checked;
+    renderPrescription();
+  });
+
+  document.getElementById('situationFilterInput').addEventListener('input', (e) => {
+    state.situationFilter = e.target.value;
+    renderSituationsList();
+  });
+
+  document.getElementById('resetCalcBtn').addEventListener('click', () => {
+    Object.assign(state, {
+      mode: 'prophylaxie',
+      situationId: 'avulsion_simple',
+      terrain: 'general',
+      allergy: false,
+      isChild: false,
+      weightKg: 22,
+      ageYears: 7,
+      renalImpairment: false,
+      pregnancy: false,
+      situationFilter: ''
+    });
+    document.getElementById('situationFilterInput').value = '';
+    syncInputControls();
+    renderSituationsList();
+    renderPrescription();
+  });
+
+  const searchInput = document.getElementById('globalSearchInput');
+  searchInput.addEventListener('input', (e) => {
+    state.searchQuery = e.target.value;
+    if (state.searchQuery.trim().length > 0 && state.activeTab !== 'directory') {
+      setActiveTab('directory');
+    } else if (state.activeTab === 'directory') {
+      renderDirectory();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const activeElement = document.activeElement;
+    const isEditing = activeElement?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeElement?.tagName);
+    if (e.key === '/' && !isEditing && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  if (safeGetStorage('implanto-theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    safeSetStorage('implanto-theme', next);
+  });
+}
+
+if (window.self !== window.top) {
+  const pagesNav = document.querySelector('nav[aria-label="Mes pages"]');
+  if (pagesNav) pagesNav.style.display = 'none';
+}
+
+initEvents();
+hydrateFromUrl();
+syncInputControls();
+renderSituationsList();
+renderPrescription();
+
+
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  if (window.self !== window.top) return;
+
+  const username = 'drlubszynski';
+  const pageSize = 100;
+  const pagesDropdown = document.getElementById('pagesDropdown');
+
+  function getPageUrl(repository) {
+    if (typeof repository.homepage === 'string') {
+      try {
+        const homepage = new URL(repository.homepage);
+        if (homepage.protocol === 'https:') return homepage.href;
+      } catch {
+        // Use the standard Pages URL if the repository homepage is not a valid URL.
+      }
+    }
+
+    if (repository.name === `${username}.github.io`) {
+      return `https://${repository.name}/`;
+    }
+
+    return `https://${username}.github.io/${encodeURIComponent(repository.name)}/`;
+  }
+
+  async function fetchPages() {
+    const pages = [];
+
+    for (let page = 1; ; page += 1) {
+      const url = new URL(`https://api.github.com/users/${username}/repos`);
+      url.searchParams.set('per_page', String(pageSize));
+      url.searchParams.set('page', String(page));
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`GitHub API request failed with status ${response.status}`);
+      }
+
+      const repositories = await response.json();
+      if (!Array.isArray(repositories)) {
+        throw new Error('GitHub API returned an invalid repository list');
+      }
+
+      repositories.forEach((repository) => {
+        if (repository?.has_pages === true && typeof repository.name === 'string') {
+          pages.push({
+            name: repository.name,
+            url: getPageUrl(repository),
+            description: typeof repository.description === 'string' ? repository.description : '',
+          });
+        }
+      });
+
+      if (repositories.length < pageSize) return pages;
+    }
+  }
+
+  function findCurrentPage(pages) {
+    const currentUrl = new URL(window.location.href);
+    const currentPath = currentUrl.pathname.replace(/\/+$/, '') || '/';
+
+    return pages.find((page) => {
+      const pageUrl = new URL(page.url);
+      const pagePath = pageUrl.pathname.replace(/\/+$/, '') || '/';
+      return pageUrl.origin === currentUrl.origin && (
+        pagePath === currentPath ||
+        (pagePath !== '/' && currentPath.startsWith(`${pagePath}/`))
+      );
+    }) ?? null;
+  }
+
+  function renderPages(pages) {
+    const currentPage = findCurrentPage(pages);
+    const otherPages = pages.filter((page) => page !== currentPage);
+    pagesDropdown.replaceChildren();
+
+    if (otherPages.length === 0) {
+      const message = document.createElement('p');
+      message.className = 'pages-message';
+      message.textContent = 'Aucune autre page publique disponible.';
+      pagesDropdown.append(message);
+      return;
+    }
+
+    const list = document.createElement('ul');
+    list.className = 'pages-options';
+
+    const summary = document.createElement('p');
+    summary.className = 'pages-summary';
+    summary.textContent = `${otherPages.length} autre${otherPages.length > 1 ? 's' : ''} page${otherPages.length > 1 ? 's' : ''} publique${otherPages.length > 1 ? 's' : ''} détectée${otherPages.length > 1 ? 's' : ''}.`;
+    pagesDropdown.append(summary);
+
+    otherPages.forEach((page) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.className = 'pages-option';
+      link.href = page.url;
+      link.textContent = page.name;
+      if (page.description) {
+        const description = document.createElement('small');
+        description.textContent = page.description;
+        link.append(description);
+      }
+      item.append(link);
+      list.append(item);
+    });
+
+    pagesDropdown.append(list);
+  }
+
+  async function loadPages() {
+    pagesDropdown.setAttribute('aria-busy', 'true');
+    const loading = document.createElement('p');
+    loading.className = 'pages-message';
+    loading.setAttribute('role', 'status');
+    loading.textContent = 'Chargement des pages…';
+    pagesDropdown.replaceChildren(loading);
+
+    try {
+      renderPages(await fetchPages());
+    } catch (error) {
+      console.error('Unable to load public GitHub Pages:', error);
+      const message = document.createElement('p');
+      message.className = 'pages-message';
+      message.setAttribute('role', 'alert');
+      message.textContent = 'Impossible de charger les pages.';
+      const retry = document.createElement('button');
+      retry.className = 'pages-retry';
+      retry.type = 'button';
+      retry.textContent = '↻ Réessayer';
+      retry.addEventListener('click', loadPages, { once: true });
+      pagesDropdown.replaceChildren(message, retry);
+    } finally {
+      pagesDropdown.setAttribute('aria-busy', 'false');
+    }
+  }
+
+  loadPages();
+})();
+</script>
+</body>
+</html>

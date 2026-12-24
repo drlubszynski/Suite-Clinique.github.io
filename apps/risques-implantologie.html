@@ -1,0 +1,4259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aide Clinique Implantologie — Arbre Décisionnel IFCIA</title>
+  <meta name="description" content="Arbre décisionnel clinique rapide pour l'implantologie selon le tableau médical, médicamenteux et comportemental du patient (Cours IFCIA — Dr Bouchra Sojod Salamé).">
+  <meta name="theme-color" content="#9d174d">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239d174d'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23ef4444'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='46' r='7' fill='%2322c55e'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #9d174d;
+  --accent-soft: #fdf2f8;
+  --accent-border: #fbcfe8;
+
+  --rouge: #dc2626;
+  --rouge-bg: #fef2f2;
+  --rouge-border: #fecaca;
+  --rouge-text: #991b1b;
+
+  --orange: #d97706;
+  --orange-bg: #fffbeb;
+  --orange-border: #fde68a;
+  --orange-text: #92400e;
+
+  --vert: #16a34a;
+  --vert-bg: #f0fdf4;
+  --vert-border: #bbf7d0;
+  --vert-text: #166534;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+html[data-theme='dark'] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #ec4899;
+  --accent-soft: rgba(236, 72, 153, 0.14);
+  --accent-border: rgba(236, 72, 153, 0.35);
+
+  --rouge: #f87171;
+  --rouge-bg: rgba(220, 38, 38, 0.14);
+  --rouge-border: rgba(248, 113, 113, 0.35);
+  --rouge-text: #fecaca;
+
+  --orange: #fbbf24;
+  --orange-bg: rgba(217, 119, 6, 0.14);
+  --orange-border: rgba(251, 191, 36, 0.35);
+  --orange-text: #fde68a;
+
+  --vert: #4ade80;
+  --vert-bg: rgba(22, 163, 74, 0.14);
+  --vert-border: rgba(74, 222, 128, 0.35);
+  --vert-text: #bbf7d0;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 5px;
+  background: #0f172a;
+  border-radius: 9px;
+}
+
+.brand-badge .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.brand-badge .dot.red { background: #ef4444; }
+.brand-badge .dot.orange { background: #f59e0b; }
+.brand-badge .dot.green { background: #22c55e; }
+
+.brand-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.brand-block h1 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 520px;
+  justify-content: flex-end;
+}
+
+.quick-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.quick-search-wrap input {
+  width: 100%;
+  padding: 9px 36px 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.quick-search-wrap input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-hint {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  padding: 1px 6px;
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.icon-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Main nav tabs */
+.nav-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.main-nav {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.main-nav::-webkit-scrollbar { display: none; }
+
+.project-switcher {
+  position: relative;
+  flex-shrink: 0;
+  padding-bottom: 10px;
+}
+
+.project-switcher-toggle {
+  list-style: none;
+}
+
+.project-switcher-toggle::-webkit-details-marker { display: none; }
+
+.project-switcher[open] > .project-switcher-toggle {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.project-switcher-menu {
+  position: absolute;
+  top: calc(100% - 4px);
+  right: 0;
+  z-index: 40;
+  width: min(340px, calc(100vw - 36px));
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.project-pages-status {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.project-pages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-pages-list a,
+.project-page-current {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.project-pages-list a:hover {
+  background: var(--surface-alt);
+}
+
+.project-page-current {
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.project-page-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.project-page-description,
+.project-page-badge {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.project-page-badge {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.project-pages-retry {
+  margin: 0 0 8px;
+  padding: 5px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.project-pages-retry:hover {
+  border-color: var(--accent);
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.nav-tab:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.nav-tab.is-active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.pill-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.nav-tab:not(.is-active) .pill-count {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Main layout */
+.app-main {
+  padding-top: 18px;
+  padding-bottom: 42px;
+}
+
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-pill::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-pill.rouge {
+  background: var(--rouge-bg);
+  color: var(--rouge-text);
+  border-color: var(--rouge-border);
+}
+.status-pill.rouge::before { background: var(--rouge); }
+
+.status-pill.orange {
+  background: var(--orange-bg);
+  color: var(--orange-text);
+  border-color: var(--orange-border);
+}
+.status-pill.orange::before { background: var(--orange); }
+
+.status-pill.vert {
+  background: var(--vert-bg);
+  color: var(--vert-text);
+  border-color: var(--vert-border);
+}
+.status-pill.vert::before { background: var(--vert); }
+
+.tab-panel {
+  display: none;
+  min-width: 0;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+/* Domain picker grid */
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.domain-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  color: inherit;
+}
+
+.domain-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.domain-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.domain-category {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.domain-card h2 {
+  margin: 6px 0 4px;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.domain-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+.domain-cta {
+  margin-top: 6px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Guided Tree Workspace */
+.tree-workspace {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.tree-rail {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tree-rail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tree-rail h3 {
+  margin: 0;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.rail-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rail-node {
+  position: relative;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 0.83rem;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  transition: border-color 0.14s;
+}
+
+.rail-node:hover {
+  border-color: var(--accent);
+}
+
+.rail-node.is-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.rail-node-step {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.rail-node-choice {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.tree-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.stage-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.question-title {
+  margin: 0 0 6px;
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.question-prompt {
+  margin: 0 0 10px;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.question-context {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateX(3px);
+}
+
+.option-main strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 3px;
+}
+
+.option-main span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.option-arrow {
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* Result Verdict Card */
+.verdict-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  margin-bottom: 18px;
+}
+
+.verdict-banner.rouge {
+  background: var(--rouge-bg);
+  border-color: var(--rouge-border);
+  color: var(--rouge-text);
+}
+.verdict-banner.orange {
+  background: var(--orange-bg);
+  border-color: var(--orange-border);
+  color: var(--orange-text);
+}
+.verdict-banner.vert {
+  background: var(--vert-bg);
+  border-color: var(--vert-border);
+  color: var(--vert-text);
+}
+
+.traffic-svg {
+  width: 32px;
+  height: 76px;
+  flex-shrink: 0;
+}
+
+.verdict-badge-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 3px;
+}
+
+.verdict-title {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.verdict-summary {
+  font-size: 0.96rem;
+  margin: 0 0 18px;
+}
+
+.clinical-block {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.clinical-block h4 {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.clinical-block.alert-rouge {
+  background: var(--rouge-bg);
+  border-color: var(--rouge-border);
+}
+.clinical-block.alert-rouge h4 { color: var(--rouge-text); }
+
+.clinical-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.91rem;
+}
+
+.clinical-list li + li {
+  margin-top: 5px;
+}
+
+.protocol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.protocol-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  min-width: 0;
+}
+
+.protocol-item strong {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.sources-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.source-chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.14s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+a.btn-secondary {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-secondary:hover { border-color: var(--accent); }
+
+/* Profiler */
+.profiler-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.panel-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panel-intro h2 {
+  margin: 0 0 4px;
+  font-size: 1.18rem;
+}
+
+.panel-intro p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.profiler-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.profiler-group h3 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.check-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.check-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: background 0.12s;
+}
+
+.check-option:hover {
+  background: var(--surface-alt);
+}
+
+.check-option input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.sticky-result {
+  position: sticky;
+  top: 126px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Directory */
+.directory-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-pill.is-active {
+  background: var(--text);
+  color: var(--surface);
+  border-color: var(--text);
+}
+
+.meta-caption {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.dir-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.dir-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dir-card h3 {
+  margin: 6px 0 0;
+  font-size: 0.99rem;
+  font-weight: 700;
+}
+
+.dir-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* References */
+.references-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.ref-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ref-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+  color: var(--accent);
+}
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.clinical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+table.clinical-table th,
+table.clinical-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+table.clinical-table th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  font-size: 0.79rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Footer & Toast */
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  padding-bottom: 36px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.app-footer .disclaimer {
+  margin-top: 6px;
+  font-size: 0.78rem;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all 0.2s ease;
+  z-index: 60;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .tree-workspace,
+  .profiler-layout {
+    grid-template-columns: 1fr;
+  }
+  .sticky-result {
+    position: static;
+  }
+  .header-actions {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+@media print {
+  .app-header,
+  .legend-bar,
+  .tree-rail,
+  .result-actions,
+  .profiler-inputs,
+  .directory-toolbar,
+  .app-footer {
+    display: none !important;
+  }
+  .tab-panel { display: none !important; }
+  .tab-panel.is-active { display: block !important; }
+  .tree-workspace,
+  .profiler-layout { grid-template-columns: 1fr !important; }
+  .tree-stage,
+  .sticky-result { border: none; box-shadow: none; padding: 0; }
+}
+
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot orange"></span>
+          <span class="dot green"></span>
+        </div>
+        <div>
+          <p class="brand-eyebrow">IFCIA · Référentiel Clinique Implantologie</p>
+          <h1>Arbre Décisionnel Patient</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="quick-search-wrap">
+          <input
+            id="globalSearchInput"
+            type="search"
+            placeholder="Chercher un médicament, seuil ou pathologie (Xarelto, Zometa, HbA1c…)"
+            aria-label="Rechercher un médicament, un seuil ou une pathologie"
+            autocomplete="off"
+          >
+          <span class="search-hint" title="Raccourci clavier">/</span>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" title="Basculer thème clair / sombre" aria-label="Basculer thème clair ou sombre">
+          <span id="themeIcon">◐</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-row container">
+      <nav class="main-nav" aria-label="Navigation principale">
+        <button class="nav-tab is-active" data-tab="tree" type="button">
+          <span>Arbre guidé</span>
+        </button>
+        <button class="nav-tab" data-tab="profiler" type="button">
+          <span>Bilan patient global</span>
+          <span id="profilerCountBadge" class="pill-count hidden">0</span>
+        </button>
+        <button class="nav-tab" data-tab="directory" type="button">
+          <span>Annuaire fauteuil</span>
+        </button>
+        <button class="nav-tab" data-tab="references" type="button">
+          <span>Fiches &amp; Tableaux</span>
+        </button>
+      </nav>
+      <details class="project-switcher" id="projectSwitcher">
+        <summary class="nav-tab project-switcher-toggle">
+          <span>Mes pages</span>
+          <span aria-hidden="true">▾</span>
+        </summary>
+        <div class="project-switcher-menu">
+          <p class="project-pages-status" id="projectPagesStatus" role="status" aria-live="polite">
+            Chargement des pages…
+          </p>
+          <button class="project-pages-retry hidden" id="projectPagesRetry" type="button">Réessayer</button>
+          <ul class="project-pages-list" id="projectPagesList"></ul>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <!-- Bandeau légende des feux compacte -->
+    <section class="legend-bar" aria-label="Légende des niveaux de risque">
+      <div class="legend-item">
+        <span class="status-pill rouge">Feu Rouge</span>
+        <span>Contre-indication absolue (ou milieu hospitalier dédié)</span>
+      </div>
+      <div class="legend-item">
+        <span class="status-pill orange">Feu Orange</span>
+        <span>Pose possible <strong>sous conditions strictes</strong></span>
+      </div>
+      <div class="legend-item">
+        <span class="status-pill vert">Feu Vert</span>
+        <span>Pas de contre-indication</span>
+      </div>
+    </section>
+
+    <!-- ONGLET 1 : ARBRE DÉCISIONNEL GUIDÉ -->
+    <section id="tab-tree" class="tab-panel is-active" aria-labelledby="Arbre guidé">
+      <div id="domainPicker" class="domain-grid"></div>
+      <div id="treeWorkspace" class="tree-workspace hidden"></div>
+    </section>
+
+    <!-- ONGLET 2 : BILAN PATIENT GLOBAL MULTI-COMORBIDITÉS -->
+    <section id="tab-profiler" class="tab-panel" aria-labelledby="Bilan patient global">
+      <div class="profiler-layout">
+        <div class="profiler-inputs">
+          <div class="panel-intro">
+            <div>
+              <h2>Évaluation du tableau clinique complet</h2>
+              <p>Cochez simultanément le geste prévu et l’ensemble des antécédents, traitements et facteurs du patient pour détecter les interactions cumulatives.</p>
+            </div>
+            <button id="resetProfilerBtn" class="btn-secondary" type="button">Réinitialiser</button>
+          </div>
+          <div id="profilerGroups"></div>
+        </div>
+
+        <aside class="profiler-summary" aria-live="polite">
+          <div id="profilerResultCard" class="sticky-result"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : ANNUAIRE FAUTEUIL -->
+    <section id="tab-directory" class="tab-panel" aria-labelledby="Annuaire fauteuil">
+      <div class="directory-toolbar">
+        <div class="filter-pills" role="group" aria-label="Filtrer par niveau de risque">
+          <button class="filter-pill is-active" data-filter="all" type="button">Tous (<span id="count-all">0</span>)</button>
+          <button class="filter-pill rouge" data-filter="rouge" type="button">Feu Rouge (<span id="count-rouge">0</span>)</button>
+          <button class="filter-pill orange" data-filter="orange" type="button">Feu Orange (<span id="count-orange">0</span>)</button>
+          <button class="filter-pill vert" data-filter="vert" type="button">Feu Vert (<span id="count-vert">0</span>)</button>
+        </div>
+        <span id="directoryResultMeta" class="meta-caption"></span>
+      </div>
+      <div id="directoryGrid" class="directory-grid"></div>
+    </section>
+
+    <!-- ONGLET 4 : FICHES & TABLEAUX DE RÉFÉRENCE -->
+    <section id="tab-references" class="tab-panel" aria-labelledby="Fiches et tableaux">
+      <div id="referencesContent" class="references-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer container">
+    <p>
+      <strong>Outil d’aide à la décision clinique</strong> synthétisé à partir du cours <em>« Facteurs de risque médicaux et systémiques, prise de médicaments, facteurs comportementaux et psychosociaux »</em> —
+      <strong>Dr Bouchra Sojod Salamé</strong> (IFCIA · Dr Hadi Antoun).
+    </p>
+    <p class="disclaimer">
+      Avertissement médical : cet outil pédagogique appuie l’évaluation pré-opératoire et ne se substitue pas au jugement clinique du praticien ni à l’avis écrit du médecin spécialiste référent.
+    </p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(() => {
+  'use strict';
+
+/**
+ * Base de données cliniques structurée — Arbre décisionnel en implantologie.
+ * Source : Cours IFCIA (Dr Bouchra Sojod Salamé — « Facteurs de risque médicaux et
+ * systémiques, prise de médicaments, facteurs comportementaux et psychosociaux »)
+ * et référentiels cités (HAS 2024, ESC 2023/2024, SFCO 2015/2023, SFMSCMCO 2013, CRI).
+ */
+
+const COURSE_META = {
+  title: 'Aide à la Décision Clinique en Implantologie',
+  subtitle: 'Arbre décisionnel interactif — Facteurs de risque patient',
+  speaker: 'Dr Bouchra Sojod Salamé',
+  institution: 'IFCIA — Cycle d’Implantologie (Dr Hadi Antoun)',
+  version: 'Référentiel IFCIA 2024–2025 (HAS/ESC 2024 · SFCO 2015/2023 · SFMSCMCO 2013)',
+  takeHomeMessages: [
+    'Questionnaire médical détaillé et mis à jour à chaque consultation.',
+    'Attention majeure aux comorbidités (effet cumulatif sur les contre-indications).',
+    'Évaluation systématique de la balance bénéfice-risque.',
+    'Communication directe avec le service médical ou spécialiste concerné.',
+    'Consentement éclairé et clairement expliqué au préalable.'
+  ]
+};
+
+const TRAFFIC_LEGEND = {
+  rouge: {
+    code: 'rouge',
+    label: 'Feu Rouge',
+    shortLabel: 'Contre-indication absolue / Hôpital',
+    description: 'Contre-indication absolue à la pose en cabinet de ville (ou report / orientation hospitalière obligatoire).'
+  },
+  orange: {
+    code: 'orange',
+    label: 'Feu Orange',
+    shortLabel: 'Pose possible sous conditions strictes',
+    description: 'Pas de contre-indication absolue : chirurgie réalisable uniquement si toutes les conditions et mesures préventives sont réunies.'
+  },
+  vert: {
+    code: 'vert',
+    label: 'Feu Vert',
+    shortLabel: 'Pas de contre-indication',
+    description: 'Pose d’implants possible en pratique courante selon les protocoles adaptés et les règles de l’art.'
+  }
+};
+
+const DECISION_DOMAINS = [
+  {
+    id: 'endocardite',
+    title: 'Endocardite Infectieuse (EI)',
+    category: 'Risque infectieux',
+    summary: 'Haut risque vs risque intermédiaire (ESC 2023 / HAS 2024), ROG, péri-implantite, ATB-prophylaxie.',
+    startNode: 'ei_risk_level',
+    defaultLevel: 'orange'
+  },
+  {
+    id: 'immunodepression_patho',
+    title: 'Diabète, VIH, IRC & Auto-immunes',
+    category: 'Risque infectieux · Pathologies',
+    summary: 'HbA1c, bilan VIH, DFG/IRC, sclérodermie, polyarthrite rhumatoïde, Ehlers-Danlos.',
+    startNode: 'idp_select',
+    defaultLevel: 'orange'
+  },
+  {
+    id: 'immunodepression_ttt',
+    title: 'Corticoïdes, Greffes, Biothérapies & Splénectomie',
+    category: 'Risque infectieux · Traitements',
+    summary: 'Corticothérapie, antirejets (1 an), anti-TNFα / CRI, chimiothérapie, splénectomie (2 ans).',
+    startNode: 'idt_select',
+    defaultLevel: 'orange'
+  },
+  {
+    id: 'necrose_osseuse',
+    title: 'Nécrose Osseuse (IRO, RT, SAPHO, Ostéopétrose)',
+    category: 'Risque infectieux · Os',
+    summary: 'Bisphosphonates & dénosumab (< 5 ans vs > 5 ans / CM / malignité), RT > 35–40 Gy, DCO.',
+    startNode: 'nec_select',
+    defaultLevel: 'rouge'
+  },
+  {
+    id: 'risque_hemorragique',
+    title: 'Hémorragies, AAP, AVK, AOD & Héparines',
+    category: 'Risque hémorragique',
+    summary: 'SFCO 2023 (hémophilie/FVII/vWF) et SFCO 2015 (Kardégic, Plavix, INR, Xarelto, Eliquis, HBPM).',
+    startNode: 'hem_select',
+    defaultLevel: 'vert'
+  },
+  {
+    id: 'comportemental',
+    title: 'Tabac, Alcool & Psychosocial',
+    category: 'Comportemental & Psychosocial',
+    summary: 'Sevrage péri-opératoire (≥ 1 sem), cirrhose (> 2 verres/j), stress, attentes irréalistes.',
+    startNode: 'comp_select',
+    defaultLevel: 'orange'
+  }
+];
+
+/**
+ * Nœuds de l’arbre décisionnel guidé.
+ * type: 'question' | 'result'
+ */
+const TREE_NODES = {
+  // =========================================================================
+  // 1. ENDOCARDITE INFECTIEUSE
+  // =========================================================================
+  ei_risk_level: {
+    type: 'question',
+    domain: 'endocardite',
+    title: 'Niveau de risque d’endocardite infectieuse (ESC 2023)',
+    prompt: 'Dans quelle catégorie se situe le patient selon la classification cardiologique ?',
+    context: 'Rappel : 10 à 20 % des endocardites ont une porte d’entrée buccodentaire. En 2024 (HAS/ESC), même le haut risque n’est plus une CI absolue isolée, sauf comorbidités ou gestes spécifiques.',
+    options: [
+      {
+        label: 'Haut risque d’EI',
+        detail: 'ATCD d’EI · Valve prothétique (mécanique, bioprothèse, anneau) · Cardiopathie congénitale cyanogène non traitée / matériel prothétique · Assistance ventriculaire.',
+        next: 'ei_high_situation',
+        tag: 'Esc 2023 Haut risque'
+      },
+      {
+        label: 'Risque intermédiaire d’EI',
+        detail: 'Cardiopathie rhumatismale · Autres valvulopathies dégénératives · Valvulopathies congénitales (dont bicuspidie aortique) · Pacemaker / DAI · Cardiomyopathie hypertrophique.',
+        next: 'ei_res_intermediaire',
+        tag: 'ESC 2023 Modéré'
+      }
+    ]
+  },
+
+  ei_high_situation: {
+    type: 'question',
+    domain: 'endocardite',
+    title: 'Tableau clinique et geste prévu (Haut risque d’EI)',
+    prompt: 'Vérifiez l’absence de comorbidités non contrôlées et le type de geste chirurgical envisagé :',
+    context: 'Selon HAS 2024 / ESC, certaines situations chez le patient à haut risque d’EI restent des contre-indications absolues (Feu Rouge).',
+    options: [
+      {
+        label: 'Implant(s) simple(s) SANS membrane de ROG, diabète contrôlé et non-fumeur',
+        detail: 'Absence de maladie parodontale active, hygiène orale satisfaisante, pas de tabac actif (y compris e-cigarette), pas de diabète déséquilibré.',
+        next: 'ei_res_high_orange',
+        tag: 'Pose sous conditions'
+      },
+      {
+        label: 'Comorbidité active : diabète non équilibré OU tabagisme actif',
+        detail: 'Présence d’un diabète déséquilibré ou poursuite du tabac / e-cigarette chez un patient à haut risque d’EI.',
+        next: 'ei_res_high_comorb_rouge',
+        tag: 'Comorbidité bloquante'
+      },
+      {
+        label: 'Chirurgie impliquant une membrane de régénération osseuse (ROG)',
+        detail: 'ROG préalable ou simultanée avec pose d’implant utilisant une membrane de régénération osseuse.',
+        next: 'ei_res_high_rog_rouge',
+        tag: 'Geste CI'
+      },
+      {
+        label: 'Péri-implantite avérée sur un implant déjà en place',
+        detail: 'Patient à haut risque d’EI présentant une péri-implantite nécessitant une prise en charge.',
+        next: 'ei_res_high_peri_rouge',
+        tag: 'Traitement CI'
+      }
+    ]
+  },
+
+  ei_res_high_orange: {
+    type: 'result',
+    domain: 'endocardite',
+    level: 'orange',
+    badge: 'FEU ORANGE — Pose possible sous conditions strictes',
+    title: 'Haut risque d’Endocardite Infectieuse (HAS 2024 / ESC)',
+    summary: 'Depuis 2024 (HAS & ESC), il n’y a plus de contre-indication absolue à la pose simple d’implants chez le patient à haut risque d’EI, à condition d’appliquer un protocole préventif intégral.',
+    conditions: [
+      'Antibioprophylaxie systématique 1 h avant l’intervention.',
+      'Antisepsie pré-opératoire par bain de bouche pendant ≥ 1 minute à la chlorhexidine (0,12 % ou 0,20 %).',
+      'Respect rigoureux des conditions d’asepsie chirurgicale.',
+      'Absence absolue de membrane de régénération osseuse (ROG).',
+      'Absence de maladie parodontale active et hygiène orale satisfaisante.',
+      'Préparation du patient : éducation thérapeutique (contrôles et soins à domicile), suivi glycémique si diabétique, sevrage tabagique total (incl. e-cigarettes).'
+    ],
+    protocol: {
+      atb: 'Amoxicilline 2 g PO 1 h avant l’acte. Si allergie aux pénicillines : Azithromycine 500 mg OU Pristinamycine 1 g PO 1 h avant.',
+      antisepsie: 'Bain de bouche Chlorhexidine 0,12 % ou 0,20 % pendant au moins 1 min immédiatement avant l’intervention.',
+      chirurgie: 'Pose directe sans membrane de ROG. Privilégier la simplicité chirurgicale et une fermeture soigneuse.',
+      medecin: 'Vérifier l’accord et la stabilité cardiologique auprès du cardiologue / médecin référent.'
+    },
+    redFlags: [
+      'Diabète déséquilibré ou tabagisme actif non sevré ➔ bascule en Feu Rouge.',
+      'Nécessité de membrane de ROG ➔ geste contre-indiqué.',
+      'En cas de péri-implantite ultérieure : traitement conservateur contre-indiqué, retrait obligatoire sous ATB-prophylaxie.'
+    ],
+    sources: ['HAS 2024', 'ESC 2023/2024', 'Piñeiro 2010', 'Bolukbasi 2012']
+  },
+
+  ei_res_high_comorb_rouge: {
+    type: 'result',
+    domain: 'endocardite',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Chirurgie implantaire contre-indiquée',
+    title: 'Haut risque d’EI + Comorbidité majeure (Diabète déséquilibré / Tabac actif)',
+    summary: 'La présence d’un diabète non équilibré ou d’un tabagisme actif (incluant e-cigarettes) chez un patient à haut risque d’EI maintient la contre-indication à la pose d’implants.',
+    conditions: [
+      'Reporter toute chirurgie implantaire.',
+      'Exiger l’équilibration du diabète (HbA1c < 7 %) et un sevrage tabagique complet avant toute réévaluation.',
+      'Assurer l’éducation thérapeutique et l’assainissement parodontal.'
+    ],
+    protocol: {
+      medecin: 'Coordination avec diabétologue/médecin traitant et cardiologue.',
+      alerte: 'Ne réévaluer l’indication implantaire qu’après contrôle complet des comorbidités et hygiène orale irréprochable.'
+    },
+    redFlags: ['Cumul Haut risque EI + comorbidité métabolique ou tabagique active = risque infectieux et d’échec inacceptable.'],
+    sources: ['HAS 2024', 'ESC 2024']
+  },
+
+  ei_res_high_rog_rouge: {
+    type: 'result',
+    domain: 'endocardite',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Technique formellement contre-indiquée',
+    title: 'Haut risque d’EI : Contre-indication à toute membrane de ROG',
+    summary: 'Toute technique chirurgicale utilisant une membrane de régénération osseuse (avant ou pendant la pose d’implant) est contre-indiquée chez le patient à haut risque d’endocardite infectieuse.',
+    conditions: [
+      'Ne pas réaliser de régénération osseuse guidée avec membrane.',
+      'Évaluer une implantation en os natif sans membrane (implants courts/étroits si volume suffisant) ou une solution prothétique non implantaire.'
+    ],
+    protocol: {
+      chirurgie: 'Proscrire toute membrane de ROG. Se limiter à un implant sans ROG uniquement si toutes les conditions HAS 2024 sont réunies.'
+    },
+    redFlags: ['Exposition de membrane = foyer bactérien prolongé incompatible avec un haut risque d’EI.'],
+    sources: ['HAS 2024', 'ESC 2024']
+  },
+
+  ei_res_high_peri_rouge: {
+    type: 'result',
+    domain: 'endocardite',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Traitement conservateur contre-indiqué',
+    title: 'Péri-implantite chez un patient à haut risque d’EI',
+    summary: 'Le traitement conservateur des péri-implantites est contre-indiqué chez le patient à haut risque d’EI : le retrait de l’implant est obligatoire.',
+    conditions: [
+      'Ne pas tenter de traitement conservateur chirurgical de la péri-implantite.',
+      'Procéder à la dépose / retrait obligatoire de l’implant infecté.',
+      'Réaliser la dépose sous antibioprophylaxie et antisepsie pré-opératoire.'
+    ],
+    protocol: {
+      atb: 'Amoxicilline 2 g 1 h avant le retrait (ou Azithromycine 500 mg / Pristinamycine 1 g si allergie).',
+      antisepsie: 'Bain de bouche Chlorhexidine 0,12 % ou 0,20 % pendant ≥ 1 min.'
+    },
+    redFlags: ['Risque majeur de bactériémie persistante et d’endocardite sur foyer péri-implantaire infecté.'],
+    sources: ['HAS 2024', 'ESC 2024']
+  },
+
+  ei_res_intermediaire: {
+    type: 'result',
+    domain: 'endocardite',
+    level: 'vert',
+    badge: 'FEU VERT — Pas de contre-indication d’EI',
+    title: 'Risque intermédiaire d’Endocardite Infectieuse (ESC 2023)',
+    summary: 'Depuis les recommandations de 2011/2015, les patients à risque modéré d’EI ne sont pas contre-indiqués et ne nécessitent pas d’ATB-prophylaxie spécifique d’EI pour une pose simple.',
+    conditions: [
+      'Assainissement parodontal préalable et hygiène orale rigoureuse.',
+      'Respect des conditions habituelles d’asepsie chirurgicale.',
+      'Vérifier les traitements associés éventuels (anticoagulants/antiagrégants fréquents chez les patients cardiaques).'
+    ],
+    protocol: {
+      antisepsie: 'Antisepsie buccale standard pré-opératoire (Chlorhexidine).',
+      medecin: 'Vérifier l’absence d’anticoagulant/antiagrégant non bilanté associé à la cardiopathie.'
+    },
+    redFlags: ['Ne pas oublier d’évaluer un traitement AVK/AOD/AAP souvent prescrit en parallèle d’une valvulopathie.'],
+    sources: ['ANSM 2011', 'ESC 2015/2023', 'HAS 2024']
+  },
+
+  // =========================================================================
+  // 2. IMMUNODÉPRESSION — PATHOLOGIES À RISQUE
+  // =========================================================================
+  idp_select: {
+    type: 'question',
+    domain: 'immunodepression_patho',
+    title: 'Immunodépression : Sélectionner la pathologie',
+    prompt: 'Quelle pathologie immunodépressive ou auto-immune présente le patient ?',
+    context: 'Référentiel Lescaille 2020 : distinguer les déficits immunitaires primitifs (DIP) des déficits secondaires/acquis (DIS).',
+    options: [
+      { label: 'Diabète (Type I ou Type II)', detail: 'Évaluation par l’hémoglobine glyquée (HbA1c) sur les 3 derniers mois.', next: 'idp_diabete_hba1c' },
+      { label: 'VIH / Sida', detail: 'Vérification de la charge virale, du taux de CD4+ et de la NFS.', next: 'idp_vih_statut' },
+      { label: 'Insuffisance Rénale Chronique (IRC)', detail: 'Classification selon le DFG (ml/min/1,73 m²).', next: 'idp_irc_dfg' },
+      { label: 'Sclérodermie', detail: '80 % de manifestations oro-faciales (microstomie, xérostomie) + immunosuppresseurs.', next: 'idp_sclero_ouverture' },
+      { label: 'Polyarthrite Rhumatoïde (PR)', detail: 'Inflammation chronique, lien avec parodontite (Pg, Aa), traitements associés.', next: 'idp_pr_res' },
+      { label: 'Syndrome d’Ehlers-Danlos (SED)', detail: 'Fragilité tissulaire, hyperélasticité, risque élevé de péri-implantite.', next: 'idp_sed_res' }
+    ]
+  },
+
+  idp_diabete_hba1c: {
+    type: 'question',
+    domain: 'immunodepression_patho',
+    title: 'Équilibre glycémique — Taux d’HbA1c',
+    prompt: 'Quel est le taux d’hémoglobine glyquée (HbA1c — moyenne sur 3 mois) ?',
+    context: 'L’hyperglycémie active la voie AGE–RAGE (stress oxydant, TNF-α, IL-1/6, RANKL/OPG). La parodontite est la 6e complication du diabète (Loe H 1993).',
+    options: [
+      {
+        label: 'HbA1c < 7 % (Patient équilibré — Type I ou Type II)',
+        detail: 'Équilibre glycémique satisfaisant au cours des 3 derniers mois, pas de parodontite active non traitée.',
+        next: 'idp_diabete_vert',
+        tag: 'Patient équilibré'
+      },
+      {
+        label: 'HbA1c > 7 % (Diabète Type II déséquilibré ou Type I instable)',
+        detail: 'Hyperglycémie chronique augmentant le risque d’échec, de retard de cicatrisation et de péri-implantite.',
+        next: 'idp_diabete_orange',
+        tag: 'Déséquilibre glycémique'
+      }
+    ]
+  },
+
+  idp_diabete_vert: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'vert',
+    badge: 'FEU VERT — Patient équilibré',
+    title: 'Diabète équilibré (HbA1c < 7 %)',
+    summary: 'Un patient diabétique équilibré (HbA1c < 7 % sur les 3 derniers mois) peut recevoir des implants sans sur-risque majeur sous réserve d’un contrôle parodontal rigoureux.',
+    conditions: [
+      'Vérifier un bilan HbA1c récent (< 3 mois) inférieur à 7 %.',
+      'Absence de maladie parodontale active (risque cumulé diabète + parodontite selon Bencze et al 2024).',
+      'Suivi parodontal et implantaire régulier avec maintien de l’équilibre glycémique.'
+    ],
+    protocol: {
+      biologie: 'HbA1c < 7 % documentée sur les 3 derniers mois.',
+      chirurgie: 'Précautions standards d’asepsie et hygiène orale stricte.'
+    },
+    redFlags: [
+      'Attention si association à un haut risque d’EI ou un traitement par IRO.',
+      'Surveiller toute dégradation glycémique ou reprise d’inflammation parodontale.'
+    ],
+    sources: ['Bencze et al 2024', 'Loe H 1993', 'Takeda 2006']
+  },
+
+  idp_diabete_orange: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'orange',
+    badge: 'FEU ORANGE — Report souhaitable ou précautions renforcées',
+    title: 'Diabète mal contrôlé (HbA1c > 7 %)',
+    summary: 'En cas d’HbA1c > 7 %, l’idéal est d’attendre le rééquilibrage (< 7 %) avec le médecin. Si l’acte est indispensable (ex. Type I instable réfractaire), appliquer un protocole strict.',
+    conditions: [
+      'Idéalement : différer jusqu’à obtention d’une HbA1c < 7 % (Type II).',
+      'Prendre en compte la balance bénéfice-risque.',
+      'Antibioprophylaxie systématique.',
+      'Informer le patient du risque accru d’échec et de péri-implantite.',
+      'Traiter impérativement toute maladie parodontale préalable (Bencze et al 2024).'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie pré-opératoire indispensable.',
+      medecin: 'Contacter le diabétologue / médecin traitant pour optimiser le contrôle glycémique.',
+      biologie: 'Exiger le dernier dosage d’HbA1c et tracer l’information patient sur le consentement.'
+    },
+    redFlags: [
+      'Devient FEU ROUGE (CI) si associé à un haut risque d’endocardite infectieuse ou à un traitement par IRO.',
+      'Risque majeur d’échec si tabagisme ou parodontite associés.'
+    ],
+    sources: ['Naujokat et al 2016', 'Bencze et al 2024', 'Taylor et al 2013']
+  },
+
+  idp_vih_statut: {
+    type: 'question',
+    domain: 'immunodepression_patho',
+    title: 'Statut biologique — Patient VIH',
+    prompt: 'Le patient est-il contrôlé sous traitement avec un bilan sanguin récent validé ?',
+    context: 'En France (> 170 000 patients), les patients contrôlés à charge virale indétectable ont un taux d’échec similaire à la population générale, après validation du bilan sanguin.',
+    options: [
+      {
+        label: 'Contrôlé + charge virale indétectable + bilan (NFS, plaquettes, PNN, CD4+) normal et récent',
+        detail: 'Stabilité virologique et immunitaire confirmée biologiquement.',
+        next: 'idp_vih_vert',
+        tag: 'Contrôlé & validé'
+      },
+      {
+        label: 'Bilan non vérifié, charge virale détectable ou immunodépression (CD4+ / PNN bas)',
+        detail: 'Résultats absents, anciens ou témoignant d’une immunodépression non stabilisée.',
+        next: 'idp_vih_orange',
+        tag: 'Vigilance / Report'
+      }
+    ]
+  },
+
+  idp_vih_vert: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'vert',
+    badge: 'FEU VERT — Pose possible (bilan validé)',
+    title: 'Patient VIH contrôlé à charge virale indétectable',
+    summary: 'Lorsque le patient est contrôlé avec charge virale indétectable et bilan hémato-immunologique satisfaisant, le taux d’échec implantaire est équivalent à la population générale.',
+    conditions: [
+      'Bilan sanguin récent vérifié : NFS, plaquettes, lymphocytes, PNN, charge virale indétectable, taux de lymphocytes T CD4+.',
+      'Asepsie rigoureuse et contrôle des co-infections / comorbidités éventuelles.'
+    ],
+    protocol: {
+      biologie: 'Vérifier NFS, plaquettes, PNN, lymphocytes, charge virale, CD4+.',
+      medecin: 'Maintenir le lien avec le médecin référent en cas de modification thérapeutique.'
+    },
+    redFlags: ['Vérifier l’absence de thrombopénie ou neutropénie sur la NFS avant d’inciser.'],
+    sources: ['Cours IFCIA (Diapo VIH)']
+  },
+
+  idp_vih_orange: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'orange',
+    badge: 'FEU ORANGE — Bilan & stabilisation requis',
+    title: 'VIH sans bilan récent ou non contrôlé',
+    summary: 'Ne pas intervenir sans bilan sanguin complet récent. En cas de charge virale détectable ou de déficit immunitaire/plaquettaire, différer et contacter le médecin référent.',
+    conditions: [
+      'Prescrire/récupérer le bilan sanguin complet : NFS, taux de plaquettes, lymphocytes, PNN, charge virale, taux de T CD4+.',
+      'Contacter le médecin infectiologue / référent pour avis et équilibration.',
+      'Évaluer la balance bénéfice-risque et l’antibioprophylaxie selon le statut immunitaire.'
+    ],
+    protocol: {
+      biologie: 'NFS + plaquettes + PNN + lymphocytes + charge virale + CD4+ obligatoires.',
+      medecin: 'Avis obligatoire du médecin traitant/infectiologue avant validation chirurgicale.'
+    },
+    redFlags: ['Neutropénie sévère (< 500 PNN/mm³), thrombopénie importante ou CD4 effondrés ➔ report impératif.'],
+    sources: ['Cours IFCIA (Diapo VIH)']
+  },
+
+  idp_irc_dfg: {
+    type: 'question',
+    domain: 'immunodepression_patho',
+    title: 'Sévérité de l’Insuffisance Rénale Chronique (DFG)',
+    prompt: 'Quel est le stade MRC / Débit de Filtration Glomérulaire (DFG en ml/min/1,73 m²) ?',
+    context: 'Classification Lescaille 2020 : Stade 1 (≥90), Stade 2 (60-89), Stade 3 (30-59), Stade 4 (15-29), Stade 5 (<15).',
+    options: [
+      { label: 'Stade 1 ou 2 (DFG ≥ 60 — IR absente ou légère)', detail: 'Fonction rénale conservée ou légèrement diminuée.', next: 'idp_irc_legere_orange' },
+      { label: 'Stade 3 (DFG 30–59 — IR modérée)', detail: 'Risque infectieux et d’adaptation posologique à anticiper.', next: 'idp_irc_moderee_orange' },
+      { label: 'Stade 4 ou 5 (DFG < 30 — IR sévère ou terminale IRT / Dialyse)', detail: 'Perturbation du remodelage osseux, risque infectieux et hémorragique (héparine de dialyse).', next: 'idp_irc_severe_rouge' }
+    ]
+  },
+
+  idp_irc_legere_orange: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'orange',
+    badge: 'FEU ORANGE — Précautions néphrologiques',
+    title: 'IRC légère (Stade 1–2, DFG ≥ 60)',
+    summary: 'Risque infectieux modéré ; pose réalisable après vérification de la stabilité rénale, du bilan et de l’absence de médicaments néphrotoxiques.',
+    conditions: [
+      'Évaluer la balance bénéfice-risque.',
+      'Antibioprophylaxie si terrain immunodéprimé ou comorbidités.',
+      'Éviter AINS et adapter la posologie de tout traitement éliminé par voie rénale.'
+    ],
+    protocol: {
+      medecin: 'Avis néphrologique selon évolutivité.',
+      biologie: 'Vérifier DFG récent et éventuelle hypertension ou anémie associée.'
+    },
+    redFlags: ['Proscrire les AINS en post-opératoire chez l’insuffisant rénal.'],
+    sources: ['Lescaille 2020', 'Yuan Q 2017']
+  },
+
+  idp_irc_moderee_orange: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'orange',
+    badge: 'FEU ORANGE — Collaboration néphrologique indispensable',
+    title: 'IRC modérée (Stade 3, DFG 30–59)',
+    summary: 'Risque d’infection et de cicatrisation retardée : pose possible sous conditions strictes et collaboration avec l’équipe de néphrologie.',
+    conditions: [
+      'Prendre en compte la balance bénéfice-risque.',
+      'Antibioprophylaxie systématique (adapter la dose au DFG avec le néphrologue).',
+      'Collaboration avec l’équipe de néphrologie.'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie adaptée à la clairance rénale.',
+      medecin: 'Accord préalable du néphrologue sur les prescriptions et la date d’intervention.'
+    },
+    redFlags: ['Attention aux troubles phosphocalciques / ostéodystrophie rénale et à l’anémie/hémostase.'],
+    sources: ['Lescaille 2020', 'Yuan Q 2017']
+  },
+
+  idp_irc_severe_rouge: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'rouge',
+    badge: 'FEU ROUGE (Ville) — Fortement déconseillé / Milieu hospitalier',
+    title: 'IRC sévère ou terminale (Stade 4–5, DFG < 30 / IRT)',
+    summary: 'En IRC sévère ou terminale, la chirurgie implantaire en cabinet de ville est fortement déconseillée ; si indispensable, prise en charge en milieu hospitalier en lien étroit avec la néphrologie.',
+    conditions: [
+      'Réévaluer strictement la balance bénéfice-risque.',
+      'Collaboration étroite avec l’équipe de néphrologie (et gestion d’un éventuel projet de greffe rénale ou séance de dialyse).',
+      'Si indication maintenue : prise en charge hospitalière, antibioprophylaxie adaptée, gestion de l’héparinothérapie de dialyse.'
+    ],
+    protocol: {
+      medecin: 'Prise en charge hospitalière coordonnée avec l’équipe de néphrologie.',
+      chirurgie: 'Si patient dialysé (héparine préventive/hémodialyse) : respecter le créneau hors héparinisation.'
+    },
+    redFlags: ['Risque infectieux majeur, ostéodystrophie rénale, HTA, risque hémorragique et contre-indication aux AINS.'],
+    sources: ['Lescaille 2020', 'Yuan Q 2017', 'SFCO 2015']
+  },
+
+  idp_sclero_ouverture: {
+    type: 'question',
+    domain: 'immunodepression_patho',
+    title: 'Sclérodermie — Évaluation locale et générale',
+    prompt: 'Quelle est l’amplitude d’ouverture buccale et le contexte thérapeutique ?',
+    context: '80 % de manifestations oro-faciales (xérostomie, microstomie, manque de dextérité, altérations vasculaires) + souvent immunosuppresseurs (Méthotrexate, Cyclophosphamide, Mycophénolate Mofétil) ou corticoïdes (10–15 mg/j).',
+    options: [
+      { label: 'Ouverture buccale suffisante (≥ 2 doigts) et forme stabilisée', detail: 'Accès chirurgical et prothétique (tournevis, empreintes) réalisable.', next: 'idp_sclero_orange' },
+      { label: 'Microstomie sévère (< 2 doigts) ou atteinte systémique lourde', detail: 'Accès technique et hygiène orale compromis ; évaluer alternative prothétique vs bénéfice fonctionnel.', next: 'idp_sclero_severe' }
+    ]
+  },
+
+  idp_sclero_orange: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'orange',
+    badge: 'FEU ORANGE — Évaluation pluridisciplinaire & technique',
+    title: 'Sclérodermie avec accès buccal conservé',
+    summary: 'Pose possible sous conditions strictes en tenant compte de la xérostomie, des altérations microvasculaires, du manque de dextérité pour l’hygiène et des traitements immunosuppresseurs associés.',
+    conditions: [
+      'Tester l’accès mécanique réel (passage des forets et clés prothétiques).',
+      'Prendre en compte les traitements associés : corticoïdes (10–15 mg/j), méthotrexate, cyclophosphamide, mycophénolate mofétil, chimiothérapie.',
+      'Prendre en charge la xérostomie et adapter les aides d’hygiène orale (dextérité manuelle réduite).'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie systématique si corticothérapie ou immunosuppresseur associé.',
+      medecin: 'Avis interniste / rhumatologue sur la stabilité cardiovasculaire/pulmonaire/rénale et les traitements.'
+    },
+    redFlags: ['Vérifier l’absence de traitement immunosuppresseur lourd ou de fibrose viscérale non stabilisée.'],
+    sources: ['Cours IFCIA (Diapo Sclérodermie)']
+  },
+
+  idp_sclero_severe: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'orange',
+    badge: 'FEU ORANGE / DÉCONSEILLÉ — Prudence extrême & alternatives',
+    title: 'Sclérodermie avec microstomie sévère (< 2 doigts)',
+    summary: 'Une ouverture buccale limitée à ~2 doigts rend l’acte chirurgical, l’empreinte et le vissage prothétique très difficiles : envisager une alternative prothétique sauf gain fonctionnel majeur (stabilité sur crête atrophiée).',
+    conditions: [
+      'Vérifier la faisabilité mécanique (guide, forêts courts, clés) avant toute décision.',
+      'Discuter les alternatives prothétiques avec le patient.',
+      'Si pose indispensable pour fonction masticatoire : centre expérimenté / hospitalier, ATB-prophylaxie, avis médical obligatoire.'
+    ],
+    protocol: {
+      medecin: 'Accord médical obligatoire (atteintes cœur, poumons, reins, traitements immunosuppresseurs).',
+      alerte: 'Manque de dextérité manuelle majeur = risque élevé d’échec de maintenance et de péri-implantite.'
+    },
+    redFlags: ['Ne pas s’engager dans un plan implantaire si le tournevis prothétique ne passe pas en secteur postérieur !'],
+    sources: ['Cours IFCIA (Diapo Sclérodermie)']
+  },
+
+  idp_pr_res: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'orange',
+    badge: 'FEU ORANGE — Protocole infectieux et suivi renforcé',
+    title: 'Polyarthrite Rhumatoïde (PR)',
+    summary: 'Maladie inflammatoire systémique chronique liée de façon bidirectionnelle à la parodontite (Pg, Aa, ACPA). Pose d’implants possible sous conditions strictes et évaluation des traitements associés.',
+    conditions: [
+      'Antibioprophylaxie systématique.',
+      'Asepsie rigoureuse pendant l’intervention.',
+      'Période de cicatrisation prolongée et surveillance clinique rapprochée.',
+      'Assainissement parodontal complet préalable (rupture du cercle inflammatoire Pg/Aa).',
+      'Vérifier impérativement les traitements associés : corticoïdes, méthotrexate, biothérapies anti-TNFα (consulter les fiches CRI).'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie systématique avant la chirurgie.',
+      medecin: 'Coordination avec le rhumatologue (éventuelle fenêtre thérapeutique si biothérapie).'
+    },
+    redFlags: ['Cumul PR + corticothérapie au long cours + IRO éventuel (ostéoporose cortico-induite) ➔ vérifier l’absence de bisphosphonates/Prolia !'],
+    sources: ['De Molon 2019', 'Cours IFCIA']
+  },
+
+  idp_sed_res: {
+    type: 'result',
+    domain: 'immunodepression_patho',
+    level: 'orange',
+    badge: 'FEU ORANGE — Taux élevé de péri-implantite',
+    title: 'Syndrome d’Ehlers-Danlos (SED)',
+    summary: 'Anomalie du collagène (hyperlaxité articulaire, hyperélasticité cutanée, fragilité tissulaire) exposant à des surinfections et un taux élevé de péri-implantite. Prudence extrême (surtout forme vasculaire).',
+    conditions: [
+      'Antibioprophylaxie systématique.',
+      'Fils de sutures non résorbables (tenue tissulaire sur tissu conjonctif fragile).',
+      'Suivi régulier rapproché tout au long de la vie de l’implant.',
+      'Contrôle impératif de toutes les comorbidités : maladie parodontale (MP), tabac, diabète.'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie systématique.',
+      chirurgie: 'Sutures non résorbables, manipulation très atraumatique des lambeaux (fragilité muqueuse).',
+      medecin: 'Identifier le sous-type (notamment SED vasculaire) avec le médecin référent avant toute chirurgie.'
+    },
+    redFlags: ['Forme vasculaire ou comorbidités actives (tabac, diabète, parodontite) ➔ réévaluer strictement la balance bénéfice-risque.'],
+    sources: ['Rinners et al 2018', 'Cours IFCIA']
+  },
+
+  // =========================================================================
+  // 3. IMMUNODÉPRESSION — TRAITEMENTS À RISQUE
+  // =========================================================================
+  idt_select: {
+    type: 'question',
+    domain: 'immunodepression_ttt',
+    title: 'Immunodépression : Traitements à risque',
+    prompt: 'Quel traitement immunodépresseur ou situation iatrogène concerne le patient ?',
+    context: 'Référentiel Lescaille 2020 : évaluer le délai depuis l’arrêt ou la greffe et la nécessité d’une fenêtre thérapeutique avec le prescripteur.',
+    options: [
+      { label: 'Corticothérapie', detail: 'En cours ou arrêtée depuis moins d’1 an (risque persistant selon dose et durée).', next: 'idt_cortico_res' },
+      { label: 'Antirejets / Patient transplanté d’organe', detail: 'Ciclosporine, Tacrolimus, Sirolimus, Évérolimus (~10 000 greffes/an).', next: 'idt_greffe_delai' },
+      { label: 'Biothérapie dans une indication bénigne', detail: 'Anti-TNFα : Infliximab, Adalimumab, Étanercept… (Fiches CRI).', next: 'idt_biother_res' },
+      { label: 'Traitement anticancéreux (Chimio / Thérapie ciblée)', detail: 'Chimiothérapie cytotoxique ou thérapie ciblée en cours vs rémission.', next: 'idt_chimio_statut' },
+      { label: 'Splénectomie', detail: 'Antécédent d’ablation de la rate (~250 000 patients en France).', next: 'idt_splenec_delai' }
+    ]
+  },
+
+  idt_cortico_res: {
+    type: 'result',
+    domain: 'immunodepression_ttt',
+    level: 'orange',
+    badge: 'FEU ORANGE — Ne jamais arrêter le traitement',
+    title: 'Corticothérapie (en cours ou arrêtée < 1 an)',
+    summary: 'Selon Petsinis (2017), l’impact dépend de la dose et de la durée (jusqu’à 1 an après l’arrêt), entraînant retard de cicatrisation et risque infectieux, sans sur-échec implantaire démontré si précautions prises.',
+    conditions: [
+      'Ne pas arrêter la corticothérapie.',
+      'Antibioprophylaxie systématique.',
+      'Prendre en compte la dose et la durée totale (inclure les cures prolongées arrêtées depuis moins d’1 an).',
+      'Vérifier l’absence d’ostéoporose cortico-induite traitée par IRO (bisphosphonates/dénosumab).'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie systématique.',
+      medecin: 'Contacter le prescripteur si corticothérapie au long cours à forte dose ou association d’immunosuppresseurs.'
+    },
+    redFlags: ['Si associée à un bisphosphonate/dénosumab (ostéoporose cortico-induite) : bascule vers haut risque d’ONM (Feu Rouge) selon Lescaille & Baaroun 2019 !'],
+    sources: ['Petsinis V 2017', 'Lescaille 2020']
+  },
+
+  idt_greffe_delai: {
+    type: 'question',
+    domain: 'immunodepression_ttt',
+    title: 'Délai post-transplantation d’organe',
+    prompt: 'Quel est le délai écoulé depuis la transplantation sous traitement antirejet ?',
+    context: 'Ciclosporine, Tacrolimus, Sirolimus, Évérolimus. La période initiale post-greffe comporte une immunosuppression maximale et un risque d’instabilité du greffon.',
+    options: [
+      { label: 'Moins d’1 an après transplantation', detail: 'Phase d’immunosuppression maximale et de surveillance rapprochée du greffon.', next: 'idt_greffe_rouge' },
+      { label: 'Au moins 1 an après transplantation (greffon stable)', detail: 'Patient stabilisé sous traitement d’entretien, avec accord de l’équipe de greffe.', next: 'idt_greffe_orange' }
+    ]
+  },
+
+  idt_greffe_rouge: {
+    type: 'result',
+    domain: 'immunodepression_ttt',
+    level: 'rouge',
+    badge: 'FEU ROUGE (Temporaire) — Attendre ≥ 1 an post-greffe',
+    title: 'Transplantation récente (< 1 an)',
+    summary: 'La pose d’implants doit être différée pendant au moins la première année suivant la transplantation d’organe.',
+    conditions: [
+      'Attendre impérativement ≥ 1 an après la transplantation et obtenir le feu vert de l’équipe de greffe.',
+      'Assurer uniquement le maintien d’une bonne hygiène et l’assainissement des foyers infectieux.'
+    ],
+    protocol: {
+      medecin: 'Réévaluer après 12 mois avec l’équipe de transplantation.'
+    },
+    redFlags: ['Risque infectieux et d’instabilité systémique majeur dans la première année post-greffe.'],
+    sources: ['Cours IFCIA (Diapo Antirejets)']
+  },
+
+  idt_greffe_orange: {
+    type: 'result',
+    domain: 'immunodepression_ttt',
+    level: 'orange',
+    badge: 'FEU ORANGE — Pose possible sous protocole strict',
+    title: 'Patient transplanté (≥ 1 an post-greffe)',
+    summary: 'Au-delà d’1 an après transplantation, la pose est envisageable avec accord de l’équipe de greffe, antibioprophylaxie et contrôle rigoureux de la cicatrisation.',
+    conditions: [
+      'Attendre au moins 1 an après la transplantation (validé).',
+      'Antibioprophylaxie systématique.',
+      'Contrôle rigoureux et prolongé de la cicatrisation.',
+      'Pour les greffés rénaux : anticiper la possibilité d’un retour éventuel en dialyse (simplicité de maintenance).'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie systématique.',
+      medecin: 'Accord préalable écrit de l’équipe de transplantation (vérifier créatinine/NFS et corticothérapie associée).'
+    },
+    redFlags: ['Rejet chronique, instabilité du greffon ou AINS strictement à proscrire chez le greffé rénal.'],
+    sources: ['Cours IFCIA (Diapo Antirejets)']
+  },
+
+  idt_biother_res: {
+    type: 'result',
+    domain: 'immunodepression_ttt',
+    level: 'orange',
+    badge: 'FEU ORANGE — Protocole CRI & avis spécialiste',
+    title: 'Biothérapies dans des indications bénignes (Anti-TNFα…)',
+    summary: 'Pour les anti-TNFα (Infliximab, Adalimumab, Étanercept…), il n’y a que de rares contre-indications absolues : programmer une fenêtre thérapeutique avec le médecin selon les fiches du CRI et couvrir par ATB.',
+    conditions: [
+      'Consulter la fiche pratique dédiée sur le site du CRI : https://www.larhumato.fr/les-fiches-pratiques-du-c-r-i/',
+      'Interruption temporaire (fenêtre thérapeutique) décidée et encadrée avec le médecin prescripteur.',
+      'Antibioprophylaxie systématique.'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie systématique.',
+      medecin: 'Contact obligatoire avec le rhumatologue / gastro-entérologue / dermatologue pour planifier la date opératoire par rapport aux injections (Fiches CRI).'
+    },
+    redFlags: ['Ne jamais interrompre ou décaler une biothérapie sans accord exprès du spécialiste.'],
+    sources: ['CRI — https://www.larhumato.fr/les-fiches-pratiques-du-c-r-i/']
+  },
+
+  idt_chimio_statut: {
+    type: 'question',
+    domain: 'immunodepression_ttt',
+    title: 'Situation oncologique — Anticancéreux',
+    prompt: 'Quel est le statut actuel de la chimiothérapie / thérapie ciblée et y a-t-il prise d’IRO ?',
+    context: 'La chimiothérapie cytotoxique ou thérapie ciblée cumule risque infectieux et risque hémorragique. Attention majeure à une co-prescription fréquente de bisphosphonates IV / dénosumab (Xgeva®).',
+    options: [
+      { label: 'Chimiothérapie ou thérapie ciblée en cours (sans IRO)', detail: 'Patient en cours de traitement actif.', next: 'idt_chimio_encours' },
+      { label: 'Patient en rémission SANS traitement par IRO', detail: 'Chimiothérapie terminée, hématologie normalisée, aucun antécédent d’IRO.', next: 'idt_chimio_remission_vert' },
+      { label: 'Association passée ou actuelle à un IRO oncologique (Zometa®, Xgeva®…)', detail: 'Exposition à un inhibiteur de résorption osseuse en contexte malin.', next: 'nec_iro_malin_rouge' }
+    ]
+  },
+
+  idt_chimio_encours: {
+    type: 'result',
+    domain: 'immunodepression_ttt',
+    level: 'orange',
+    badge: 'FEU ORANGE / DIFFÉRER — Fenêtre thérapeutique & oncologue',
+    title: 'Chimiothérapie cytotoxique ou thérapie ciblée en cours',
+    summary: 'Risque infectieux + risque hémorragique : interrompre temporairement / programmer dans une fenêtre thérapeutique validée par l’oncologue, uniquement en l’absence d’IRO.',
+    conditions: [
+      'Interruption temporaire / programmation en fenêtre thérapeutique avec accord de l’oncologue.',
+      'Bilan hématologique récent indispensable (plaquettes, PNN, hémoglobine).',
+      'Antibioprophylaxie systématique.',
+      'Vérifier impérativement l’absence de traitement par inhibiteur de résorption osseuse (BPs / Xgeva®) ou de radiothérapie cervico-faciale.'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie systématique.',
+      biologie: 'NFS récente (leucocytes/PNN, plaquettes) juste avant l’acte.',
+      medecin: 'Accord écrit de l’oncologue indispensable.'
+    },
+    redFlags: ['Présence d’un IRO oncologique ➔ FEU ROUGE (contre-indication absolue).'],
+    sources: ['Cours IFCIA (Diapo Anticancéreux)', 'CRI']
+  },
+
+  idt_chimio_remission_vert: {
+    type: 'result',
+    domain: 'immunodepression_ttt',
+    level: 'vert',
+    badge: 'FEU VERT — Pas de contre-indication',
+    title: 'Rémission sans inhibiteur de résorption osseuse ni radiothérapie locale',
+    summary: 'Un patient guéri ou en rémission, après normalisation hématologique et en l’absence d’exposition aux IRO (bisphosphonates/dénosumab) ou à une irradiation > 35–40 Gy, ne présente pas de contre-indication.',
+    conditions: [
+      'Confirmer l’absence totale d’antécédent de bisphosphonate (ex. Zometa®) ou dénosumab (Xgeva®).',
+      'Confirmer l’absence de radiothérapie cervico-faciale > 35–40 Gy.',
+      'Vérifier une NFS normale en sortie de traitement.'
+    ],
+    protocol: {
+      medecin: 'Validation simple de fin de protocole et absence d’IRO auprès de l’oncologue.'
+    },
+    redFlags: ['Toujours vérifier l’historique médicamenteux complet : certains patients ignorent avoir reçu du Zometa® ou Xgeva® en perfusion.'],
+    sources: ['Cours IFCIA']
+  },
+
+  idt_splenec_delai: {
+    type: 'question',
+    domain: 'immunodepression_ttt',
+    title: 'Délai après splénectomie',
+    prompt: 'Combien de temps s’est écoulé depuis la splénectomie ?',
+    context: '~250 000 patients splénectomisés en France. Le risque infectieux majeur impose un délai d’attente de 2 ans.',
+    options: [
+      { label: 'Moins de 2 ans après splénectomie', detail: 'Période à haut risque infectieux ; éviter la chirurgie implantaire.', next: 'idt_splenec_rouge' },
+      { label: '2 ans ou plus après splénectomie', detail: 'Pose envisageable sous couverture antibiotique.', next: 'idt_splenec_orange' }
+    ]
+  },
+
+  idt_splenec_rouge: {
+    type: 'result',
+    domain: 'immunodepression_ttt',
+    level: 'rouge',
+    badge: 'FEU ROUGE (Temporaire) — Attendre 2 ans',
+    title: 'Splénectomie récente (< 2 ans)',
+    summary: 'Il faut éviter la pose d’implants dentaires pendant les 2 premières années suivant une splénectomie.',
+    conditions: [
+      'Attendre le délai complet de 2 ans post-splénectomie avant d’implanter.',
+      'Vérifier la mise à jour des vaccinations et du suivi médical.'
+    ],
+    protocol: {
+      medecin: 'Réévaluer à M+24 après la splénectomie.'
+    },
+    redFlags: ['Risque infectieux fulminant post-splénectomie dans les deux premières années.'],
+    sources: ['Cours IFCIA (Diapo Splénectomie)']
+  },
+
+  idt_splenec_orange: {
+    type: 'result',
+    domain: 'immunodepression_ttt',
+    level: 'orange',
+    badge: 'FEU ORANGE — Pose délicate sous antibioprophylaxie',
+    title: 'Splénectomie ancienne (≥ 2 ans)',
+    summary: 'Au-delà de 2 ans après splénectomie, le terrain reste délicat sur le plan infectieux : pose possible avec antibioprophylaxie systématique et asepsie stricte.',
+    conditions: [
+      'Délai ≥ 2 ans respecté.',
+      'Antibioprophylaxie systématique.',
+      'Asepsie rigoureuse et contrôle de la cicatrisation.'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie systématique pré-opératoire.'
+    },
+    redFlags: ['Alerter le patient de consulter immédiatement au moindre signe fébrile post-opératoire.'],
+    sources: ['Cours IFCIA (Diapo Splénectomie)']
+  },
+
+  // =========================================================================
+  // 4. RISQUE DE NÉCROSE OSSEUSE
+  // =========================================================================
+  nec_select: {
+    type: 'question',
+    domain: 'necrose_osseuse',
+    title: 'Risque de nécrose osseuse — Étiologie',
+    prompt: 'Quel traitement ou pathologie osseuse expose le patient au risque d’ostéonécrose / ostéoradionécrose / ostéomyélite ?',
+    context: 'L’os dento-alvéolaire (issu des crêtes neurales) a un remaniement accéléré régulé par la triade RANK/RANKL/OPG.',
+    options: [
+      { label: 'Inhibiteur de la résorption osseuse (IRO : Bisphosphonates ou Dénosumab)', detail: 'Fosamax®, Actonel®, Aclasta®, Zometa®, Prolia®, Xgeva®…', next: 'nec_iro_indication' },
+      { label: 'Radiothérapie cervico-faciale', detail: 'Seuil critique à 35–40 Gy (triade 3H : hypovascularisation, hypoxie, hypocellularité).', next: 'nec_rt_dose' },
+      { label: 'Syndrome SAPHO', detail: 'Synovite, Acné, Pustulose, Hyperostose, Ostéite (Yuan 2022).', next: 'nec_sapho_rouge' },
+      { label: 'Ostéopétrose', detail: 'Maladie génétique de l’ostéoclaste (« os de craie »).', next: 'nec_osteopetrose_rouge' },
+      { label: 'Dysplasie cémento-osseuse (DCO)', detail: 'Lésions sclérotiques visibles sur panoramique / CBCT (Al Khourdaji 2018).', next: 'nec_dco_site' }
+    ]
+  },
+
+  nec_iro_indication: {
+    type: 'question',
+    domain: 'necrose_osseuse',
+    title: 'Indication de l’IRO (Bisphosphonate ou Dénosumab)',
+    prompt: 'Pour quelle indication l’inhibiteur de résorption osseuse a-t-il été ou est-il prescrit ?',
+    context: 'Incidence d’ONM : 0,001–0,1 % en pathologie bénigne vs 1–20 % en pathologie maligne. Demi-vie BPs ≈ 10 ans vs Dénosumab ≈ quelques mois.',
+    options: [
+      {
+        label: 'Pathologie MALIGNE (Onco-hématologie, métastases osseuses, myélome)',
+        detail: 'Ex. Zometa®, Xgeva®, Arédia®, Clastoban®, Lytos®, Bondronat® IV onco…',
+        next: 'nec_iro_malin_rouge',
+        tag: 'Haut risque ONM (1–20 %)'
+      },
+      {
+        label: 'Pathologie BÉNIGNE (Ostéoporose, Maladie de Paget)',
+        detail: 'Ex. Fosamax®, Actonel®, Bonviva®, Aclasta® (1/an), Didronel®, Skélid®, Prolia®…',
+        next: 'nec_iro_benin_algorithme',
+        tag: 'Stratification durée & CM'
+      }
+    ]
+  },
+
+  nec_iro_malin_rouge: {
+    type: 'result',
+    domain: 'necrose_osseuse',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Contre-indication absolue',
+    title: 'IRO dans le cadre d’une pathologie maligne (Haut risque d’ONM)',
+    summary: 'La pose d’implants est formellement contre-indiquée (incidence d’ONM de 1 à 20 %), quelle que soit la dose, la voie ou la durée (SFMSCMCO 2013, AAOMS 2022, Lescaille & Baaroun 2019).',
+    conditions: [
+      'Contre-indication absolue à la pose d’implants dentaires.',
+      'Rechercher impérativement une solution prothétique amovible atraumatique.',
+      'Garder en tête la demi-vie osseuse d’environ 10 ans pour les bisphosphonates.'
+    ],
+    protocol: {
+      alerte: 'Ne pas poser d’implant même si le traitement est arrêté (particulièrement avec les BPs dont la demi-vie atteint ~10 ans).'
+    },
+    redFlags: ['Zometa®, Xgeva®, Arédia®, Clastoban® en contexte malin = CI absolue stricte.'],
+    sources: ['SFMSCMCO 2013', 'AAOMS 2022', 'Lescaille & Baaroun 2019']
+  },
+
+  nec_iro_benin_algorithme: {
+    type: 'question',
+    domain: 'necrose_osseuse',
+    title: 'Algorithme IRO bénin — Durée & Comorbidités (Lescaille & Baaroun 2019)',
+    prompt: 'Le patient présente-t-il une durée de traitement > 5 ans ET/OU une ou plusieurs comorbidités (Tabac, Diabète, Corticoïdes, Immunosuppresseurs, Méthotrexate…) ?',
+    context: 'Selon l’arbre de Lescaille & Baaroun (2019) et SFMSCMCO 2013, l’ostéoporose autorise la pose uniquement si durée < 5 ans ET absence de comorbidités.',
+    options: [
+      {
+        label: 'NON — Durée < 5 ans ET aucune comorbidité',
+        detail: 'Ni tabac, ni diabète, ni immunosuppression/corticoïdes/méthotrexate, durée < 5 ans.',
+        next: 'nec_iro_benin_orange',
+        tag: 'Faible risque ONM'
+      },
+      {
+        label: 'OUI — Durée > 5 ans ET/OU présence de comorbidités',
+        detail: 'Exposition > 5 ans et/ou tabac, diabète, corticoïdes, immunosuppresseurs ou méthotrexate.',
+        next: 'nec_iro_benin_haut_risque',
+        tag: 'Haut risque ONM'
+      }
+    ]
+  },
+
+  nec_iro_benin_orange: {
+    type: 'result',
+    domain: 'necrose_osseuse',
+    level: 'orange',
+    badge: 'FEU ORANGE — Pose possible sous conditions (SFMSCMCO 2013)',
+    title: 'IRO bénin (< 5 ans, sans comorbidités) — Faible risque d’ONM',
+    summary: 'La pose d’implants est possible avec un faible risque d’ONM (0,001–0,1 %), sous réserve de respecter l’intégralité du protocole opératoire et antibiotique SFMSCMCO 2013.',
+    conditions: [
+      'Ne pas arrêter systématiquement le bisphosphonate sans avis du médecin prescripteur (demi-vie ~10 ans).',
+      'Antibioprophylaxie débutée LA VEILLE et poursuivie JUSQU’À CICATRISATION COMPLÈTE.',
+      'Respect rigoureux des conditions d’asepsie.',
+      'Technique de SOUS-FORAGE (densité osseuse ostéoporotique, éviter surcompression).',
+      'Absence de maladie parodontale et hygiène orale satisfaisante.',
+      'Technique opératoire atraumatique (décollement aussi minime que possible du périoste), régularisation des bords osseux tranchants, guérison/fermeture primaire des tissus mous et osseux.',
+      'Période de cicatrisation prolongée et surveillance rapprochée.'
+    ],
+    protocol: {
+      atb: 'Antibioprophylaxie : prise LA VEILLE de l’intervention jusqu’à CICATRISATION COMPLÈTE.',
+      chirurgie: 'Sous-forage, décollement périosté minimal, régularisation des bords osseux tranchants, suture hermétique / fermeture primaire.',
+      medecin: 'Ne pas interrompre l’IRO sans l’accord exprès du prescripteur (rhumatologue/médecin).'
+    },
+    redFlags: ['Toute apparition de comorbidité (tabac, diabète, corticoïdes) ou dépassement de 5 ans bascule vers le haut risque d’ONM.'],
+    sources: ['SFMSCMCO 2013', 'Lescaille & Baaroun 2019', 'Matsumoto 2014']
+  },
+
+  nec_iro_benin_haut_risque: {
+    type: 'result',
+    domain: 'necrose_osseuse',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Haut risque d’ONM (Lescaille & Baaroun 2019)',
+    title: 'IRO bénin > 5 ans et/ou avec Comorbidités',
+    summary: 'Selon l’algorithme de stratification (Lescaille & Baaroun 2019) et les conditions SFMSCMCO 2013 (< 5 ans + absence de comorbidités), le patient bascule en HAUT RISQUE D’ONM : abstention / contre-indication.',
+    conditions: [
+      'Ne pas poser d’implant en pratique courante de ville.',
+      'Corriger les comorbidités modifiables si possible (sevrage tabagique, équilibre diabète) et discuter avec le rhumatologue/centre hospitalier de référence.',
+      'Privilégier une alternative prothétique non chirurgicale.'
+    ],
+    protocol: {
+      medecin: 'Avis du prescripteur d’IRO et orientation vers un centre hospitalier spécialisé si une réhabilitation implantaire reste envisagée après correction des comorbidités.'
+    },
+    redFlags: ['Tabac, diabète ou corticoïdes/méthotrexate + IRO = facteur déclenchant majeur d’ostéonécrose péri-implantaire.'],
+    sources: ['Lescaille & Baaroun 2019', 'SFMSCMCO 2013', 'Sapir Jelin-Uhlig 2024']
+  },
+
+  nec_rt_dose: {
+    type: 'question',
+    domain: 'necrose_osseuse',
+    title: 'Radiothérapie cervico-faciale — Dose reçue',
+    prompt: 'Quelle est la dose d’irradiation reçue au niveau du secteur maxillaire ou mandibulaire à implanter ?',
+    context: 'Au-delà de 35–40 Gy s’installe la triade Hypovascularisation – Hypoxie – Hypocellularité, exposant au risque grave d’ostéoradionécrose (ORN).',
+    options: [
+      { label: '> 35–40 Gy sur la zone à implanter', detail: 'Seuil critique dépassé : contre-indication relative stricte en ville.', next: 'nec_rt_high_rouge' },
+      { label: '≤ 35 Gy ou secteur hors champ d’irradiation', detail: 'Dose faible ou secteur maxillaire non irradié (à confirmer par carte dosimétrique).', next: 'nec_rt_low_orange' }
+    ]
+  },
+
+  nec_rt_high_rouge: {
+    type: 'result',
+    domain: 'necrose_osseuse',
+    level: 'rouge',
+    badge: 'FEU ROUGE (Ville) — Milieu hospitalier uniquement',
+    title: 'Radiothérapie cervico-faciale > 35–40 Gy',
+    summary: 'Contre-indication relative stricte en cabinet de ville en raison du risque d’ostéoradionécrose (hypovascularisation, hypoxie, hypocellularité). Prise en charge exclusivement en milieu hospitalier si retenue.',
+    conditions: [
+      'Ne pas implanter en cabinet de ville.',
+      'Milieu hospitalier obligatoire.',
+      'En concertation étroite avec le cancérologue / radiothérapeute (carte dosimétrique).',
+      'Suivi post-opératoire très rapproché et au long cours.'
+    ],
+    protocol: {
+      medecin: 'Dossier multidisciplinaire hospitalier + accord cancérologue + récupération des courbes d’isodoses.'
+    },
+    redFlags: ['Risque d’ostéoradionécrose irréversible et fracturaire à la mandibule notamment.'],
+    sources: ['Cours IFCIA (Diapo Radiothérapie)']
+  },
+
+  nec_rt_low_orange: {
+    type: 'result',
+    domain: 'necrose_osseuse',
+    level: 'orange',
+    badge: 'FEU ORANGE — Vérification dosimétrique indispensable',
+    title: 'Radiothérapie ≤ 35 Gy ou zone supposée hors champ',
+    summary: 'Uniquement après récupération écrite du compte-rendu dosimétrique confirmant ≤ 35 Gy sur le site exact et en concertation avec le radiothérapeute.',
+    conditions: [
+      'Obtenir la cartographie exacte des doses (Gy) reçues par l’os alvéolaire cible.',
+      'Concertation avec l’équipe d’oncologie/radiothérapie.',
+      'Antibioprophylaxie et suivi cicatriciel rapproché.'
+    ],
+    protocol: {
+      medecin: 'Confirmation écrite du radiothérapeute de l’absence de dépassement de 35–40 Gy sur le site implantaire.'
+    },
+    redFlags: ['En cas de doute sur la dose exacte reçue en mandibule, appliquer la règle > 35–40 Gy (Feu Rouge / Hôpital).'],
+    sources: ['Cours IFCIA (Diapo Radiothérapie)']
+  },
+
+  nec_sapho_rouge: {
+    type: 'result',
+    domain: 'necrose_osseuse',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Contre-indication absolue',
+    title: 'Syndrome SAPHO',
+    summary: 'Association d’atteintes neutrophiliques cutanées (acné, pustulose palmo-plantaire) et ostéo-articulaires (synovite, hyperostose, ostéite) avec ostéomyélite chronique mandibulaire : pose d’implants formellement contre-indiquée.',
+    conditions: [
+      'Contre-indication absolue aux implants dentaires.',
+      'Orientation vers des solutions prothétiques conventionnelles non invasives.'
+    ],
+    protocol: { alerte: 'Toute chirurgie osseuse expose à une exacerbation d’ostéomyélite chronique.' },
+    redFlags: ['Contre-indication absolue définitive.'],
+    sources: ['Yuan et al 2022', 'Lescaille 2020']
+  },
+
+  nec_osteopetrose_rouge: {
+    type: 'result',
+    domain: 'necrose_osseuse',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Contre-indication absolue',
+    title: 'Ostéopétrose (« Os de craie »)',
+    summary: 'Maladies génétiques de l’ostéoclaste entraînant une hyperdensification osseuse avasculaire, une oblitération médullaire et un risque majeur d’ostéomyélite et nécrose : pose d’implants formellement contre-indiquée.',
+    conditions: [
+      'Contre-indication absolue aux implants dentaires.',
+      'Privilégier la prévention dentaire maximale et des prothèses non chirurgicales.'
+    ],
+    protocol: { alerte: 'Éviter tout traumatisme ou chirurgie osseuse alvéolaire.' },
+    redFlags: ['Ostéomyélites maxillo-mandibulaires gravissimes décrites après gestes invasifs (Fénelon 2021).'],
+    sources: ['Del Fattore et al Nature 2009', 'Fénelon et al 2021']
+  },
+
+  nec_dco_site: {
+    type: 'question',
+    domain: 'necrose_osseuse',
+    title: 'Dysplasie cémento-osseuse (DCO) — Localisation',
+    prompt: 'Le site implantaire prévu se situe-t-il au sein d’une zone lésionnelle ou en os sain à distance ?',
+    context: 'Al Khourdaji 2018 : les zones lésionnelles denses et hypovascularisées exposent à une ostéomyélite maxillo-mandibulaire.',
+    options: [
+      { label: 'Site situé DANS ou AU CONTACT d’une zone lésionnelle de DCO', detail: 'Ostéosclérose cémento-osseuse visible à la radio / CBCT.', next: 'nec_dco_rouge' },
+      { label: 'Site en OS SAIN à distance des lésions', detail: 'Absence de remaniement cémento-osseux dans le secteur visé sur le CBCT.', next: 'nec_dco_orange' }
+    ]
+  },
+
+  nec_dco_rouge: {
+    type: 'result',
+    domain: 'necrose_osseuse',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Contre-indication sur zone lésionnelle',
+    title: 'Dysplasie cémento-osseuse : Site lésionnel',
+    summary: 'Il est formellement contre-indiqué de poser un implant dans une zone atteinte de dysplasie cémento-osseuse en raison du risque d’ostéomyélite maxillo-mandibulaire.',
+    conditions: [
+      'Ne pas forer ni implanter dans la lésion de DCO.',
+      'Rechercher un secteur osseux sain à distance ou opter pour une prothèse conventionnelle.'
+    ],
+    protocol: { chirurgie: 'Abstention chirurgicale sur le secteur pathologique.' },
+    redFlags: ['Risque d’ostéomyélite et de séquestration osseuse étendue (Al Khourdaji 2018).'],
+    sources: ['Al Khourdaji 2018']
+  },
+
+  nec_dco_orange: {
+    type: 'result',
+    domain: 'necrose_osseuse',
+    level: 'orange',
+    badge: 'FEU ORANGE — Pose en zone saine uniquement',
+    title: 'Dysplasie cémento-osseuse : Pose à distance en os sain',
+    summary: 'La pose d’implants reste possible dans les secteurs maxillaires ou mandibulaires totalement indemnes, après cartographie CBCT précise.',
+    conditions: [
+      'Confirmer sur un bilan CBCT récent que le trajet du forage reste exclusivement en os sain à distance de toute masse cémento-osseuse.',
+      'Asepsie stricte, antibioprophylaxie et surveillance radioclinique régulière.'
+    ],
+    protocol: {
+      chirurgie: 'Planification 3D stricte évitant toute effraction des zones sclérotiques.',
+      atb: 'Antibioprophylaxie pré-opératoire par prudence (risque infectieux sur os voisin hypovascularisé).'
+    },
+    redFlags: ['En cas de proximité immédiate avec une masse cémento-osseuse : s’abstenir.'],
+    sources: ['Al Khourdaji 2018', 'Cours IFCIA']
+  },
+
+  // =========================================================================
+  // 5. RISQUE HÉMORRAGIQUE
+  // =========================================================================
+  hem_select: {
+    type: 'question',
+    domain: 'risque_hemorragique',
+    title: 'Risque hémorragique — Identifier le terrain',
+    prompt: 'Quelle pathologie de l’hémostase ou quel traitement antithrombotique présente le patient ?',
+    context: 'Toujours relever les antécédents médicaux, médicamenteux ET chirurgicaux (hémorragies antérieures). Référentiels SFCO 2023 & SFCO 2015.',
+    options: [
+      { label: 'Maladie hémorragique (Hémophilie A/B, FVII, Thrombopathie, Thrombopénie, Willebrand)', detail: 'Pathologies constitutionnelles ou acquises de l’hémostase primaire ou secondaire (SFCO 2023).', next: 'hem_patho_vert' },
+      { label: 'Antiagrégants plaquettaires (AAP) — Kardégic®, Plavix®, Duoplavin®, Efient®, Brilique®', detail: 'Monothérapie vs Bithérapie (SFCO 2015).', next: 'hem_aap_schema' },
+      { label: 'Antivitamines K (AVK) — Sintrom®, Minisintrom®, Préviscan®, Coumadine®', detail: 'Nécessite un contrôle d’INR et la stratification du risque chirurgical (SFCO 2015).', next: 'hem_avk_acte' },
+      { label: 'Anticoagulants Oraux Directs (AOD) — Dabigatran/Pradaxa®, Xarelto®, Eliquis®', detail: 'Pas de contrôle d’INR. Prudence sur chirurgie pré-implantaire / greffes (SFCO 2015).', next: 'hem_aod_acte' },
+      { label: 'Héparines (HNF / HBPM) — Choay®, Calciparine®, Lovenox®, Fraxodi®, Innohep®…', detail: 'Préventif vs Curatif (1 ou 2 injections/24h) et type de chirurgie (SFCO 2015).', next: 'hem_hep_indication' }
+    ]
+  },
+
+  hem_patho_vert: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'vert',
+    badge: 'FEU VERT — Pose possible avec protocole spécialisé (SFCO 2023)',
+    title: 'Maladies hémorragiques (Hémophilie, FVII, Thrombopathie, Thrombopénie, Willebrand)',
+    summary: 'Selon la SFCO 2023, il n’y a PAS de contre-indication à la pose d’implants chez ces patients, sous réserve d’une coordination avec le médecin spécialiste et d’une préparation hémostatique adaptée à la sévérité.',
+    conditions: [
+      'Contacter impérativement le médecin spécialiste (hématologue) pour établir la conduite péri-opératoire.',
+      'Rappel SFCO 2023 — Sévérité : Hémophilie A/B (Important <1 %, Modéré 1–5 %, Mineur 5–40 %, Absent >40 %) ; FVII (Important <10 %, Modéré 10–20 %, Mineur 20–30 %) ; Thrombopathie importante (Glanzmann, Bernard et Soulier) ; Willebrand (selon type/taux vWF & FVIII).',
+      'Traitement substitutif préalable indispensable dans les formes sévères / importantes.',
+      'Prudence particulière en cas d’implants multiples.',
+      'Disposer de tous les moyens locaux d’hémostase sur le plateau.'
+    ],
+    protocol: {
+      medecin: 'Protocole écrit du centre d’hémophilie / hématologue avant intervention (facteurs, desmopressine, acide tranexamique…).',
+      chirurgie: 'Hémostase locale rigoureuse (compression, éponges hémostatiques, colle biologique, sutures soigneuses).',
+      biologie: 'Dosages récents (FVIII/FIX/FVII/vWF/plaquettes) selon forme.'
+    },
+    redFlags: ['Ne jamais implanter une forme modérée ou sévère sans protocole substitutif préalable du spécialiste.'],
+    sources: ['SFCO 2023']
+  },
+
+  hem_aap_schema: {
+    type: 'question',
+    domain: 'risque_hemorragique',
+    title: 'Antiagrégant plaquettaire — Schéma et risque chirurgical',
+    prompt: 'Le patient est-il sous monothérapie ou bithérapie antiplaquettaire ?',
+    context: 'SFCO 2015 : Pose d’implant simple = chirurgie à FAIBLE risque hémorragique. Chirurgie pré-implantaire / greffe gingivale / kyste > 3 cm = HAUT risque hémorragique.',
+    options: [
+      { label: 'Monothérapie (Aspirine Kardégic® OU Clopidogrel Plavix®) — Tout acte', detail: 'Pour tout acte invasif de chirurgie orale.', next: 'hem_aap_mono_vert' },
+      { label: 'Bithérapie (Kardégic® + Plavix® / Duoplavin® / Efient® / Brilique®) — Implant simple (Faible risque)', detail: 'Pose(s) d’implant(s) sans greffe osseuse pré-implantaire ni greffe gingivale.', next: 'hem_aap_bi_simple_vert' },
+      { label: 'Bithérapie — Chirurgie à HAUT risque (pré-implantaire, greffe gingivale, kyste > 3 cm)', detail: 'Acte pré-implantaire ou muqueux étendu nécessitant avis prescripteur.', next: 'hem_aap_bi_haut' }
+    ]
+  },
+
+  hem_aap_mono_vert: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'vert',
+    badge: 'FEU VERT — Pas d’arrêt · Pratique de ville',
+    title: 'Antiagrégant plaquettaire en Monothérapie (SFCO 2015)',
+    summary: 'Aucun arrêt du traitement antiagrégant en monothérapie (Kardégic® ou Plavix®). Prise en charge en cabinet de ville avec moyens locaux d’hémostase.',
+    conditions: [
+      'Ne pas arrêter le traitement antiagrégant.',
+      'Prise en charge en pratique de ville pour tout acte invasif de chirurgie orale.',
+      'Appliquer les moyens locaux d’hémostase (sutures, compresses, hémostatiques résorbables).'
+    ],
+    protocol: { chirurgie: 'Pas d’arrêt. Hémostase locale soigneuse en ville.' },
+    redFlags: ['L’arrêt intempestif d’un AAP expose à un risque thrombotique vital !'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_aap_bi_simple_vert: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'vert',
+    badge: 'FEU VERT — Pas d’arrêt · Pratique de ville',
+    title: 'Bithérapie AAP + Pose d’implant simple (Faible risque hémorragique)',
+    summary: 'Pour une chirurgie à faible risque hémorragique (pose d’implant dentaire simple, extractions), pas d’arrêt de la bithérapie : prise en charge en pratique de ville.',
+    conditions: [
+      'Ne pas arrêter la bithérapie antiplaquettaire.',
+      'Prise en charge en pratique de ville.',
+      'Préparer des moyens locaux d’hémostase adaptés et une fermeture soigneuse.'
+    ],
+    protocol: { chirurgie: 'Pas d’arrêt. Maintien de la bithérapie. Hémostase locale.' },
+    redFlags: ['En cas de geste pré-implantaire / greffe gingivale associé, basculer sur le parcours « Haut risque hémorragique ».'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_aap_bi_haut: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'orange',
+    badge: 'FEU ORANGE / HÔPITAL — Avis obligatoire du prescripteur',
+    title: 'Bithérapie AAP + Chirurgie à HAUT risque (Pré-implantaire / Greffe)',
+    summary: 'Chirurgie des kystes > 3 cm, chirurgie pré-implantaire ou greffe gingivale sous bithérapie : avis obligatoire du médecin prescripteur (cardiologue) pour arbitrer selon le risque thrombotique.',
+    conditions: [
+      'Avis obligatoire du médecin prescripteur.',
+      'Si risque thrombotique moindre : passage de principe à une monothérapie (avec accord cardiologue) ➔ prise en charge en pratique de ville.',
+      'Si risque thrombotique élevé : maintien de la bithérapie nécessaire ➔ prise en charge HOSPITALIÈRE ou surseoir à l’intervention.'
+    ],
+    protocol: {
+      medecin: 'Courrier au cardiologue précisant la nature de la chirurgie pré-implantaire et le délai souhaité.'
+    },
+    redFlags: ['Ne jamais modifier une bithérapie post-stent ou post-SCA sans l’accord écrit du cardiologue.'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_avk_acte: {
+    type: 'question',
+    domain: 'risque_hemorragique',
+    title: 'Patient sous AVK — Risque hémorragique de l’acte',
+    prompt: 'S’agit-il d’une pose d’implant(s) simple ou d’une chirurgie pré-implantaire / greffe ?',
+    context: 'Molécules : Acénocoumarol (Minisintrom®, Sintrom®), Fluindione (Préviscan®), Warfarine (Coumadine®).',
+    options: [
+      { label: 'Chirurgie à FAIBLE risque hémorragique (Pose d’implant simple)', detail: 'Contrôle d’INR nécessaire (idéalement 24 h avant, max 72 h, stable).', next: 'hem_avk_inr' },
+      { label: 'Chirurgie à HAUT risque hémorragique (Pré-implantaire / Greffe gingivale / Kyste > 3 cm)', detail: 'Nécessite avis obligatoire du prescripteur + évaluation du risque thrombotique.', next: 'hem_avk_haut' }
+    ]
+  },
+
+  hem_avk_inr: {
+    type: 'question',
+    domain: 'risque_hemorragique',
+    title: 'Contrôle de l’INR pré-opératoire (24 h à max 72 h)',
+    prompt: 'Quel est le résultat de l’INR récent ?',
+    context: 'L’INR doit être contrôlé idéalement 24 h avant (au maximum 72 h avant) et être stable.',
+    options: [
+      { label: 'INR < 4 et stable', detail: 'Zone thérapeutique compatible avec la pose en cabinet de ville.', next: 'hem_avk_vert' },
+      { label: 'INR ≥ 4 ou instable', detail: 'Risque hémorragique majeur : intervention différée.', next: 'hem_avk_rouge' }
+    ]
+  },
+
+  hem_avk_vert: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'vert',
+    badge: 'FEU VERT — Pas d’arrêt AVK · Pratique de ville',
+    title: 'AVK avec INR < 4 et stable (Acte à faible risque)',
+    summary: 'Pas d’arrêt de l’AVK lorsque l’INR contrôlé dans les 24–72 h est < 4 et stable : pose d’implant possible en pratique de ville avec moyens locaux d’hémostase.',
+    conditions: [
+      'Vérifier la feuille d’INR (< 4) datant de 24 h (maximum 72 h) et sa stabilité.',
+      'Ne pas arrêter le traitement AVK.',
+      'Prise en charge en pratique de ville avec hémostase locale rigoureuse.',
+      'Attention aux interactions médicamenteuses post-opératoires (éviter miconazole, prudence avec certains ATB/antalgiques — privilégier paracétamol).'
+    ],
+    protocol: {
+      biologie: 'INR < 4 contrôlé dans les 24 h à 72 h pré-opératoires.',
+      chirurgie: 'Hémostase locale, sutures serrées, bains de bouche acide tranexamique selon besoin.'
+    },
+    redFlags: ['Si l’INR n’est pas disponible ou date de > 72 h : ne pas inciser sans nouveau contrôle.'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_avk_rouge: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Surseoir à l’intervention',
+    title: 'AVK avec INR ≥ 4 ou instable',
+    summary: 'Surseoir immédiatement à l’intervention chirurgicale et contacter impérativement le médecin prescripteur pour rééquilibrer l’AVK.',
+    conditions: [
+      'Surseoir à la chirurgie.',
+      'Contact indispensable avec le médecin prescripteur.',
+      'Reprogrammer uniquement lorsque l’INR est stabilisé < 4 (dans les 24–72 h précédant l’acte).'
+    ],
+    protocol: {
+      medecin: 'Contact rapide avec le médecin prescripteur pour ajustement de posologie.'
+    },
+    redFlags: ['INR ≥ 4 = risque de saignement majeur incoercible en ville.'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_avk_haut: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'orange',
+    badge: 'FEU ORANGE / HÔPITAL — Avis prescripteur & relais éventuel',
+    title: 'AVK + Chirurgie à HAUT risque (Pré-implantaire / Greffe)',
+    summary: 'Avis obligatoire du médecin prescripteur : arrêt AVK en ville si risque thrombotique faible, ou relais héparine en milieu HOSPITALIER si risque thrombotique élevé.',
+    conditions: [
+      'Avis obligatoire du médecin prescripteur.',
+      'Risque thrombotique faible : arrêt AVK encadré ➔ prise en charge en pratique de ville.',
+      'Risque thrombotique élevé (ACFA avec ATCD embolique, MTEV haut risque [TVP proximale/EP < 6 mois…], Prothèse valvulaire) : arrêt AVK + relais héparine en prise en charge HOSPITALIÈRE (ou surseoir).'
+    ],
+    protocol: {
+      medecin: 'Protocole écrit du cardiologue/médecin prescripteur indispensable (arrêt vs relais héparine en hôpital).'
+    },
+    redFlags: ['Porteur de prothèse valvulaire : cumule haut risque thrombotique ET haut risque d’EI (pas de membrane de ROG !).'],
+    sources: ['SFCO 2015', 'HAS 2024']
+  },
+
+  hem_aod_acte: {
+    type: 'question',
+    domain: 'risque_hemorragique',
+    title: 'Patient sous AOD — Risque hémorragique de l’acte',
+    prompt: 'Quel geste est prévu sous AOD (Dabigatran/Pradaxa®, Rivaroxaban/Xarelto®, Apixaban/Eliquis®) ?',
+    context: 'Aucun contrôle d’INR n’est nécessaire sous AOD. La SFCO 2015 distingue chirurgie à faible risque vs haut risque.',
+    options: [
+      { label: 'Chirurgie à FAIBLE risque hémorragique (Pose d’implant simple)', detail: 'Sans greffe osseuse pré-implantaire ni greffe gingivale étendue.', next: 'hem_aod_vert' },
+      { label: 'Chirurgie à HAUT risque hémorragique (Pré-implantaire / Greffe / Kyste > 3 cm)', detail: 'Prudence renforcée : avis obligatoire du médecin prescripteur.', next: 'hem_aod_haut' }
+    ]
+  },
+
+  hem_aod_vert: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'vert',
+    badge: 'FEU VERT — Pas d’arrêt · Pas d’INR · Ville',
+    title: 'AOD + Pose d’implant simple (Faible risque hémorragique)',
+    summary: 'Pas d’arrêt de l’AOD et aucun contrôle d’INR requis pour une pose d’implant simple : prise en charge en pratique de ville avec moyens locaux d’hémostase.',
+    conditions: [
+      'Pas d’arrêt de l’AOD.',
+      'Aucun contrôle d’INR nécessaire (l’INR n’évalue pas les AOD).',
+      'Prise en charge en pratique de ville avec hémostase locale rigoureuse.',
+      'Note pratique : en cas d’acte limite ou implants multiples, certains prescripteurs préfèrent un créneau à distance de la dernière prise.'
+    ],
+    protocol: {
+      chirurgie: 'Hémostase locale attentive (compression, résorbables, sutures).',
+      alerte: 'Attention particulière si bascule vers chirurgie pré-implantaire / ROG.'
+    },
+    redFlags: ['Ne pas réaliser de grande chirurgie pré-implantaire sans l’avis du prescripteur.'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_aod_haut: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'orange',
+    badge: 'FEU ORANGE / HÔPITAL — Avis obligatoire du prescripteur',
+    title: 'AOD + Chirurgie à HAUT risque (Pré-implantaire / Greffe)',
+    summary: 'La chirurgie pré-implantaire ou greffe gingivale sous AOD nécessite l’avis obligatoire du médecin prescripteur (arrêt encadré en ville si risque faible, relais héparine à l’hôpital si risque élevé).',
+    conditions: [
+      'Avis obligatoire du médecin prescripteur.',
+      'Si risque thrombotique faible : fenêtre d’arrêt AOD prescrite ➔ prise en charge en pratique de ville.',
+      'Si risque thrombotique élevé : arrêt AOD et relais par héparine en prise en charge HOSPITALIÈRE (ou surseoir).'
+    ],
+    protocol: {
+      medecin: 'Validation écrite du cardiologue / prescripteur avant programmation.'
+    },
+    redFlags: ['Ne jamais interrompre un AOD de sa propre initiative sans avis du prescripteur.'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_hep_indication: {
+    type: 'question',
+    domain: 'risque_hemorragique',
+    title: 'Patient sous Héparine (HNF / HBPM) — Indication et schéma',
+    prompt: 'S’agit-il d’un traitement préventif ou curatif, et quel est l’acte prévu ?',
+    context: 'HNF (Héparine Choay®, Calciparine®) ou HBPM (Fraxodi®, Fragmine®, Fraxiparine®, Innohep®, Lovenox®).',
+    options: [
+      { label: 'Traitement PRÉVENTIF de la MTEV (chirurgie récente, hémodialyse) — Tout acte', detail: 'Schéma prophylactique.', next: 'hem_hep_prev_vert' },
+      { label: 'Traitement CURATIF (cancer évolutif, grossesse…) + Implant simple · 1 inj / 24 h', detail: 'Acte à faible risque hémorragique avec 1 injection quotidienne.', next: 'hem_hep_cur_1inj' },
+      { label: 'Traitement CURATIF + Implant simple · 2 inj / 24 h', detail: 'Acte à faible risque hémorragique avec 2 injections quotidiennes.', next: 'hem_hep_cur_2inj' },
+      { label: 'Traitement CURATIF + Chirurgie à HAUT risque (Pré-implantaire / Greffe)', detail: 'Nécessite prise en charge hospitalière ou report.', next: 'hem_hep_cur_haut' }
+    ]
+  },
+
+  hem_hep_prev_vert: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'vert',
+    badge: 'FEU VERT — Pas d’arrêt · Timing opératoire précis',
+    title: 'Héparine à dose préventive (SFCO 2015)',
+    summary: 'Aucun arrêt du traitement préventif : prise en charge en pratique de ville en programmant le geste chirurgical dans la ½ journée qui précède la prochaine prise.',
+    conditions: [
+      'Pas d’arrêt de l’héparine.',
+      'Réaliser la chirurgie en pratique de ville dans la ½ journée précédant la prochaine injection.',
+      'Moyens locaux d’hémostase prêts.'
+    ],
+    protocol: {
+      chirurgie: 'Créneau horaire impératif : dans les heures (½ journée) précédant l’injection suivante.'
+    },
+    redFlags: ['Ne pas opérer juste après une injection d’HBPM ou HNF (pic d’action anticoagulant).'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_hep_cur_1inj: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'orange',
+    badge: 'FEU ORANGE — Avis prescripteur · Pratique de ville (1 inj/24h)',
+    title: 'Héparine curative (1 inj/24h) + Implant simple',
+    summary: 'Avis obligatoire du prescripteur (attention au terrain : cancer évolutif, grossesse). Prise en charge en ville sans arrêt en opérant dans la ½ journée précédant la prochaine prise.',
+    conditions: [
+      'Avis obligatoire du médecin prescripteur (évaluer aussi la pathologie sous-jacente : cancer, grossesse).',
+      'Pas d’arrêt : réaliser l’acte dans la ½ journée qui précède la prochaine injection.',
+      'Moyens locaux d’hémostase.'
+    ],
+    protocol: {
+      medecin: 'Avis prescripteur sur le terrain (cancer/grossesse) + créneau horaire pré-injection.'
+    },
+    redFlags: ['Vérifier les autres traitements oncologiques ou IRO si indication liée à un cancer évolutif !'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_hep_cur_2inj: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'orange',
+    badge: 'FEU ORANGE — Surseoir à l’injection du matin',
+    title: 'Héparine curative (2 inj/24h) + Implant simple',
+    summary: 'Avis obligatoire du médecin prescripteur ; prise en charge possible en pratique de ville en sursoyant à l’injection du matin (sous validation médicale).',
+    conditions: [
+      'Avis obligatoire du médecin prescripteur.',
+      'Surseoir à l’injection du matin (avec accord du prescripteur) et opérer avant l’injection du soir.',
+      'Hémostase locale rigoureuse.'
+    ],
+    protocol: {
+      medecin: 'Confirmation écrite de saut de l’injection matinale par le prescripteur.'
+    },
+    redFlags: ['Tenir compte du contexte (cancer évolutif / grossesse) qui peut justifier de différer une chirurgie élective.'],
+    sources: ['SFCO 2015']
+  },
+
+  hem_hep_cur_haut: {
+    type: 'result',
+    domain: 'risque_hemorragique',
+    level: 'rouge',
+    badge: 'FEU ROUGE (Ville) — Hôpital ou Surseoir',
+    title: 'Héparine curative + Chirurgie à HAUT risque (Pré-implantaire / Greffe)',
+    summary: 'La chirurgie à haut risque hémorragique sous héparinothérapie curative relève d’une prise en charge HOSPITALIÈRE (ou report après fin du traitement curatif).',
+    conditions: [
+      'Avis obligatoire du médecin prescripteur.',
+      'Surseoir à l’intervention si le traitement curatif est temporaire (ex. grossesse, MTEV aiguë).',
+      'Si indispensable : prise en charge hospitalière avec arrêt héparine (6–8 h avant pour HNF, la veille pour HBPM) et reprise selon contrôle hémostatique.'
+    ],
+    protocol: {
+      medecin: 'Orientation hospitalière ou report jusqu’à relais/arrêt du traitement curatif.'
+    },
+    redFlags: ['Ne pas réaliser de chirurgie pré-implantaire lourde en cabinet de ville sous héparine curative.'],
+    sources: ['SFCO 2015']
+  },
+
+  // =========================================================================
+  // 6. FACTEURS COMPORTEMENTAUX ET PSYCHOSOCIAUX
+  // =========================================================================
+  comp_select: {
+    type: 'question',
+    domain: 'comportemental',
+    title: 'Facteurs comportementaux & psychosociaux',
+    prompt: 'Quel facteur comportemental ou psychosocial présente le patient ?',
+    context: 'Ils conditionnent l’ostéointégration précoce, la survenue de péri-implantite tardive et la sécurité / satisfaction thérapeutique.',
+    options: [
+      { label: 'Tabagisme actif (cigarettes ou e-cigarettes)', detail: 'Altère angiogenèse, ostéogenèse (BMP-2, VEGF, TGF-β, OPG) et microbiote.', next: 'comp_tabac_contexte' },
+      { label: 'Alcoolisme chronique (> 2 verres / jour)', detail: 'Altère le remodelage osseux et l’immunité ; attention majeure à la cirrhose.', next: 'comp_alcool_cirrhose' },
+      { label: 'Stress sévère, dépression ou trouble psychiatrique', detail: 'Axes adrénergique/cortisol, hygiène, bruxisme, sécurité au fauteuil, attentes.', next: 'comp_psy_controle' }
+    ]
+  },
+
+  comp_tabac_contexte: {
+    type: 'question',
+    domain: 'comportemental',
+    title: 'Tabac — Évaluation des comorbidités majeures',
+    prompt: 'Le tabagisme est-il isolé ou associé à un haut risque d’EI ou à un inhibiteur de résorption osseuse (IRO) ?',
+    context: 'Guabello 2023, Tarantino 2021 : isolément, le tabac est un Feu Orange. Associé à un haut risque d’EI ou à un IRO, il devient contre-indication.',
+    options: [
+      { label: 'Tabagisme isolé (sans haut risque d’EI ni IRO)', detail: 'Risque augmenté d’échec précoce et de péri-implantite tardive.', next: 'comp_tabac_orange' },
+      { label: 'Tabagisme actif + Haut risque d’EI OU + IRO (bisphosphonate/dénosumab)', detail: 'Cumul de comorbidités faisant basculer vers le Feu Rouge.', next: 'comp_tabac_rouge' }
+    ]
+  },
+
+  comp_tabac_orange: {
+    type: 'result',
+    domain: 'comportemental',
+    level: 'orange',
+    badge: 'FEU ORANGE — Consentement & arrêt péri-opératoire',
+    title: 'Tabagisme actif isolé (Tarantino 2021 · Guabello 2023)',
+    summary: 'Pas de contre-indication absolue isolément, mais risque significatif d’échec précoce (vasoconstriction, déficit ostéogenèse) et de péri-implantite tardive (dysbiose, altération immunitaire).',
+    conditions: [
+      'Consentement éclairé et explication préalable des risques d’échec et de péri-implantite.',
+      'Arrêt impératif avant l’intervention et pendant toute la période de cicatrisation de la muqueuse (au moins 1 semaine).',
+      'Conseils et accompagnement pour un sevrage tabagique durable (incl. e-cigarettes).',
+      'Contrôle et maintenance parodontale/implantaire réguliers.'
+    ],
+    protocol: {
+      chirurgie: 'Fenêtre d’arrêt tabagique stricte avant chirurgie + ≥ 1 semaine post-opératoire.',
+      alerte: 'Vérifier l’absence de parodontite active associée.'
+    },
+    redFlags: ['Cumul avec haut risque d’EI, IRO ou diabète déséquilibré ➔ contre-indication.'],
+    sources: ['Tarantino et al 2021', 'Guabello et al 2023', 'Dr Ons Zuiten']
+  },
+
+  comp_tabac_rouge: {
+    type: 'result',
+    domain: 'comportemental',
+    level: 'rouge',
+    badge: 'FEU ROUGE — Cumul tabac + EI haut risque ou IRO',
+    title: 'Tabagisme actif combiné à Haut risque d’EI ou IRO',
+    summary: 'Selon HAS 2024 (EI) et l’algorithme de Lescaille & Baaroun 2019 (IRO), le tabagisme actif en présence d’un haut risque d’endocardite infectieuse ou d’un traitement antiresorptif contre-indique l’implant.',
+    conditions: [
+      'Contre-indication tant que le sevrage tabagique complet et durable n’est pas obtenu.',
+      'Orienter vers un accompagnement tabacologique avant toute réévaluation.'
+    ],
+    protocol: { medecin: 'Aide au sevrage tabagique (substituts, tabacologue) préalable obligatoire.' },
+    redFlags: ['Ne pas implanter sous tabagisme actif ni e-cigarette chez un patient à haut risque d’EI ou sous BP/dénosumab.'],
+    sources: ['HAS 2024', 'Lescaille & Baaroun 2019']
+  },
+
+  comp_alcool_cirrhose: {
+    type: 'question',
+    domain: 'comportemental',
+    title: 'Alcoolisme chronique (> 2 verres/jour) — Bilan hépatique',
+    prompt: 'Existe-t-il une atteinte hépatique sous-jacente (cirrhose du foie) ou une suspicion non bilantée ?',
+    context: 'L’alcool (> 2 verres/j) entraîne apoptose ostéocytaire (↑ SOST, ↓ Wnt), ↑ RANKL/TNF-α, dysbiose et baisse immunitaire. L’élément déterminant en pratique est le dépistage de la cirrhose.',
+    options: [
+      { label: 'Pas de cirrhose (bilan hépatique / hémostase normal)', detail: 'Consommation chronique isolée sans insuffisance hépatique.', next: 'comp_alcool_orange' },
+      { label: 'Cirrhose du foie connue OU suspicion clinique sans bilan', detail: 'Risques infectieux, hémorragique (TP/plaquettes) et métabolique.', next: 'comp_alcool_cirrhose_orange' }
+    ]
+  },
+
+  comp_alcool_orange: {
+    type: 'result',
+    domain: 'comportemental',
+    level: 'orange',
+    badge: 'FEU ORANGE — Consentement & surveillance',
+    title: 'Alcoolisme chronique sans cirrhose avérée',
+    summary: 'Pas de contre-indication absolue prouvée isolément, mais altération du remodelage osseux et risque infectieux majoré nécessitant information et suivi.',
+    conditions: [
+      'Attention aux maladies sous-jacentes et comorbidités fréquentes (tabac, hygiène orale déficiente).',
+      'Consentement et explication préalable des risques de perte osseuse et d’infection.',
+      'Contrôle régulier et encourager la réduction (< 2 verres/j) / sevrage.'
+    ],
+    protocol: { biologie: 'En cas de doute sur l’ancienneté, vérifier NFS, plaquettes, TP et bilan hépatique.' },
+    redFlags: ['Attention à l’association quasi fréquente alcool + tabac qui majore nettement les complications.'],
+    sources: ['Cours IFCIA (Diapo Alcoolisme chronique)']
+  },
+
+  comp_alcool_cirrhose_orange: {
+    type: 'result',
+    domain: 'comportemental',
+    level: 'orange',
+    badge: 'FEU ORANGE / HÔPITAL — Explorer la cirrhose avant tout acte',
+    title: 'Cirrhose hépatique avérée ou suspectée',
+    summary: 'La cirrhose expose à un cumul de risques infectieux, hémorragique (thrombopénie, baisse des facteurs de coagulation) et métabolique : différer jusqu’au bilan complet et avis hépatologique.',
+    conditions: [
+      'Bilan hépatique et d’hémostase complet indispensable (TP, plaquettes, NFS).',
+      'Contact obligatoire avec le gastro-entérologue / hépatologue.',
+      'Antibioprophylaxie et prise en charge hospitalière si cirrhose décompensée / troubles d’hémostase.'
+    ],
+    protocol: {
+      biologie: 'TP/INR, Plaquettes, NFS, bilan hépatique.',
+      medecin: 'Accord préalable de l’hépatologue ; adapter ou éviter les médicaments hépatotoxiques.'
+    },
+    redFlags: ['Cirrhose décompensée / thrombopénie sévère ➔ surseoir ou milieu hospitalier exclusivement.'],
+    sources: ['Cours IFCIA (Diapo Alcoolisme chronique)']
+  },
+
+  comp_psy_controle: {
+    type: 'question',
+    domain: 'comportemental',
+    title: 'Troubles psychologiques, stress sévère ou psychiatriques',
+    prompt: 'Le trouble est-il contrôlé par un suivi / médication avec comportement sûr et attentes réalistes ?',
+    context: 'D’Ambrosio 2022, Renvert 2012 : le stress/dépression agit par voie neuro-biologique et neuro-comportementale (hygiène, observance, tabac, bruxisme) et peut créer un danger opératoire ou une insatisfaction.',
+    options: [
+      { label: 'Trouble contrôlé par médication · Sécurité et attentes réalistes confirmées', detail: 'Coopération satisfaisante au fauteuil.', next: 'comp_psy_orange' },
+      { label: 'Trouble non traité / non contrôlé · Risque sécurité OU attentes irréalistes', detail: 'Agitation, défaut de coopération ou demande esthétique/fonctionnelle irréaliste.', next: 'comp_psy_rouge' }
+    ]
+  },
+
+  comp_psy_orange: {
+    type: 'result',
+    domain: 'comportemental',
+    level: 'orange',
+    badge: 'FEU ORANGE — Surveillance hygiène & bruxisme',
+    title: 'Stress, dépression ou trouble psychiatrique stabilisé',
+    summary: 'Pose envisageable si le trouble est contrôlé médicalement et la coopération assurée, avec vigilance sur l’hygiène orale, l’observance et le bruxisme.',
+    conditions: [
+      'Confirmer l’efficacité et l’observance du traitement médical/psychiatrique.',
+      'Dépister et traiter le bruxisme (gouttière de protection) et renforcer l’hygiène orale.',
+      'S’assurer de l’adhésion au suivi de maintenance au long cours.'
+    ],
+    protocol: {
+      medecin: 'Avis du psychiatre/médecin prescripteur si traitement psychotrope lourd (interactions / hyposialie).'
+    },
+    redFlags: ['Hyposialie médicamenteuse (antidépresseurs/neuroleptiques) et négligence d’hygiène favorisant la péri-implantite.'],
+    sources: ['D’Ambrosio et al 2022', 'Renvert 2012']
+  },
+
+  comp_psy_rouge: {
+    type: 'result',
+    domain: 'comportemental',
+    level: 'rouge',
+    badge: 'FEU ORANGE / ALTERNATIVE — Ne pas implanter en l’état',
+    title: 'Trouble psychologique ou psychiatrique non contrôlé',
+    summary: 'En cas de danger pour la sécurité du chirurgien ou du patient pendant l’intervention, ou d’attentes irréalistes source d’insatisfaction, il faut évaluer la possibilité d’un contrôle médical préalable ou trouver une alternative aux implants.',
+    conditions: [
+      'Évaluer avec le médecin/psychiatre si le trouble peut être contrôlé par une médication adaptée avant toute chirurgie.',
+      'Si non contrôlable ou attentes irréalistes persistantes : trouver une alternative prothétique non implantaire.',
+      'Ne pas opérer un patient présentant un risque pour sa sécurité ou celle de l’équipe.'
+    ],
+    protocol: {
+      medecin: 'Avis psychiatrique préalable ; envisager une prémédication anxiolytique uniquement si anxiété simple, jamais pour pallier un trouble psychiatrique décompensé.'
+    },
+    redFlags: ['Danger physique pendant l’acte chirurgical ou litige post-opératoire sur attentes irréalistes.'],
+    sources: ['Cours IFCIA (Diapo Stress & Troubles psychiatriques)']
+  }
+};
+
+/**
+ * Index de recherche rapide fauteuil (molécules, noms commerciaux, pathologies, seuils).
+ */
+const CLINICAL_INDEX = [
+  { id: 'ei', name: 'Endocardite Infectieuse (EI) — Haut risque', keywords: 'valve prothèse mécanique bioprothèse atcd endocardite assistance ventriculaire cyanogène has 2024 esc amoxicilline 2g azithromycine pristinamycine rog membrane', level: 'orange', category: 'Infectieux', summary: 'Plus de CI absolue en 2024 pour pose simple si ATB 2g Amox, CHX 1 min, asepsie, hygiène OK. CI ABSOLUE si ROG, péri-implantite, ou comorbidité (diabète non contrôlé / tabac).', nodeId: 'ei_risk_level' },
+  { id: 'ei_mod', name: 'Endocardite Infectieuse — Risque intermédiaire', keywords: 'pacemaker rhumatismale valvulopathie dégénérative bicuspidie aortique hypertrophique esc', level: 'vert', category: 'Infectieux', summary: 'Pas de CI implantaire ni d’ATB-prophylaxie d’EI requise pour une pose simple ; hygiène et assainissement parodontal.', nodeId: 'ei_res_intermediaire' },
+  { id: 'diab', name: 'Diabète (Type I / Type II) — HbA1c', keywords: 'hba1c hémoglobine glyquée insuline type 1 type 2 age rage parodontite naujokat bencze 7%', level: 'orange', category: 'Immunodépression', summary: 'Feu Vert si HbA1c < 7 % sur 3 mois. Feu Orange si > 7 % (équilibrer idéalement, sinon ATB + balance B/R + info échec). Feu Rouge si cumulé avec Haut risque EI ou IRO.', nodeId: 'idp_diabete_hba1c' },
+  { id: 'vih', name: 'VIH / HIV', keywords: 'sida charge virale indétectable cd4 nfs plaquettes pnn lymphocytes trithérapie', level: 'orange', category: 'Immunodépression', summary: 'Feu Vert si patient contrôlé avec charge virale indétectable après validation bilan (NFS, plaquettes, PNN, lymphocytes, CV, CD4+).', nodeId: 'idp_vih_statut' },
+  { id: 'irc', name: 'Insuffisance Rénale Chronique (IRC) — DFG', keywords: 'rein dialyse dfg clairance créatinine stade 1 2 3 4 5 irt néphrologie', level: 'orange', category: 'Immunodépression', summary: 'Stades 1–3 : Feu Orange (ATB adaptée, accord néphrologue, pas d’AINS). Stades 4–5 (DFG < 30 / IRT) : fortement déconseillé en ville / Hôpital.', nodeId: 'idp_irc_dfg' },
+  { id: 'sclero', name: 'Sclérodermie', keywords: 'raynaud microstomie ouverture buccale xérostomie fibrose méthotrexate cyclophosphamide mycophénolate mofétil auto-immune', level: 'orange', category: 'Auto-immune', summary: '80 % manifestations oro-faciales (xérostomie, microstomie, dextérité réduite) + immunosuppresseurs. Tester ouverture buccale (~2 doigts).', nodeId: 'idp_sclero_ouverture' },
+  { id: 'pr', name: 'Polyarthrite Rhumatoïde (PR)', keywords: 'auto-immune rhumatisme pg aa acpa biothérapie anti-tnf', level: 'orange', category: 'Auto-immune', summary: 'Feu Orange : ATB-prophylaxie, asepsie rigoureuse, cicatrisation prolongée, dépister parodontite et biothérapies/corticoïdes.', nodeId: 'idp_pr_res' },
+  { id: 'sed', name: 'Syndrome d’Ehlers-Danlos (SED)', keywords: 'collagène hyperlaxité hyperélasticité fragilité tissulaire péri-implantite sutures non résorbables', level: 'orange', category: 'Immunodépression', summary: 'Taux élevé de péri-implantite : ATB, fils non résorbables, suivi régulier, contrôle comorbidités (MP, tabac, diabète).', nodeId: 'idp_sed_res' },
+  { id: 'cortico', name: 'Corticoïdes (Prednisone, Cortancyl®, Solupred®…)', keywords: 'corticothérapie cortisone dose durée 1 an petsinis cicatrisation ne pas arrêter', level: 'orange', category: 'Traitements', summary: 'Feu Orange : ne jamais arrêter le traitement ; ATB-prophylaxie ; risque jusqu’à 1 an après arrêt. Vérifier absence d’IRO associé.', nodeId: 'idt_cortico_res' },
+  { id: 'greffe', name: 'Patient transplanté / Antirejets', keywords: 'greffe rein foie cœur ciclosporine tacrolimus sirolimus évérolimus néoral prograf 1 an', level: 'orange', category: 'Traitements', summary: 'Attendre ≥ 1 an post-greffe (Feu Rouge avant 1 an). Ensuite Feu Orange : ATB, contrôle cicatrisation, anticiper retour en dialyse.', nodeId: 'idt_greffe_delai' },
+  { id: 'biother', name: 'Biothérapies bénignes (Anti-TNFα)', keywords: 'infliximab remicade adalimumab humira étanercept enbrel cri rhumato', level: 'orange', category: 'Traitements', summary: 'Consulter les fiches CRI (larhumato.fr). Interruption temporaire coordonnée avec prescripteur + ATB-prophylaxie.', nodeId: 'idt_biother_res' },
+  { id: 'chimio', name: 'Chimiothérapie & Anticancéreux', keywords: 'cancer cytotoxique thérapie ciblée rémission oncologie hémorragique infectieux', level: 'orange', category: 'Traitements', summary: 'En cours : fenêtre thérapeutique avec oncologue + ATB + NFS. En rémission sans IRO ni RT : Feu Vert. Attention au Zometa®/Xgeva® caché !', nodeId: 'idt_chimio_statut' },
+  { id: 'splenec', name: 'Splénectomie', keywords: 'rate splénectomisé 2 ans infectieux', level: 'orange', category: 'Traitements', summary: 'Éviter les implants pendant 2 ans (Feu Rouge < 2 ans). Au-delà de 2 ans : Feu Orange + ATB-prophylaxie.', nodeId: 'idt_splenec_delai' },
+  { id: 'iro_malin', name: 'Bisphosphonates & Dénosumab ONCO (Zometa®, Xgeva®, Arédia®, Clastoban®, Lytos®, Ostepam®, Bondronat® IV)', keywords: 'zometa xgeva arédia aredia ostepam clastoban lytos bondronat myélome métastase cancer iro bp iv oncologie onm', level: 'rouge', category: 'Nécrose osseuse', summary: 'FEU ROUGE — Contre-indication absolue (ONM 1–20 %), quelle que soit la dose ou la durée (SFMSCMCO 2013, AAOMS 2022).', nodeId: 'nec_iro_malin_rouge' },
+  { id: 'iro_benin', name: 'Bisphosphonates & Dénosumab BÉNINS (Fosamax®, Actonel®, Aclasta®, Bonviva®, Didronel®, Skélid®, Prolia®)', keywords: 'fosamax fosavance adrovance actonel aclasta bonviva didronel skélid prolia ostéoporose paget bp oral 5 ans sous-forage iro', level: 'orange', category: 'Nécrose osseuse', summary: 'Si < 5 ans ET sans comorbidités (tabac, diabète, corticoïdes/IS) : Feu Orange (ATB veille jusqu’à cicatrisation, sous-forage, ne pas arrêter sans prescripteur). Si > 5 ans ou CM : Feu Rouge.', nodeId: 'nec_iro_benin_algorithme' },
+  { id: 'rt', name: 'Radiothérapie cervico-faciale (> 35–40 Gy)', keywords: 'irradiation orl cancer orn ostéoradionécrose 35 gy 40 gy hôpital', level: 'rouge', category: 'Nécrose osseuse', summary: 'FEU ROUGE (> 35–40 Gy) en ville : hypovascularisation/hypoxie/hypocellularité. Milieu hospitalier uniquement avec cancérologue et suivi rapproché.', nodeId: 'nec_rt_dose' },
+  { id: 'sapho', name: 'Syndrome SAPHO', keywords: 'synovite acné pustulose hyperostose ostéite ostéomyélite mandibule', level: 'rouge', category: 'Nécrose osseuse', summary: 'FEU ROUGE — Contre-indication absolue (ostéomyélite chronique).', nodeId: 'nec_sapho_rouge' },
+  { id: 'osteopetrose', name: 'Ostéopétrose (« Os de craie »)', keywords: 'albers-schönberg ostéoclasticité dense génétique ostéomyélite', level: 'rouge', category: 'Nécrose osseuse', summary: 'FEU ROUGE — Contre-indication absolue.', nodeId: 'nec_osteopetrose_rouge' },
+  { id: 'dco', name: 'Dysplasie cémento-osseuse (DCO)', keywords: 'floride focale périapicale ostéomyélite radio dense', level: 'rouge', category: 'Nécrose osseuse', summary: 'FEU ROUGE dans les zones lésionnelles (risque d’ostéomyélite). Pose envisageable uniquement en os sain à distance sur CBCT.', nodeId: 'nec_dco_site' },
+  { id: 'hemo', name: 'Hémophilie A/B, Déficit FVII, Thrombopathie (Glanzmann, SBS), Willebrand', keywords: 'facteur viii ix fvii glanzmann bernard soulier thrombopénie plaquettes hématologue substitutif sfco 2023', level: 'vert', category: 'Hémorragique', summary: 'FEU VERT (SFCO 2023) : pas de CI absolue. Contacter hématologue, traitement substitutif préalable si sévère, prudence implants multiples, hémostase locale.', nodeId: 'hem_patho_vert' },
+  { id: 'aap', name: 'Antiagrégants plaquettaires (Kardégic®, Plavix®, Duoplavin®, Efient®, Brilique®)', keywords: 'aspirine clopidogrel prasugrel ticagrélor aap monothérapie bithérapie sfco 2015', level: 'vert', category: 'Hémorragique', summary: 'Monothérapie & Bithérapie sur implant simple : FEU VERT, PAS D’ARRÊT en ville. Bithérapie sur chirurgie pré-implantaire/greffe : avis prescripteur (hôpital si risque élevé).', nodeId: 'hem_aap_schema' },
+  { id: 'avk', name: 'AVK (Sintrom®, Minisintrom®, Préviscan®, Coumadine®)', keywords: 'antivitamine k acénocoumarol fluindione warfarine inr <4 >=4 24h 72h sfco 2015', level: 'vert', category: 'Hémorragique', summary: 'Implant simple : contrôle INR 24–72 h. Si INR < 4 et stable ➔ FEU VERT sans arrêt en ville. Si INR ≥ 4 ➔ FEU ROUGE (surseoir). Chirurgie pré-implantaire : avis prescripteur / hôpital.', nodeId: 'hem_avk_acte' },
+  { id: 'aod', name: 'AOD (Pradaxa®/Dabigatran, Xarelto®/Rivaroxaban, Eliquis®/Apixaban)', keywords: 'anticoagulant oral direct dabigatran rivaroxaban apixaban pradaxa xarelto eliquis inr sfco 2015', level: 'vert', category: 'Hémorragique', summary: 'Implant simple : FEU VERT, pas d’arrêt en ville, pas de contrôle d’INR. Chirurgie pré-implantaire / greffe : avis prescripteur (arrêt ou relais héparine à l’hôpital).', nodeId: 'hem_aod_acte' },
+  { id: 'hep', name: 'Héparines HNF / HBPM (Lovenox®, Fraxiparine®, Fraxodi®, Fragmine®, Innohep®, Calciparine®, Choay®)', keywords: 'héparine hnf hbpm préventif curatif mtev grossesse injection demi-journée sfco 2015', level: 'orange', category: 'Hémorragique', summary: 'Préventif ou curatif 1 inj/24h (implant simple) : pas d’arrêt, agir ½ journée avant prise suivante. Curatif 2 inj/24h : saut injection du matin avec accord. Haut risque curatif : hôpital.', nodeId: 'hem_hep_indication' },
+  { id: 'tabac', name: 'Tabac & E-cigarette', keywords: 'cigarette vapoteuse nicotine ostéointégration péri-implantite bmp2 vegf 1 semaine sevrage', level: 'orange', category: 'Comportemental', summary: 'Feu Orange isolément (arrêt ≥ 1 sem jusqu’à cicatrisation muqueuse + consentement). Devient FEU ROUGE si cumulé avec haut risque d’EI ou IRO.', nodeId: 'comp_tabac_contexte' },
+  { id: 'alcool', name: 'Alcoolisme chronique (> 2 verres/j) & Cirrhose', keywords: 'alcool éthylisme cirrhose foie ostéocyte wnt rankl tp plaquettes', level: 'orange', category: 'Comportemental', summary: 'Feu Orange (> 2 verres/j altère remodelage et immunité). Rechercher impérativement une cirrhose hépatique (bilan hémostase + hépatologue).', nodeId: 'comp_alcool_cirrhose' },
+  { id: 'stress', name: 'Stress, dépression & troubles psychiatriques', keywords: 'anxiété bruxisme cortisol attentes irréalistes sécurité psychiatrie psychotrope', level: 'orange', category: 'Psychosocial', summary: 'Feu Orange si stabilisé (surveiller bruxisme/hygiène). Si trouble non contrôlé (danger opératoire ou attentes irréalistes) : stabiliser médicalement ou proposer alternative.', nodeId: 'comp_psy_controle' }
+];
+
+/**
+ * Configuration de l’évaluateur multi-comorbidités (« Tableau Clinique Global »).
+ */
+const PROFILER_GROUPS = [
+  {
+    id: 'acte',
+    title: '1. Nature du geste prévu',
+    type: 'radio',
+    options: [
+      { id: 'implant_simple', label: 'Pose d’implant(s) simple(s) — sans ROG ni greffe', defaultChecked: true },
+      { id: 'rog_membrane', label: 'Implant avec membrane de régénération osseuse (ROG)' },
+      { id: 'greffe_pre_impl', label: 'Chirurgie à haut risque hémorragique (pré-implantaire, greffe gingivale, kyste > 3 cm)' },
+      { id: 'peri_implantite_ttt', label: 'Traitement d’une péri-implantite existante' }
+    ]
+  },
+  {
+    id: 'cardio_infectieux',
+    title: '2. Risque d’endocardite & immunodépression',
+    type: 'checks',
+    options: [
+      { id: 'ei_haut', label: 'Haut risque d’Endocardite Infectieuse (valve prothétique, ATCD d’EI, assistance ventriculaire…)' },
+      { id: 'ei_modere', label: 'Risque intermédiaire d’EI (valvulopathie dégénérative, pacemaker, cardiopathie rhumatismale…)' },
+      { id: 'diab_equilibre', label: 'Diabète équilibré (HbA1c < 7 % sur 3 mois)' },
+      { id: 'diab_desequilibre', label: 'Diabète déséquilibré (HbA1c > 7 %)' },
+      { id: 'vih_ok', label: 'VIH contrôlé (charge virale indétectable, bilan NFS/CD4+ validé)' },
+      { id: 'vih_non_verifie', label: 'VIH non contrôlé ou bilan biologique non vérifié' },
+      { id: 'irc_moderee', label: 'Insuffisance Rénale Chronique stades 1–3 (DFG ≥ 30)' },
+      { id: 'irc_severe', label: 'Insuffisance Rénale Chronique sévère/terminale stades 4–5 (DFG < 30 / Dialyse)' },
+      { id: 'sclerodermie', label: 'Sclérodermie (préciser microstomie < 2 doigts si présente)' },
+      { id: 'sclero_microstomie', label: 'Microstomie sévère (< 2 doigts) sur sclérodermie' },
+      { id: 'pr', label: 'Polyarthrite Rhumatoïde (PR)' },
+      { id: 'sed', label: 'Syndrome d’Ehlers-Danlos (SED)' }
+    ]
+  },
+  {
+    id: 'immunosuppresseurs',
+    title: '3. Traitements immunosuppresseurs & antécédents',
+    type: 'checks',
+    options: [
+      { id: 'corticoides', label: 'Corticoïdes (en cours ou arrêtés < 1 an)' },
+      { id: 'greffe_lt1y', label: 'Transplantation d’organe < 1 an (antirejets)' },
+      { id: 'greffe_ge1y', label: 'Transplantation d’organe ≥ 1 an (antirejets : ciclosporine, tacrolimus…)' },
+      { id: 'biotherapie', label: 'Biothérapie bénigne (Anti-TNFα : Infliximab, Adalimumab, Étanercept…)' },
+      { id: 'chimio_encours', label: 'Chimiothérapie cytotoxique / thérapie ciblée en cours' },
+      { id: 'splenectomie_lt2y', label: 'Splénectomie < 2 ans' },
+      { id: 'splenectomie_ge2y', label: 'Splénectomie ≥ 2 ans' },
+      { id: 'methotrexate_is', label: 'Autre immunosuppresseur / Méthotrexate' }
+    ]
+  },
+  {
+    id: 'os_necrose',
+    title: '4. Risque de nécrose osseuse (IRO, RT, Pathologies)',
+    type: 'checks',
+    options: [
+      { id: 'iro_malin', label: 'IRO en pathologie MALIGNE (Zometa®, Xgeva®, Arédia® onco, myélome/métastases)' },
+      { id: 'iro_benin_lt5', label: 'IRO en pathologie BÉNIGNE < 5 ans (Fosamax®, Actonel®, Aclasta®, Prolia®…)' },
+      { id: 'iro_benin_gt5', label: 'IRO en pathologie BÉNIGNE > 5 ans' },
+      { id: 'rt_gt35', label: 'Radiothérapie cervico-faciale > 35–40 Gy sur le site' },
+      { id: 'sapho', label: 'Syndrome SAPHO' },
+      { id: 'osteopetrose', label: 'Ostéopétrose' },
+      { id: 'dco_site', label: 'Dysplasie cémento-osseuse sur la zone implantaire' },
+      { id: 'dco_distance', label: 'Dysplasie cémento-osseuse à distance (implant en os sain)' }
+    ]
+  },
+  {
+    id: 'hemorragie',
+    title: '5. Risque hémorragique & Antithrombotiques',
+    type: 'checks',
+    options: [
+      { id: 'maladie_hemo', label: 'Maladie hémorragique (Hémophilie, FVII, Thrombopathie, Thrombopénie, Willebrand)' },
+      { id: 'aap_mono', label: 'Antiagrégant en monothérapie (Kardégic® ou Plavix®)' },
+      { id: 'aap_bi', label: 'Antiagrégants en bithérapie (Duoplavin®, Kardégic® + Plavix®/Efient®/Brilique®)' },
+      { id: 'avk_ok', label: 'AVK (Sintrom®, Préviscan®, Coumadine®) avec INR < 4 (24–72 h, stable)' },
+      { id: 'avk_high', label: 'AVK avec INR ≥ 4 ou instable (ou INR non vérifié)' },
+      { id: 'aod', label: 'AOD (Pradaxa®/Dabigatran, Xarelto®, Eliquis®)' },
+      { id: 'hep_prev', label: 'Héparine (HNF/HBPM) à dose préventive' },
+      { id: 'hep_cur_1', label: 'Héparine curative — 1 injection / 24 h' },
+      { id: 'hep_cur_2', label: 'Héparine curative — 2 injections / 24 h' }
+    ]
+  },
+  {
+    id: 'comportement',
+    title: '6. Facteurs comportementaux & psychosociaux',
+    type: 'checks',
+    options: [
+      { id: 'tabac', label: 'Tabagisme actif (cigarettes ou e-cigarette)' },
+      { id: 'parodontite_active', label: 'Maladie parodontale active / hygiène insuffisante' },
+      { id: 'alcool', label: 'Alcoolisme chronique (> 2 verres/jour)' },
+      { id: 'cirrhose', label: 'Cirrhose hépatique connue ou suspectée' },
+      { id: 'psy_controle', label: 'Stress sévère / dépression / trouble psychiatrique stabilisé' },
+      { id: 'psy_non_controle', label: 'Trouble psychologique/psychiatrique non traité (danger sécurité ou attentes irréalistes)' }
+    ]
+  }
+];
+
+const REFERENCE_TABLES = {
+  dfgStages: [
+    { stade: 'Stade 1', def: 'Pas d’insuffisance rénale', dfg: '≥ 90 ml/min/1,73 m²' },
+    { stade: 'Stade 2', def: 'IR légère', dfg: '60 – 89 ml/min/1,73 m²' },
+    { stade: 'Stade 3', def: 'IR modérée', dfg: '30 – 59 ml/min/1,73 m²' },
+    { stade: 'Stade 4', def: 'IR sévère', dfg: '15 – 29 ml/min/1,73 m²' },
+    { stade: 'Stade 5', def: 'IRT (Terminale)', dfg: '< 15 ml/min/1,73 m²' }
+  ],
+  iroDrugs: [
+    { nom: 'Didronel®', classe: 'Bisphosphonate', voie: 'Orale', indications: 'Ostéoporose', niveau: 'Bénin (Orange <5a sans CM)' },
+    { nom: 'Fosamax® / Fosavance® / Adrovance®', classe: 'Bisphosphonate', voie: 'Orale', indications: 'Ostéoporose', niveau: 'Bénin (Orange <5a sans CM)' },
+    { nom: 'Actonel®', classe: 'Bisphosphonate', voie: 'Orale', indications: 'Ostéoporose · Maladie de Paget', niveau: 'Bénin (Orange <5a sans CM)' },
+    { nom: 'Skélid®', classe: 'Bisphosphonate', voie: 'Orale', indications: 'Maladie de Paget', niveau: 'Bénin (Orange <5a sans CM)' },
+    { nom: 'Bonviva®', classe: 'Bisphosphonate', voie: 'IV', indications: 'Ostéoporose', niveau: 'Bénin (Orange <5a sans CM)' },
+    { nom: 'Aclasta®', classe: 'Bisphosphonate', voie: 'IV (1 injection/an)', indications: 'Ostéoporose · Maladie de Paget', niveau: 'Bénin (Orange <5a sans CM)' },
+    { nom: 'Prolia®', classe: 'Dénosumab (anti-RANKL)', voie: 'SC (tous les 6 mois)', indications: 'Ostéoporose', niveau: 'Bénin (Orange <5a sans CM)' },
+    { nom: 'Bondronat®', classe: 'Bisphosphonate', voie: 'Orale / IV', indications: 'Ostéoporose · Onco-hématologie', niveau: 'Rouge si onco · Orange si bénin <5a' },
+    { nom: 'Arédia® / Ostepam®', classe: 'Bisphosphonate', voie: 'IV', indications: 'Onco-hématologie · Maladie de Paget', niveau: 'Rouge si onco · Orange si Paget <5a' },
+    { nom: 'Clastoban® / Lytos®', classe: 'Bisphosphonate', voie: 'Orale / IV (Clastoban), Orale (Lytos)', indications: 'Onco-hématologie', niveau: 'FEU ROUGE (CI absolue)' },
+    { nom: 'Zometa®', classe: 'Bisphosphonate', voie: 'IV (1 injection/mois)', indications: 'Onco-hématologie', niveau: 'FEU ROUGE (CI absolue)' },
+    { nom: 'Xgeva®', classe: 'Dénosumab (anti-RANKL)', voie: 'SC (mensuelle)', indications: 'Onco-hématologie (métastases osseuses)', niveau: 'FEU ROUGE (CI absolue)' }
+  ],
+  hemophiliaTable: [
+    { maladie: 'Hémophilie A (FVIII) ou B (FIX)', important: '< 1 %', modere: '> 1 et < 5 %', mineur: '> 5 et < 40 %', absent: '> 40 %' },
+    { maladie: 'Déficit en FVII', important: '< 10 %', modere: '> 10 et < 20 %', mineur: '> 20 et < 30 %', absent: '> 30 %' },
+    { maladie: 'Thrombopathies', important: 'Thrombasthénie de Glanzmann · Syndrome de Bernard et Soulier (SBS)', modere: 'Selon type de thrombopathie', mineur: 'Selon type de thrombopathie', absent: '—' },
+    { maladie: 'Facteur de Willebrand', important: 'Dépend du type et des taux de facteur Willebrand et de FVIII', modere: 'Idem', mineur: 'Idem', absent: '—' }
+  ],
+  antithromboticsTable: [
+    { classe: 'Antiagrégants (AAP) — Monothérapie (Kardégic®, Plavix®)', faible: 'Pas d’arrêt · Pratique de ville (tout acte invasif)', haut: 'Pas d’arrêt · Pratique de ville (tout acte invasif)' },
+    { classe: 'AAP — Bithérapie (Duoplavin®, Kardégic® + Plavix®/Efient®/Brilique®)', faible: 'Pas d’arrêt · Pratique de ville', haut: 'Avis obligatoire prescripteur : monothérapie en ville (risque thrombotique moindre) ou bithérapie à l’HÔPITAL (risque élevé)' },
+    { classe: 'AVK (Sintrom®, Minisintrom®, Préviscan®, Coumadine®)', faible: 'Contrôle INR (24–72 h, stable) : INR < 4 ➔ Pas d’arrêt (ville) · INR ≥ 4 ➔ Surseoir + contact prescripteur', haut: 'Avis obligatoire prescripteur : arrêt AVK en ville (risque faible) ou relais héparine à l’HÔPITAL (risque élevé : valve, ACFA embolique, MTEV)' },
+    { classe: 'AOD (Pradaxa®/Dabigatran, Xarelto®, Eliquis®)', faible: 'Pas d’arrêt · Pratique de ville · Aucun contrôle d’INR', haut: 'Avis obligatoire prescripteur : arrêt AOD en ville (risque faible) ou relais héparine à l’HÔPITAL (risque élevé)' },
+    { classe: 'Héparines HNF / HBPM (Choay®, Calciparine®, Lovenox®, Fraxodi®, Fragmine®, Fraxiparine®, Innohep®)', faible: 'Préventif ou Curatif 1 inj/24h : pas d’arrêt, agir ½ journée avant prise suivante · Curatif 2 inj/24h : surseoir à l’injection du matin', haut: 'Préventif : ville (½ journée avant prise) · Curatif : HÔPITAL (arrêt 6–8h HNF / la veille HBPM) ou surseoir' }
+  ]
+};
+
+
+/**
+ * Moteur d'évaluation clinique multi-critères et de recherche rapide.
+ * Module pur sans dépendance DOM — partagé entre l'interface web et les tests Node.
+ */
+
+const LEVEL_WEIGHT = { vert: 1, orange: 2, rouge: 3 };
+
+function upgradeLevel(current, target) {
+  return LEVEL_WEIGHT[target] > LEVEL_WEIGHT[current] ? target : current;
+}
+
+/**
+ * Normalise une chaîne pour une recherche tolérante aux accents et à la casse.
+ */
+function normalizeText(str = '') {
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+/**
+ * Recherche instantanée dans l'annuaire clinique (noms commerciaux, molécules, seuils).
+ */
+function searchClinicalIndex(query = '', levelFilter = 'all') {
+  const normQ = normalizeText(query);
+  return CLINICAL_INDEX.filter((item) => {
+    if (levelFilter !== 'all' && item.level !== levelFilter) return false;
+    if (!normQ) return true;
+    const haystack = normalizeText(`${item.name} ${item.keywords} ${item.category} ${item.summary}`);
+    return normQ.split(/\s+/).every((tok) => haystack.includes(tok));
+  });
+}
+
+/**
+ * Évalue un tableau clinique complet combinant acte prévu, pathologies, traitements,
+ * facteurs osseux, hémostase et facteurs comportementaux.
+ */
+function evaluateClinicalProfile({ acte = 'implant_simple', selected = [] } = {}) {
+  const has = new Set(selected);
+
+  let level = 'vert';
+  const redReasons = [];
+  const orangeConditions = [];
+  const interactionAlerts = [];
+  const protocols = new Set();
+  const specialistNotices = new Set();
+
+  const addProtocol = (txt) => protocols.add(txt);
+  const addSpecialist = (txt) => specialistNotices.add(txt);
+
+  const hasTobacco = has.has('tabac');
+  const hasDiabUncontrolled = has.has('diab_desequilibre');
+  const hasDiabAny = has.has('diab_equilibre') || hasDiabUncontrolled;
+  const hasImmunoSuppression =
+    has.has('corticoides') ||
+    has.has('greffe_lt1y') ||
+    has.has('greffe_ge1y') ||
+    has.has('biotherapie') ||
+    has.has('chimio_encours') ||
+    has.has('methotrexate_is') ||
+    has.has('vih_non_verifie') ||
+    has.has('sclerodermie') ||
+    has.has('pr');
+
+  // --- 1. Endocardite Infectieuse (HAS / ESC 2024) ---
+  if (has.has('ei_haut')) {
+    level = upgradeLevel(level, 'orange');
+    addProtocol('EI Haut Risque (HAS 2024) : Amoxicilline 2 g 1 h avant (si allergie : Azithromycine 500 mg ou Pristinamycine 1 g) + Bain de bouche Chlorhexidine 0,12 % ou 0,20 % ≥ 1 min.');
+    addSpecialist('Cardiologue (validation stabilité haut risque d’EI).');
+
+    if (acte === 'rog_membrane') {
+      level = upgradeLevel(level, 'rouge');
+      redReasons.push('Haut risque d’EI + Membrane de ROG : toute chirurgie utilisant une membrane de régénération osseuse est formellement contre-indiquée (HAS 2024).');
+    }
+    if (acte === 'peri_implantite_ttt') {
+      level = upgradeLevel(level, 'rouge');
+      redReasons.push('Haut risque d’EI + Péri-implantite : le traitement conservateur est contre-indiqué — retrait obligatoire de l’implant sous antibioprophylaxie (HAS 2024).');
+    }
+    if (hasDiabUncontrolled || hasTobacco) {
+      level = upgradeLevel(level, 'rouge');
+      interactionAlerts.push('INTERACTION MAJEURE (HAS/ESC 2024) : Le cumul Haut risque d’EI + diabète déséquilibré et/ou tabagisme actif maintient la contre-indication absolue à la chirurgie implantaire.');
+      redReasons.push('Haut risque d’EI associé à un diabète déséquilibré et/ou un tabagisme actif.');
+    }
+    if (has.has('parodontite_active')) {
+      level = upgradeLevel(level, 'rouge');
+      redReasons.push('Haut risque d’EI en présence d’une maladie parodontale active non assainie (condition obligatoire HAS 2024 non respectée).');
+    }
+    orangeConditions.push('Patient à haut risque d’EI : asepsie stricte, hygiène orale satisfaisante, absence de maladie parodontale, éducation thérapeutique.');
+  }
+
+  if (has.has('ei_modere')) {
+    orangeConditions.push('EI risque intermédiaire : pas d’ATB-prophylaxie spécifique d’EI requise pour pose simple, hygiène orale irréprochable.');
+  }
+
+  // --- 2. Diabète, VIH, IRC, Auto-immunes, SED ---
+  if (has.has('diab_equilibre')) {
+    orangeConditions.push('Diabète équilibré (HbA1c < 7 % sur 3 mois) : compatible, sous contrôle parodontal régulier.');
+  }
+  if (hasDiabUncontrolled) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Diabète avec HbA1c > 7 % (Naujokat 2016) : idéalement différer pour rééquilibrer (< 7 %) ; sinon antibioprophylaxie, balance B/R et information patient du risque d’échec.');
+    addProtocol('Diabète déséquilibré : Antibioprophylaxie + vérification absence de parodontite (Bencze 2024).');
+    addSpecialist('Médecin traitant / Diabétologue (équilibration HbA1c < 7 %).');
+    if (has.has('parodontite_active')) {
+      interactionAlerts.push('Diabète mal contrôlé + Maladie parodontale : risque cumulé majeur de destruction péri-implantaire (Bencze et al 2024). Assainissement parodontal impératif préalable.');
+    }
+  }
+
+  if (has.has('vih_ok')) {
+    orangeConditions.push('VIH contrôlé (charge virale indétectable + NFS/plaquettes/PNN/CD4+ validés) : succès identique à la population générale.');
+  }
+  if (has.has('vih_non_verifie')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('VIH sans bilan récent ou non contrôlé : récupérer NFS, plaquettes, lymphocytes, PNN, charge virale et taux de CD4+ avant toute décision.');
+    addSpecialist('Infectiologue / Médecin référent VIH.');
+  }
+
+  if (has.has('irc_moderee')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('IRC (Stades 1–3, DFG ≥ 30) : évaluer la balance bénéfice-risque, antibioprophylaxie adaptée à la clairance rénale, proscrire les AINS.');
+    addSpecialist('Équipe de néphrologie.');
+  }
+  if (has.has('irc_severe')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('IRC sévère ou terminale (Stades 4–5, DFG < 30 / IRT) : fortement déconseillée en cabinet de ville ; orientation hospitalière et néphrologie si indication indispensable.');
+    addSpecialist('Équipe de néphrologie / Prise en charge hospitalière.');
+  }
+
+  if (has.has('sclerodermie')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Sclérodermie : gérer la xérostomie, le manque de dextérité pour l’hygiène et vérifier les immunosuppresseurs associés.');
+    addSpecialist('Médecin interniste / rhumatologue.');
+  }
+  if (has.has('sclero_microstomie')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Microstomie sévère (< 2 doigts) : vérifier physiquement le passage des forets et clés prothétiques ; envisager une alternative prothétique.');
+  }
+  if (has.has('pr')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Polyarthrite Rhumatoïde : antibioprophylaxie, asepsie rigoureuse, cicatrisation prolongée, assainissement parodontal (Pg/Aa).');
+    addSpecialist('Rhumatologue.');
+  }
+  if (has.has('sed')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Syndrome d’Ehlers-Danlos : taux élevé de péri-implantite — ATB-prophylaxie, sutures non résorbables, suivi régulier, contrôle strict MP/tabac/diabète.');
+    addProtocol('SED : Fils de sutures non résorbables et suivi à vie rapproché.');
+    if (hasTobacco || hasDiabAny || has.has('parodontite_active')) {
+      interactionAlerts.push('SED + Comorbidité (Tabac, Diabète ou Parodontite) : contrôle impératif des comorbidités avant d’implanter (Rinners et al 2018) en raison du taux élevé de péri-implantite.');
+    }
+  }
+
+  // --- 3. Traitements Immunosuppresseurs, Greffes, Biothérapies, Chimio, Splénectomie ---
+  if (has.has('corticoides')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Corticoïdes (en cours ou arrêt < 1 an) : NE PAS ARRÊTER ; antibioprophylaxie ; retard de cicatrisation selon dose et durée.');
+    addProtocol('Corticothérapie : Antibioprophylaxie (ne jamais interrompre les corticoïdes sans avis médical).');
+  }
+  if (has.has('greffe_lt1y')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('Patient transplanté < 1 an : attendre impérativement au moins 1 an post-transplantation avant d’implanter.');
+    addSpecialist('Équipe de transplantation.');
+  }
+  if (has.has('greffe_ge1y')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Patient transplanté ≥ 1 an (antirejets) : antibioprophylaxie, contrôle rigoureux de la cicatrisation ; anticiper un retour éventuel en dialyse si greffe rénale.');
+    addSpecialist('Équipe de transplantation.');
+  }
+  if (has.has('biotherapie')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Biothérapie bénigne (Anti-TNFα) : consulter les fiches CRI (larhumato.fr), interruption temporaire avec accord du prescripteur + antibioprophylaxie.');
+    addSpecialist('Rhumatologue / Prescripteur (selon fiches pratiques du CRI).');
+  }
+  if (has.has('chimio_encours')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Chimiothérapie / Thérapie ciblée en cours : risque infectieux + hémorragique — fenêtre thérapeutique avec l’oncologue, NFS récente, antibioprophylaxie.');
+    addSpecialist('Oncologue / Hématologue (vérifier absence d’IRO caché !).');
+  }
+  if (has.has('splenectomie_lt2y')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('Splénectomie < 2 ans : éviter les implants durant les 2 premières années post-splénectomie.');
+  }
+  if (has.has('splenectomie_ge2y')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Splénectomie ≥ 2 ans : terrain délicat — antibioprophylaxie systématique et asepsie stricte.');
+    addProtocol('Splénectomie ≥ 2 ans : Antibioprophylaxie systématique.');
+  }
+
+  // --- 4. Nécrose Osseuse (IRO, RT, SAPHO, Ostéopétrose, DCO) ---
+  if (has.has('iro_malin')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('IRO en indication MALIGNE (Zometa®, Xgeva®, Arédia®…) : contre-indication absolue à la pose d’implants (ONM 1–20 %).');
+  }
+  if (has.has('iro_benin_gt5')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('IRO bénin > 5 ans : classé à HAUT RISQUE d’ONM selon Lescaille & Baaroun 2019 et critères SFMSCMCO 2013 (< 5 ans requis).');
+  }
+  if (has.has('iro_benin_lt5')) {
+    if (hasTobacco || hasDiabAny || hasImmunoSuppression) {
+      level = upgradeLevel(level, 'rouge');
+      interactionAlerts.push('INTERACTION MAJEURE (Lescaille & Baaroun 2019) : IRO bénin (< 5 ans) + Comorbidité (Tabac, Diabète ou Immunosuppression/Corticoïdes/Méthotrexate) bascule le patient en HAUT RISQUE D’ONM.');
+      redReasons.push('IRO bénin associé à au moins une comorbidité majeure (tabac, diabète ou immunosuppression/corticoïdes/méthotrexate).');
+    } else {
+      level = upgradeLevel(level, 'orange');
+      orangeConditions.push('IRO bénin < 5 ans sans comorbidité (SFMSCMCO 2013) : ne pas arrêter sans prescripteur, asepsie, sous-forage, technique atraumatique (périoste minimal), régularisation osseuse, fermeture primaire, cicatrisation prolongée.');
+      addProtocol('IRO bénin (SFMSCMCO 2013) : Antibioprophylaxie la VEILLE jusqu’à CICATRISATION COMPLÈTE + sous-forage.');
+      addSpecialist('Prescripteur de l’IRO (ne jamais interrompre sans son accord).');
+    }
+  }
+  if (has.has('rt_gt35')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('Radiothérapie cervico-faciale > 35–40 Gy : contre-indication relative stricte en ville (risque d’ORN par triade 3H). Milieu hospitalier uniquement si retenue.');
+    addSpecialist('Cancérologue / Radiothérapeute en milieu hospitalier.');
+  }
+  if (has.has('sapho')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('Syndrome SAPHO : contre-indication absolue (risque d’ostéomyélite chronique).');
+  }
+  if (has.has('osteopetrose')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('Ostéopétrose (« os de craie ») : contre-indication absolue.');
+  }
+  if (has.has('dco_site')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('Dysplasie cémento-osseuse sur la zone à implanter : contre-indication formelle sur site lésionnel (risque d’ostéomyélite).');
+  }
+  if (has.has('dco_distance')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('DCO à distance : confirmer sur CBCT que le forage reste strictement en os sain + asepsie.');
+  }
+
+  // --- 5. Risque Hémorragique (SFCO 2023 & SFCO 2015) ---
+  if (has.has('maladie_hemo')) {
+    orangeConditions.push('Maladie hémorragique (SFCO 2023) : pas de CI absolue, mais contact hématologue, traitement substitutif si forme sévère, prudence si implants multiples et moyens locaux d’hémostase.');
+    addSpecialist('Hématologue / Centre de référence hémophilie-Willebrand.');
+    addProtocol('Hémostase locale prête (éponges, colle, sutures serrées, acide tranexamique).');
+  }
+  if (has.has('aap_mono')) {
+    orangeConditions.push('AAP en monothérapie (Kardégic®/Plavix®) : PAS D’ARRÊT, prise en charge en pratique de ville pour tout acte invasif.');
+  }
+  if (has.has('aap_bi')) {
+    if (acte === 'greffe_pre_impl' || acte === 'rog_membrane') {
+      level = upgradeLevel(level, 'orange');
+      interactionAlerts.push('INTERACTION HÉMORRAGIQUE (SFCO 2015) : Bithérapie AAP + chirurgie à haut risque (pré-implantaire / greffe) ➔ avis obligatoire du cardiologue (monothérapie en ville si risque thrombotique moindre, sinon Hôpital).');
+      orangeConditions.push('Bithérapie AAP + chirurgie à haut risque : avis obligatoire du cardiologue prescripteur.');
+      addSpecialist('Cardiologue prescripteur de la bithérapie.');
+    } else {
+      orangeConditions.push('Bithérapie AAP + pose d’implant simple : PAS D’ARRÊT en ville, hémostase locale renforcée.');
+    }
+  }
+  if (has.has('avk_high')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('AVK avec INR ≥ 4, instable ou non vérifié : surseoir à l’intervention et contacter le médecin prescripteur.');
+    addSpecialist('Médecin prescripteur de l’AVK.');
+  }
+  if (has.has('avk_ok')) {
+    if (acte === 'greffe_pre_impl' || acte === 'rog_membrane') {
+      level = upgradeLevel(level, 'orange');
+      interactionAlerts.push('INTERACTION HÉMORRAGIQUE (SFCO 2015) : AVK + chirurgie à haut risque (pré-implantaire / greffe) ➔ avis obligatoire du prescripteur (arrêt en ville si risque faible, relais héparine à l’hôpital si risque élevé).');
+      orangeConditions.push('AVK + chirurgie à haut risque : avis prescripteur obligatoire pour arrêt ou relais hospitalier.');
+      addSpecialist('Médecin prescripteur / Cardiologue.');
+    } else {
+      orangeConditions.push('AVK avec INR < 4 (24–72 h, stable) + pose simple : PAS D’ARRÊT en ville, hémostase locale.');
+    }
+  }
+  if (has.has('aod')) {
+    if (acte === 'greffe_pre_impl' || acte === 'rog_membrane') {
+      level = upgradeLevel(level, 'orange');
+      interactionAlerts.push('INTERACTION HÉMORRAGIQUE (SFCO 2015) : AOD + chirurgie à haut risque (pré-implantaire / greffe) ➔ avis obligatoire du prescripteur (arrêt encadré ou relais héparine en milieu hospitalier).');
+      orangeConditions.push('AOD + chirurgie à haut risque : avis obligatoire du prescripteur.');
+      addSpecialist('Prescripteur de l’AOD.');
+    } else {
+      orangeConditions.push('AOD + pose d’implant simple : PAS D’ARRÊT en ville, aucun contrôle d’INR nécessaire.');
+    }
+  }
+  if (has.has('hep_prev')) {
+    orangeConditions.push('Héparine préventive : PAS D’ARRÊT, intervenir en ville dans la ½ journée qui précède la prochaine prise.');
+  }
+  if (has.has('hep_cur_1') || has.has('hep_cur_2')) {
+    addSpecialist('Médecin prescripteur de l’héparine curative (terrain cancer/grossesse).');
+    if (acte === 'greffe_pre_impl' || acte === 'rog_membrane') {
+      level = upgradeLevel(level, 'rouge');
+      redReasons.push('Héparine curative + chirurgie à haut risque hémorragique (pré-implantaire / greffe) : prise en charge HOSPITALIÈRE obligatoire ou surseoir (SFCO 2015).');
+    } else {
+      level = upgradeLevel(level, 'orange');
+      orangeConditions.push(
+        has.has('hep_cur_2')
+          ? 'Héparine curative (2 inj/24 h) : avis prescripteur, surseoir à l’injection du matin avant l’acte en ville.'
+          : 'Héparine curative (1 inj/24 h) : avis prescripteur, pas d’arrêt, geste dans la ½ journée avant l’injection suivante.'
+      );
+    }
+  }
+
+  // --- 6. Comportemental & Psychosocial ---
+  if (hasTobacco && !has.has('ei_haut') && !has.has('iro_benin_lt5')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Tabagisme actif (y compris e-cigarette) : consentement expliqué, arrêt avant chirurgie et ≥ 1 semaine de cicatrisation muqueuse, conseils de sevrage durable.');
+  }
+  if (has.has('parodontite_active') && !has.has('ei_haut')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Maladie parodontale active : assainissement parodontal complet obligatoire AVANT toute pose d’implant.');
+  }
+  if (has.has('alcool')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Alcoolisme chronique (> 2 verres/j) : altère le remodelage osseux ; dépister une cirrhose sous-jacente, consentement expliqué, suivi régulier.');
+    if (hasTobacco) {
+      interactionAlerts.push('Cumul Alcoolisme chronique + Tabagisme actif : majoration importante du retard de cicatrisation, de la dysbiose et du risque infectieux/péri-implantaire.');
+    }
+  }
+  if (has.has('cirrhose')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Cirrhose hépatique connue/suspectée : bilan complet (TP/INR, plaquettes, NFS, bilan hépatique) et accord hépatologue obligatoires ; milieu hospitalier si décompensée.');
+    addSpecialist('Hépatologue / Gastro-entérologue.');
+  }
+  if (has.has('psy_controle')) {
+    level = upgradeLevel(level, 'orange');
+    orangeConditions.push('Stress / dépression / trouble psychiatrique stabilisé : surveiller hygiène, observance et bruxisme éventuel.');
+  }
+  if (has.has('psy_non_controle')) {
+    level = upgradeLevel(level, 'rouge');
+    redReasons.push('Trouble psychologique/psychiatrique non traité (danger pour la sécurité ou attentes irréalistes) : ne pas implanter ; évaluer possibilité de contrôle médicamenteux ou proposer une alternative prothétique.');
+    addSpecialist('Médecin / Psychiatre référent.');
+  }
+
+  return {
+    level,
+    acte,
+    selectedCount: selected.length,
+    redReasons,
+    orangeConditions,
+    interactionAlerts,
+    protocols: Array.from(protocols),
+    specialistNotices: Array.from(specialistNotices)
+  };
+}
+
+
+
+
+const state = {
+  activeTab: 'tree',
+  activeDomain: null,
+  history: [], // [{ nodeId, chosenLabel }]
+  currentNodeId: null,
+  profilerActe: 'implant_simple',
+  profilerSelected: new Set(),
+  searchQuery: '',
+  directoryFilter: 'all'
+};
+
+function escapeHtml(value = '') {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('is-visible');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('is-visible'), 2600);
+}
+
+function safeGetStorage(key) {
+  try {
+    return window.localStorage?.getItem(key) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function safeSetStorage(key, value) {
+  try {
+    window.localStorage?.setItem(key, value);
+  } catch {
+    // Ignore storage errors under restricted file:// contexts
+  }
+}
+
+function copyTextToClipboard(text, successMessage) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(
+      () => showToast(successMessage),
+      () => fallbackCopy(text, successMessage)
+    );
+    return;
+  }
+  fallbackCopy(text, successMessage);
+}
+
+function fallbackCopy(text, successMessage) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(ok ? successMessage : 'Copie impossible sur ce navigateur');
+  } catch {
+    showToast('Copie impossible sur ce navigateur');
+  }
+}
+
+function renderTrafficSvg(level) {
+  const r = level === 'rouge' ? '#ef4444' : '#334155';
+  const o = level === 'orange' ? '#f59e0b' : '#334155';
+  const g = level === 'vert' ? '#22c55e' : '#334155';
+  return `
+    <svg class="traffic-svg" viewBox="0 0 40 94" aria-hidden="true">
+      <rect x="2" y="2" width="36" height="90" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+      <circle cx="20" cy="20" r="10" fill="${r}"/>
+      <circle cx="20" cy="47" r="10" fill="${o}"/>
+      <circle cx="20" cy="74" r="10" fill="${g}"/>
+    </svg>
+  `;
+}
+
+// ---------------------------------------------------------------------------
+// Navigation & Recherche Globale
+// ---------------------------------------------------------------------------
+const GITHUB_PAGES_OWNER = 'drlubszynski';
+
+function getPagesUrl(repository) {
+  if (repository.homepage) {
+    try {
+      const homepageUrl = new URL(repository.homepage);
+      if (homepageUrl.protocol === 'https:') return homepageUrl.href;
+    } catch (error) {
+      console.warn(`URL de page GitHub invalide pour ${repository.full_name}`, error);
+    }
+  }
+
+  const isUserSite = repository.name.toLowerCase() === `${GITHUB_PAGES_OWNER}.github.io`;
+  const path = isUserSite ? '' : `${encodeURIComponent(repository.name)}/`;
+  return `https://${GITHUB_PAGES_OWNER}.github.io/${path}`;
+}
+
+function isCurrentPagesUrl(pageUrl) {
+  const page = new URL(pageUrl);
+  if (page.origin !== window.location.origin) return false;
+  if (page.pathname === '/') {
+    return window.location.pathname === '/' || window.location.pathname === '/index.html';
+  }
+  return window.location.pathname.startsWith(page.pathname);
+}
+
+function renderProjectPages(repositories) {
+  const list = document.getElementById('projectPagesList');
+  const status = document.getElementById('projectPagesStatus');
+  const pages = repositories
+    .map((repository) => ({ repository, url: getPagesUrl(repository) }))
+    .sort((a, b) => {
+      const currentDifference = Number(isCurrentPagesUrl(b.url)) - Number(isCurrentPagesUrl(a.url));
+      return currentDifference || a.repository.name.localeCompare(b.repository.name, 'fr');
+    });
+
+  list.replaceChildren();
+  status.textContent = pages.length
+    ? `${pages.length} page${pages.length === 1 ? '' : 's'} publique${pages.length === 1 ? '' : 's'} détectée${pages.length === 1 ? '' : 's'}.`
+    : 'Aucune page publique GitHub Pages détectée pour ce compte.';
+
+  pages.forEach(({ repository, url }) => {
+    const item = document.createElement('li');
+    const name = document.createElement('span');
+    name.className = 'project-page-name';
+    name.textContent = repository.name;
+
+    const description = repository.description?.trim();
+    const currentPage = isCurrentPagesUrl(url);
+    const entry = currentPage ? document.createElement('span') : document.createElement('a');
+    entry.className = currentPage ? 'project-page-current' : '';
+    if (!currentPage) entry.href = url;
+    if (currentPage) entry.setAttribute('aria-current', 'page');
+    entry.append(name);
+
+    if (description) {
+      const details = document.createElement('span');
+      details.className = 'project-page-description';
+      details.textContent = description;
+      entry.append(details);
+    }
+
+    if (currentPage) {
+      const badge = document.createElement('span');
+      badge.className = 'project-page-badge';
+      badge.textContent = 'Page actuelle';
+      entry.append(badge);
+    }
+
+    item.append(entry);
+    list.append(item);
+  });
+}
+
+async function loadProjectPages() {
+  const status = document.getElementById('projectPagesStatus');
+  const retryButton = document.getElementById('projectPagesRetry');
+  const repositories = [];
+  let page = 1;
+
+  retryButton.classList.add('hidden');
+  status.textContent = 'Chargement des pages…';
+
+  try {
+    while (true) {
+      const response = await fetch(
+        `https://api.github.com/users/${GITHUB_PAGES_OWNER}/repos?type=owner&per_page=100&page=${page}`,
+        { headers: { Accept: 'application/vnd.github+json' } }
+      );
+      if (!response.ok) throw new Error(`GitHub API a répondu avec le statut ${response.status}`);
+
+      const pageRepositories = await response.json();
+      if (!Array.isArray(pageRepositories)) throw new Error('Réponse inattendue de l’API GitHub');
+
+      repositories.push(...pageRepositories.filter((repository) => repository.has_pages && !repository.private));
+      if (pageRepositories.length < 100) break;
+      page += 1;
+    }
+
+    renderProjectPages(repositories);
+  } catch (error) {
+    console.error('Impossible de charger les pages GitHub du compte.', error);
+    status.textContent = 'Chargement impossible. Vérifie ta connexion et réessaie.';
+    retryButton.classList.remove('hidden');
+  }
+}
+
+function buildAtbSearchQuery({ mode = 'prophylaxie', terrain = 'general', acte = 'implant_simple' } = {}) {
+  const qs = new URLSearchParams();
+  if (mode) qs.set('mode', mode);
+  if (terrain) qs.set('terrain', terrain);
+  if (acte) qs.set('acte', acte);
+  return `?${qs.toString()}`;
+}
+
+function nodeToAtbSearch(node) {
+  if (!node) return buildAtbSearchQuery();
+  let terrain = 'general';
+  if (node.domain === 'endocardite') {
+    terrain = node.id === 'ei_res_intermediaire' ? 'general' : 'ei_haut';
+  } else if (node.domain === 'immunodepression_patho' || node.domain === 'immunodepression_ttt') {
+    terrain = 'immunodeprime';
+  } else if (node.domain === 'necrose_osseuse') {
+    terrain = 'onm';
+  }
+  if (node.id === 'ei_res_high_peri_rouge') {
+    return buildAtbSearchQuery({ mode: 'curatif', terrain, acte: 'peri_implantite' });
+  }
+  const acte = node.id === 'ei_res_high_rog_rouge' ? 'implant_complexe' : 'implant_simple';
+  return buildAtbSearchQuery({ mode: 'prophylaxie', terrain, acte });
+}
+
+function profilerToAtbSearch() {
+  const sel = state.profilerSelected;
+  let terrain = 'general';
+  if (sel.has('ei_haut')) {
+    terrain = 'ei_haut';
+  } else if (
+    sel.has('iro_malin') || sel.has('iro_benin_lt5') || sel.has('iro_benin_gt5') ||
+    sel.has('rt_gt35') || sel.has('sapho') || sel.has('osteopetrose') || sel.has('dco_site')
+  ) {
+    terrain = 'onm';
+  } else if (
+    sel.has('diab_desequilibre') || sel.has('vih_non_verifie') || sel.has('irc_severe') ||
+    sel.has('corticoides') || sel.has('greffe_lt1y') || sel.has('greffe_ge1y') ||
+    sel.has('biotherapie') || sel.has('chimio_encours') || sel.has('splenectomie_lt2y') ||
+    sel.has('methotrexate_is')
+  ) {
+    terrain = 'immunodeprime';
+  }
+  if (state.profilerActe === 'peri_implantite_ttt') {
+    return buildAtbSearchQuery({ mode: 'curatif', terrain, acte: 'peri_implantite' });
+  }
+  const acte = state.profilerActe === 'rog_membrane' || state.profilerActe === 'greffe_pre_impl'
+    ? 'implant_complexe'
+    : 'implant_simple';
+  return buildAtbSearchQuery({ mode: 'prophylaxie', terrain, acte });
+}
+
+function attachAtbSwitchHandler(elementId) {
+  document.getElementById(elementId)?.addEventListener('click', (e) => {
+    if (window.self === window.top) return;
+    e.preventDefault();
+    window.parent.postMessage({
+      type: 'suite-switch',
+      target: 'atb',
+      search: e.currentTarget.dataset.atbSearch || ''
+    }, '*');
+  });
+}
+
+function hydrateFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const node = params.get('node');
+  if (node && TREE_NODES[node]) {
+    openTreeAtNode(node);
+    return;
+  }
+  const q = params.get('q');
+  const searchInput = document.getElementById('globalSearchInput');
+  if (q && searchInput) {
+    searchInput.value = q;
+    state.searchQuery = q;
+    setActiveTab('directory');
+  }
+}
+
+function setActiveTab(tabId) {
+  state.activeTab = tabId;
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.tab === tabId);
+  });
+  document.querySelectorAll('.tab-panel').forEach((panel) => {
+    panel.classList.toggle('is-active', panel.id === `tab-${tabId}`);
+  });
+  if (tabId === 'directory') renderDirectory();
+  if (tabId === 'references') renderReferences();
+}
+
+function initHeaderEvents() {
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    if (btn.dataset.tab) btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+  });
+
+  const projectSwitcher = document.getElementById('projectSwitcher');
+  if (window.self !== window.top) {
+    if (projectSwitcher) projectSwitcher.style.display = 'none';
+  } else {
+    const retryButton = document.getElementById('projectPagesRetry');
+    retryButton.addEventListener('click', loadProjectPages);
+    document.addEventListener('click', (event) => {
+      if (projectSwitcher.open && !projectSwitcher.contains(event.target)) projectSwitcher.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && projectSwitcher.open) {
+        projectSwitcher.open = false;
+        projectSwitcher.querySelector('summary').focus();
+      }
+    });
+    void loadProjectPages();
+  }
+
+  const searchInput = document.getElementById('globalSearchInput');
+  searchInput.addEventListener('input', (e) => {
+    state.searchQuery = e.target.value;
+    if (state.searchQuery.trim().length > 0 && state.activeTab !== 'directory') {
+      setActiveTab('directory');
+    } else if (state.activeTab === 'directory') {
+      renderDirectory();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  const savedTheme = safeGetStorage('implanto-theme');
+  if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    safeSetStorage('implanto-theme', next);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Onglet 1 : Arbre décisionnel guidé
+// ---------------------------------------------------------------------------
+function openTreeAtNode(nodeId) {
+  const node = TREE_NODES[nodeId];
+  if (!node) return;
+  const domain = DECISION_DOMAINS.find((d) => d.id === node.domain) || null;
+  state.activeDomain = domain;
+  state.history = domain && domain.startNode !== nodeId ? [{ nodeId: domain.startNode, chosenLabel: 'Accès direct' }] : [];
+  state.currentNodeId = nodeId;
+  setActiveTab('tree');
+  renderTree();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startDomain(domainId) {
+  const domain = DECISION_DOMAINS.find((d) => d.id === domainId);
+  if (!domain) return;
+  state.activeDomain = domain;
+  state.history = [];
+  state.currentNodeId = domain.startNode;
+  renderTree();
+}
+
+function chooseOption(nextNodeId, label) {
+  state.history.push({ nodeId: state.currentNodeId, chosenLabel: label });
+  state.currentNodeId = nextNodeId;
+  renderTree();
+}
+
+function jumpToHistory(index) {
+  const target = state.history[index];
+  if (!target) return;
+  state.history = state.history.slice(0, index);
+  state.currentNodeId = target.nodeId;
+  renderTree();
+}
+
+function resetTree() {
+  state.activeDomain = null;
+  state.history = [];
+  state.currentNodeId = null;
+  renderTree();
+}
+
+function renderTree() {
+  const picker = document.getElementById('domainPicker');
+  const workspace = document.getElementById('treeWorkspace');
+
+  if (!state.currentNodeId) {
+    picker.classList.remove('hidden');
+    workspace.classList.add('hidden');
+    picker.innerHTML = DECISION_DOMAINS.map((d) => `
+      <button class="domain-card" type="button" data-domain="${escapeHtml(d.id)}">
+        <div>
+          <div class="domain-card-top">
+            <span class="domain-category">${escapeHtml(d.category)}</span>
+            <span class="status-pill ${escapeHtml(d.defaultLevel)}">${escapeHtml(TRAFFIC_LEGEND[d.defaultLevel].label)}</span>
+          </div>
+          <h2>${escapeHtml(d.title)}</h2>
+          <p>${escapeHtml(d.summary)}</p>
+        </div>
+        <span class="domain-cta">Parcourir l’arbre →</span>
+      </button>
+    `).join('');
+
+    picker.querySelectorAll('.domain-card').forEach((card) => {
+      card.addEventListener('click', () => startDomain(card.dataset.domain));
+    });
+    return;
+  }
+
+  picker.classList.add('hidden');
+  workspace.classList.remove('hidden');
+
+  const node = TREE_NODES[state.currentNodeId];
+  const domainTitle = state.activeDomain ? state.activeDomain.title : 'Parcours clinique';
+
+  const railHtml = `
+    <aside class="tree-rail">
+      <div class="tree-rail-head">
+        <h3>Chemin parcouru</h3>
+        <button id="treeHomeBtn" class="btn-secondary" type="button">Tous domaines</button>
+      </div>
+      <div class="rail-steps">
+        ${state.history.map((h, i) => {
+          const histNode = TREE_NODES[h.nodeId];
+          return `
+            <button class="rail-node" type="button" data-hist-index="${i}">
+              <span class="rail-node-step">Étape ${i + 1}</span>
+              <strong>${escapeHtml(histNode?.title || '')}</strong>
+              <span class="rail-node-choice">↳ ${escapeHtml(h.chosenLabel)}</span>
+            </button>
+          `;
+        }).join('')}
+        <div class="rail-node is-current">
+          <span class="rail-node-step">${node.type === 'result' ? 'Recommandation' : `Étape ${state.history.length + 1}`}</span>
+          <strong>${escapeHtml(node.title)}</strong>
+        </div>
+      </div>
+    </aside>
+  `;
+
+  let stageHtml = '';
+  if (node.type === 'question') {
+    stageHtml = `
+      <div class="tree-stage">
+        <div class="stage-toolbar">
+          <span class="domain-category">${escapeHtml(domainTitle)}</span>
+          <div style="display:flex;gap:8px;">
+            ${state.history.length > 0 ? '<button id="treeBackBtn" class="btn-secondary" type="button">← Retour</button>' : ''}
+            <button id="treeResetBtn" class="btn-secondary" type="button">Changer de domaine</button>
+          </div>
+        </div>
+        <h2 class="question-title">${escapeHtml(node.title)}</h2>
+        <p class="question-prompt">${escapeHtml(node.prompt)}</p>
+        ${node.context ? `<div class="question-context">${escapeHtml(node.context)}</div>` : ''}
+        <div class="options-stack">
+          ${node.options.map((opt, idx) => `
+            <button class="option-btn" type="button" data-opt-idx="${idx}">
+              <div class="option-main">
+                <strong>${escapeHtml(opt.label)}</strong>
+                ${opt.detail ? `<span>${escapeHtml(opt.detail)}</span>` : ''}
+              </div>
+              <span class="option-arrow">→</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else {
+    const protocolEntries = Object.entries(node.protocol || {});
+    const protocolLabels = {
+      atb: 'Antibioprophylaxie',
+      antisepsie: 'Antisepsie pré-opératoire',
+      chirurgie: 'Technique chirurgicale',
+      biologie: 'Bilan biologique requis',
+      medecin: 'Avis / Coordination médicale',
+      alerte: 'Point de vigilance majeur'
+    };
+
+    stageHtml = `
+      <div class="tree-stage">
+        <div class="stage-toolbar">
+          <span class="domain-category">${escapeHtml(domainTitle)}</span>
+          <div style="display:flex;gap:8px;">
+            ${state.history.length > 0 ? '<button id="treeBackBtn" class="btn-secondary" type="button">← Modifier le choix</button>' : ''}
+            <button id="treeResetBtn" class="btn-secondary" type="button">Nouveau patient</button>
+          </div>
+        </div>
+
+        <div class="verdict-banner ${escapeHtml(node.level)}">
+          ${renderTrafficSvg(node.level)}
+          <div>
+            <p class="verdict-badge-label">${escapeHtml(node.badge)}</p>
+            <h2 class="verdict-title">${escapeHtml(node.title)}</h2>
+          </div>
+        </div>
+
+        <p class="verdict-summary">${escapeHtml(node.summary)}</p>
+
+        <div class="clinical-block">
+          <h4>Conduite à tenir &amp; Conditions requises</h4>
+          <ul class="clinical-list">
+            ${node.conditions.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+          </ul>
+        </div>
+
+        ${protocolEntries.length > 0 ? `
+          <div class="clinical-block">
+            <h4>Protocole opérationnel</h4>
+            <div class="protocol-grid">
+              ${protocolEntries.map(([k, v]) => `
+                <div class="protocol-item">
+                  <strong>${escapeHtml(protocolLabels[k] || k)}</strong>
+                  <span>${escapeHtml(v)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${node.redFlags && node.redFlags.length > 0 ? `
+          <div class="clinical-block alert-rouge">
+            <h4>Pièges &amp; Situations d’alerte</h4>
+            <ul class="clinical-list">
+              ${node.redFlags.map((rf) => `<li>${escapeHtml(rf)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+
+        <div class="sources-row">
+          ${(node.sources || []).map((s) => `<span class="source-chip">${escapeHtml(s)}</span>`).join('')}
+        </div>
+
+        <div class="result-actions">
+          <button id="copyVerdictBtn" class="btn-primary" type="button">Copier la fiche dossier patient</button>
+          <button id="printVerdictBtn" class="btn-secondary" type="button">Imprimer / PDF</button>
+          <a id="verdictAtbBtn" class="btn-secondary" href="./atb-has-2026.html${escapeHtml(nodeToAtbSearch(node))}" data-atb-search="${escapeHtml(nodeToAtbSearch(node))}">Calculer ATB HAS 2026 ↗</a>
+        </div>
+      </div>
+    `;
+  }
+
+  workspace.innerHTML = railHtml + stageHtml;
+
+  workspace.querySelectorAll('.rail-node[data-hist-index]').forEach((el) => {
+    el.addEventListener('click', () => jumpToHistory(Number(el.dataset.histIndex)));
+  });
+
+  document.getElementById('treeHomeBtn')?.addEventListener('click', resetTree);
+  document.getElementById('treeResetBtn')?.addEventListener('click', resetTree);
+  document.getElementById('treeBackBtn')?.addEventListener('click', () => {
+    if (state.history.length > 0) jumpToHistory(state.history.length - 1);
+  });
+
+  if (node.type === 'question') {
+    workspace.querySelectorAll('.option-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const opt = node.options[Number(btn.dataset.optIdx)];
+        if (opt) chooseOption(opt.next, opt.label);
+      });
+    });
+  } else {
+    document.getElementById('copyVerdictBtn')?.addEventListener('click', () => {
+      const lines = [
+        `ÉVALUATION IMPLANTOLOGIE (IFCIA) — ${node.title}`,
+        `Verdict : ${node.badge}`,
+        `Synthèse : ${node.summary}`,
+        '',
+        'Conduite à tenir :',
+        ...node.conditions.map((c) => `- ${c}`),
+        '',
+        ...(Object.entries(node.protocol || {}).map(([k, v]) => `${k.toUpperCase()} : ${v}`)),
+        `Références : ${(node.sources || []).join(', ')}`
+      ];
+      copyTextToClipboard(lines.join('\n'), 'Synthèse copiée dans le presse-papiers');
+    });
+    document.getElementById('printVerdictBtn')?.addEventListener('click', () => window.print());
+    attachAtbSwitchHandler('verdictAtbBtn');
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Onglet 2 : Évaluateur Multi-Comorbidités (« Bilan patient global »)
+// ---------------------------------------------------------------------------
+function renderProfilerInputs() {
+  const container = document.getElementById('profilerGroups');
+  container.innerHTML = PROFILER_GROUPS.map((group) => `
+    <div class="profiler-group">
+      <h3>${escapeHtml(group.title)}</h3>
+      <div class="check-grid">
+        ${group.options.map((opt) => {
+          if (group.type === 'radio') {
+            const checked = state.profilerActe === opt.id ? 'checked' : '';
+            return `
+              <label class="check-option">
+                <input type="radio" name="profiler_acte" value="${escapeHtml(opt.id)}" ${checked}>
+                <span>${escapeHtml(opt.label)}</span>
+              </label>
+            `;
+          }
+          const checked = state.profilerSelected.has(opt.id) ? 'checked' : '';
+          return `
+            <label class="check-option">
+              <input type="checkbox" data-factor="${escapeHtml(opt.id)}" ${checked}>
+              <span>${escapeHtml(opt.label)}</span>
+            </label>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  container.querySelectorAll('input[name="profiler_acte"]').forEach((input) => {
+    input.addEventListener('change', (e) => {
+      state.profilerActe = e.target.value;
+      renderProfilerResult();
+    });
+  });
+
+  container.querySelectorAll('input[type="checkbox"][data-factor]').forEach((input) => {
+    input.addEventListener('change', (e) => {
+      const id = e.target.dataset.factor;
+      if (e.target.checked) state.profilerSelected.add(id);
+      else state.profilerSelected.delete(id);
+      renderProfilerResult();
+    });
+  });
+}
+
+function renderProfilerResult() {
+  const selectedArr = Array.from(state.profilerSelected);
+  const badge = document.getElementById('profilerCountBadge');
+  badge.textContent = String(selectedArr.length);
+  badge.classList.toggle('hidden', selectedArr.length === 0);
+
+  const res = evaluateClinicalProfile({ acte: state.profilerActe, selected: selectedArr });
+  const legend = TRAFFIC_LEGEND[res.level];
+  const card = document.getElementById('profilerResultCard');
+
+  const acteLabel = PROFILER_GROUPS[0].options.find((o) => o.id === state.profilerActe)?.label || '';
+
+  card.innerHTML = `
+    <div class="verdict-banner ${escapeHtml(res.level)}">
+      ${renderTrafficSvg(res.level)}
+      <div>
+        <p class="verdict-badge-label">${escapeHtml(legend.label)}</p>
+        <h2 class="verdict-title">${escapeHtml(legend.shortLabel)}</h2>
+      </div>
+    </div>
+
+    <p class="meta-caption" style="margin:0 0 12px;">
+      <strong>Acte :</strong> ${escapeHtml(acteLabel)} · <strong>${res.selectedCount}</strong> facteur(s) coché(s)
+    </p>
+
+    ${res.selectedCount === 0 && res.acte === 'implant_simple' ? `
+      <div class="clinical-block">
+        <h4>Aucun facteur médical sélectionné</h4>
+        <p style="margin:0;font-size:0.89rem;color:var(--text-muted);">
+          Cochez à gauche les antécédents, traitements ou habitudes du patient. N’oubliez pas les <strong>5 Take-Home Messages</strong> : questionnaire détaillé, comorbidités, balance B/R, lien médecin et consentement éclairé.
+        </p>
+      </div>
+    ` : ''}
+
+    ${res.interactionAlerts.length > 0 ? `
+      <div class="clinical-block alert-rouge">
+        <h4>Alertes d’interactions cumulatives détectées</h4>
+        <ul class="clinical-list">
+          ${res.interactionAlerts.map((a) => `<li><strong>${escapeHtml(a)}</strong></li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    ${res.redReasons.length > 0 ? `
+      <div class="clinical-block alert-rouge">
+        <h4>Motifs de Contre-Indication / Hôpital (Feu Rouge)</h4>
+        <ul class="clinical-list">
+          ${res.redReasons.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    ${res.orangeConditions.length > 0 ? `
+      <div class="clinical-block">
+        <h4>${res.level === 'vert' ? 'Conduite à tenir & Précautions spécifiques' : 'Conditions & Précautions requises'}</h4>
+        <ul class="clinical-list">
+          ${res.orangeConditions.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    ${res.protocols.length > 0 ? `
+      <div class="clinical-block">
+        <h4>Protocoles opératoires &amp; Antibioprophylaxie</h4>
+        <ul class="clinical-list">
+          ${res.protocols.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    ${res.specialistNotices.length > 0 ? `
+      <div class="clinical-block">
+        <h4>Contacts médicaux recommandés</h4>
+        <ul class="clinical-list">
+          ${res.specialistNotices.map((m) => `<li>${escapeHtml(m)}</li>`).join('')}
+        </ul>
+      </div>
+    ` : ''}
+
+    <div class="result-actions">
+      <button id="copyProfilerBtn" class="btn-primary" type="button">Copier bilan dossier</button>
+      <button id="printProfilerBtn" class="btn-secondary" type="button">Imprimer / PDF</button>
+      <a id="profilerAtbBtn" class="btn-secondary" href="./atb-has-2026.html${escapeHtml(profilerToAtbSearch())}" data-atb-search="${escapeHtml(profilerToAtbSearch())}">Calculer ATB HAS 2026 ↗</a>
+    </div>
+  `;
+
+  document.getElementById('copyProfilerBtn')?.addEventListener('click', () => {
+    const lines = [
+      `BILAN PRÉ-IMPLANTAIRE MULTI-FACTEURS (IFCIA) — ${legend.label.toUpperCase()}`,
+      `Acte prévu : ${acteLabel}`,
+      ...(res.interactionAlerts.length ? ['', 'ALERTES CUMULATIVES :', ...res.interactionAlerts.map((x) => `! ${x}`)] : []),
+      ...(res.redReasons.length ? ['', 'MOTIFS FEU ROUGE :', ...res.redReasons.map((x) => `- ${x}`)] : []),
+      ...(res.orangeConditions.length ? ['', 'CONDITIONS & PRÉCAUTIONS :', ...res.orangeConditions.map((x) => `- ${x}`)] : []),
+      ...(res.protocols.length ? ['', 'PROTOCOLES :', ...res.protocols.map((x) => `- ${x}`)] : []),
+      ...(res.specialistNotices.length ? ['', 'AVIS MÉDICAUX :', ...res.specialistNotices.map((x) => `- ${x}`)] : [])
+    ];
+    copyTextToClipboard(lines.join('\n'), 'Bilan global copié pour le dossier patient');
+  });
+  document.getElementById('printProfilerBtn')?.addEventListener('click', () => window.print());
+  attachAtbSwitchHandler('profilerAtbBtn');
+}
+
+function initProfiler() {
+  renderProfilerInputs();
+  renderProfilerResult();
+  document.getElementById('resetProfilerBtn').addEventListener('click', () => {
+    state.profilerActe = 'implant_simple';
+    state.profilerSelected.clear();
+    renderProfilerInputs();
+    renderProfilerResult();
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Onglet 3 : Annuaire Fauteuil
+// ---------------------------------------------------------------------------
+function initDirectoryFilters() {
+  document.getElementById('count-all').textContent = String(searchClinicalIndex('', 'all').length);
+  document.getElementById('count-rouge').textContent = String(searchClinicalIndex('', 'rouge').length);
+  document.getElementById('count-orange').textContent = String(searchClinicalIndex('', 'orange').length);
+  document.getElementById('count-vert').textContent = String(searchClinicalIndex('', 'vert').length);
+
+  document.querySelectorAll('.filter-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.directoryFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
+      renderDirectory();
+    });
+  });
+}
+
+function renderDirectory() {
+  const results = searchClinicalIndex(state.searchQuery, state.directoryFilter);
+  const grid = document.getElementById('directoryGrid');
+  const meta = document.getElementById('directoryResultMeta');
+  meta.textContent = `${results.length} fiche(s) affichée(s)`;
+
+  if (results.length === 0) {
+    grid.innerHTML = `<div class="ref-card"><p>Aucun résultat pour « ${escapeHtml(state.searchQuery)} ». Essayez un nom commercial (Xarelto, Zometa, Prolia, Kardégic, Plavix…), une molécule ou un seuil (HbA1c, INR, DFG, 35 Gy).</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = results.map((item) => `
+    <article class="dir-card">
+      <div>
+        <div class="dir-card-head">
+          <span class="domain-category">${escapeHtml(item.category)}</span>
+          <span class="status-pill ${escapeHtml(item.level)}">${escapeHtml(TRAFFIC_LEGEND[item.level].label)}</span>
+        </div>
+        <h3>${escapeHtml(item.name)}</h3>
+        <p style="margin-top:8px;">${escapeHtml(item.summary)}</p>
+      </div>
+      <div>
+        <button class="btn-secondary dir-open-btn" type="button" data-node="${escapeHtml(item.nodeId)}">Ouvrir dans l’arbre →</button>
+      </div>
+    </article>
+  `).join('');
+
+  grid.querySelectorAll('.dir-open-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openTreeAtNode(btn.dataset.node));
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Onglet 4 : Fiches & Tableaux de Référence
+// ---------------------------------------------------------------------------
+function renderReferences() {
+  const el = document.getElementById('referencesContent');
+  if (el.dataset.rendered === '1') return;
+  el.dataset.rendered = '1';
+
+  el.innerHTML = `
+    <article class="ref-card">
+      <h2>Les 5 Take-Home Messages — ${escapeHtml(COURSE_META.speaker)}</h2>
+      <ol class="clinical-list">
+        ${COURSE_META.takeHomeMessages.map((m) => `<li><strong>${escapeHtml(m)}</strong></li>`).join('')}
+      </ol>
+    </article>
+
+    <article class="ref-card">
+      <h2>Protocole Préventif Endocardite Infectieuse (HAS 2024 · ESC)</h2>
+      <div class="protocol-grid">
+        <div class="protocol-item">
+          <strong>Antibioprophylaxie (1 h avant)</strong>
+          <span>Amoxicilline 2 g PO · Allergie : Azithromycine 500 mg OU Pristinamycine 1 g PO.</span>
+        </div>
+        <div class="protocol-item">
+          <strong>Antisepsie pré-opératoire</strong>
+          <span>Bain de bouche Chlorhexidine 0,12 % ou 0,20 % pendant au moins 1 minute avant l’intervention.</span>
+        </div>
+        <div class="protocol-item">
+          <strong>Contre-indications maintenues (Feu Rouge)</strong>
+          <span>Membrane de ROG interdite · Traitement conservateur des péri-implantites interdit (retrait obligatoire) · Comorbidités (diabète déséquilibré / tabac actif) bloquantes.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="ref-card">
+      <h2>Tableau Commercial des Inhibiteurs de Résorption Osseuse (SFMSCMCO 2013)</h2>
+      <p class="meta-caption" style="margin-bottom:10px;">
+        Incidence ONM : <strong>0,001–0,1 %</strong> (bénin) vs <strong>1–20 %</strong> (malin). Demi-vie BPs ≈ <strong>10 ans</strong> · Dénosumab ≈ <strong>quelques mois</strong>.
+      </p>
+      <div class="table-scroll">
+        <table class="clinical-table">
+          <thead>
+            <tr><th>Nom commercial</th><th>Classe</th><th>Voie</th><th>Indications</th><th>Règle clinique</th></tr>
+          </thead>
+          <tbody>
+            ${REFERENCE_TABLES.iroDrugs.map((d) => `
+              <tr>
+                <td><strong>${escapeHtml(d.nom)}</strong></td>
+                <td>${escapeHtml(d.classe)}</td>
+                <td>${escapeHtml(d.voie)}</td>
+                <td>${escapeHtml(d.indications)}</td>
+                <td>${escapeHtml(d.niveau)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="ref-card">
+      <h2>Stades de l’Insuffisance Rénale Chronique par DFG (Lescaille 2020)</h2>
+      <div class="table-scroll">
+        <table class="clinical-table">
+          <thead><tr><th>Stade MRC</th><th>Définition</th><th>DFG</th></tr></thead>
+          <tbody>
+            ${REFERENCE_TABLES.dfgStages.map((s) => `
+              <tr><td><strong>${escapeHtml(s.stade)}</strong></td><td>${escapeHtml(s.def)}</td><td>${escapeHtml(s.dfg)}</td></tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="ref-card">
+      <h2>Sévérité des Maladies Hémorragiques (SFCO 2023) &amp; Ressources CRI</h2>
+      <div class="table-scroll">
+        <table class="clinical-table">
+          <thead><tr><th>Pathologie</th><th>Important</th><th>Modéré</th><th>Mineur</th><th>Absent</th></tr></thead>
+          <tbody>
+            ${REFERENCE_TABLES.hemophiliaTable.map((h) => `
+              <tr>
+                <td><strong>${escapeHtml(h.maladie)}</strong></td>
+                <td>${escapeHtml(h.important)}</td>
+                <td>${escapeHtml(h.modere)}</td>
+                <td>${escapeHtml(h.mineur)}</td>
+                <td>${escapeHtml(h.absent)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px;font-size:0.88rem;">
+        <strong>Biothérapies &amp; Fiches pratiques du CRI :</strong>
+        <a href="https://www.larhumato.fr/les-fiches-pratiques-du-c-r-i/" target="_blank" rel="noopener noreferrer">
+          https://www.larhumato.fr/les-fiches-pratiques-du-c-r-i/
+        </a>
+      </p>
+    </article>
+
+    <article class="ref-card">
+      <h2>Traitements Antithrombotiques (SFCO 2015)</h2>
+      <p class="meta-caption" style="margin-bottom:10px;">
+        <strong>Faible risque hémorragique :</strong> pose d’implant simple, extractions · <strong>Haut risque hémorragique :</strong> chirurgie pré-implantaire, greffe gingivale, kystes/tumeurs &gt; 3 cm.
+      </p>
+      <div class="table-scroll">
+        <table class="clinical-table">
+          <thead><tr><th>Classe / Spécialités</th><th>Faible risque (Implant simple)</th><th>Haut risque (Pré-implantaire / Greffe)</th></tr></thead>
+          <tbody>
+            ${REFERENCE_TABLES.antithromboticsTable.map((a) => `
+              <tr>
+                <td><strong>${escapeHtml(a.classe)}</strong></td>
+                <td>${escapeHtml(a.faible)}</td>
+                <td>${escapeHtml(a.haut)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  `;
+}
+
+// ---------------------------------------------------------------------------
+// Initialisation
+// ---------------------------------------------------------------------------
+initHeaderEvents();
+renderTree();
+initProfiler();
+initDirectoryFilters();
+hydrateFromUrl();
+
+
+})();
+</script>
+</body>
+</html>

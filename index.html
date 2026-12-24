@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suite Clinique Dentaire — Risques · ATB HAS 2026 · BlueTube</title>
+  <meta name="description" content="Portail unifié regroupant Risques Médicaux en Implantologie, Calculateur ATB HAS 2026 (Adulte & Enfant) et Simulateur BlueTube.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23ef4444'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='46' r='7' fill='%2322c55e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="hub-bar">
+    <div class="hub-brand">
+      <div class="hub-dots" aria-hidden="true">
+        <span class="dot red"></span>
+        <span class="dot orange"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="hub-title">Suite Clinique</span>
+    </div>
+
+    <nav class="hub-tabs" role="tablist" aria-label="Outils cliniques">
+      <button class="hub-tab is-active" role="tab" aria-selected="true" data-app="risques" type="button">
+        <span class="tab-dot" style="background:#db2777;"></span>
+        <span class="tab-label">Risques Implantologie</span>
+      </button>
+      <button class="hub-tab" role="tab" aria-selected="false" data-app="atb" type="button">
+        <span class="tab-dot" style="background:#0d9488;"></span>
+        <span class="tab-label">ATB HAS 2026</span>
+      </button>
+      <button class="hub-tab" role="tab" aria-selected="false" data-app="bluetube" type="button">
+        <span class="tab-dot" style="background:#0284c7;"></span>
+        <span class="tab-label">BlueTube</span>
+      </button>
+    </nav>
+
+    <div class="hub-actions">
+      <a id="openDirectLink" class="hub-btn" href="./apps/risques-implantologie.html" target="_blank" rel="noopener noreferrer" title="Ouvrir l’outil actif dans un onglet dédié">
+        ↗
+      </a>
+    </div>
+  </header>
+
+  <main class="hub-viewport">
+    <iframe
+      id="frame-risques"
+      class="app-frame is-active"
+      src="./apps/risques-implantologie.html"
+      title="Arbre Décisionnel — Facteurs de Risque en Implantologie"
+      loading="eager"
+    ></iframe>
+    <iframe
+      id="frame-atb"
+      class="app-frame"
+      src="./apps/atb-has-2026.html"
+      title="Calculateur ATB HAS 2026 — Adulte et Enfant"
+      loading="eager"
+    ></iframe>
+    <iframe
+      id="frame-bluetube"
+      class="app-frame"
+      src="./apps/bluetube/index.html"
+      title="BlueTube — Simulateur de forage implantaire BlueSkyPlan"
+      loading="eager"
+    ></iframe>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
